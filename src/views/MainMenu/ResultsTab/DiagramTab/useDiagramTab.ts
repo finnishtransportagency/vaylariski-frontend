@@ -1,9 +1,9 @@
 import { useRef, useEffect } from 'react';
-import { useRisk } from '../../../../contexts/NewRiskContext.tsx';
-import { useUserSelection } from '../../../../contexts/NewUserSelectionContext.tsx';
+import { useRisk } from '../../../../contexts/RiskContext/RiskContext.tsx';
+import { useUserSelection } from '../../../../contexts/UserSelectionContext/UserSelectionContext.tsx';
 
 export default function useDiagramTab() {
-  const { results, RIVTrafficLight } = useRisk();
+  const { risks, trafficLight } = useRisk();
   const { selectedRiskPointIndex, selectRiskPointIndex } = useUserSelection();
 
   const diagramRef = useRef<SVGSVGElement>(null);
@@ -44,7 +44,7 @@ export default function useDiagramTab() {
   }, [selectedRiskPointIndex]);
 
   const maxDataValue = Math.ceil(
-    Math.max(...results.map((entry) => entry.RISK_INDEX_SUM)) + 2
+    Math.max(...risks.map((entry) => entry.RISK_INDEX_SUM)) + 2
   );
 
   function handleOnClick(data: any) {
@@ -53,9 +53,9 @@ export default function useDiagramTab() {
 
   return {
     diagramRef,
-    results,
+    results: risks,
     maxDataValue,
-    RIVTrafficLight,
+    RIVTrafficLight: trafficLight,
     handleOnClick,
   };
 }

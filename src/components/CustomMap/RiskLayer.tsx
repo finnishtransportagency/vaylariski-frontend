@@ -1,29 +1,30 @@
 import { FeatureGroup } from 'react-leaflet';
 import RiskMarker from './Markers/RiskMarker.tsx';
-import { RivResult } from '../../types/RivResult.ts';
-import { RIVTrafficLight } from '../../types/RIVTrafficLight.ts';
+import { TrafficLight } from '../../types/TrafficLight.ts';
+import { GeoPoints } from '../../types/GeoJson.ts';
+import { RiskProperties } from '../../types/RiskProperties.ts';
 
 type Props = {
-  readonly risks?: RivResult;
-  readonly trafficLights: RIVTrafficLight;
+  readonly riskGeometry?: GeoPoints<RiskProperties>;
+  readonly trafficLights: TrafficLight;
   readonly selectedPointIndex?: number;
   readonly selectPointIndex: (pointIndex: number) => void;
 };
 
 export default function RiskLayer({
-  risks,
+  riskGeometry,
   trafficLights,
   selectedPointIndex,
   selectPointIndex,
 }: Props) {
-  if (!risks) {
+  if (!riskGeometry) {
     return <></>;
   }
   return (
     <FeatureGroup>
-      {risks.features.map((feature) => (
+      {riskGeometry.features.map((feature) => (
         <RiskMarker
-          riskFeature={feature}
+          riskPoint={feature}
           trafficLights={trafficLights}
           selectedPointIndex={selectedPointIndex}
           selectPointIndex={selectPointIndex}

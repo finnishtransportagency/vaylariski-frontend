@@ -8,13 +8,13 @@ import {
 } from '@mui/material';
 import Paper from '@mui/material/Paper';
 import { CustomText } from '../../components/CustomText/CustomText.tsx';
-import { useRiskSettings } from '../../contexts/RiskSettingsContext.tsx';
-import { BrowserSettingsContextData } from '../../types/BrowserSettingsContextData.ts';
+import { useRiskSettings } from '../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
+import { BrowserStorageContextData } from '../../contexts/BrowserStorageContext/BrowserStorageContextData.ts';
 import { useTranslation } from 'react-i18next';
 import { useTypes } from '../../types/useTypes.tsx';
 
 type Props = {
-  readonly collection?: BrowserSettingsContextData;
+  readonly collection?: BrowserStorageContextData;
 };
 
 export default function StorageChanges({ collection }: Props) {

@@ -1,25 +1,31 @@
-import { RivResult as RiskResult, RivFeature } from '../../types/RivResult.ts';
-import { WayareaPolygon } from '../../types/WayareaPolygon.ts';
-import { RiskParameters } from '../../types/RiskParameters.ts';
-import { useSpinner } from '../../contexts/SpinnerContext.tsx';
-import { TestResult } from '../../types/TestResult.ts';
+import { BackendRiskSettings } from './types/BackendRiskSettings.ts';
+import { useSpinner } from '../../contexts/SpinnerContext/SpinnerContext.tsx';
+import { BackendTestResult } from './types/BackendTestResult.ts';
 import { DefaultShip } from '../../types/DefaultShip.ts';
-import { WayareaPolygonRoute } from '../../types/WayareaPolygonRoute.ts';
 import useHttp from './http-common.ts';
-import { WayareaName } from '../../types/WayareaName.ts';
-import { useRiskSettings } from '../../contexts/RiskSettingsContext.tsx';
-import { useDefaultShip } from '../../contexts/NewBoatContext.tsx';
-import { useWayarea } from '../../contexts/NewWayareaContext.tsx';
+import { Wayarea } from '../../types/Wayarea.ts';
+import { useRiskSettings } from '../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
+import { useDefaultShip } from '../../contexts/BoatContext/BoatContext.tsx';
+import { useWayarea } from '../../contexts/WayareaContext/WayareaContext.tsx';
 import { RiskSettings } from '../../types/RiskSettings.ts';
-import { useRisk } from '../../contexts/NewRiskContext.tsx';
-import { useChannel } from '../../contexts/NewChannelContext.tsx';
-import { BoatSpeed } from '../../types/BoatSettings.ts';
-import { ChannelEdge, ChannelType } from '../../types/ChannelSettings.ts';
-import { WindSpeed } from '../../types/EnvironmentSettings.ts';
-import { useNotification } from '../../contexts/NotificationContext.tsx';
-import { useCustomTab } from '../../contexts/CustomTabContext.tsx';
-import { useUserSelection } from '../../contexts/NewUserSelectionContext.tsx';
+import { useRisk } from '../../contexts/RiskContext/RiskContext.tsx';
+import { useChannel } from '../../contexts/ChannelContext/ChannelContext.tsx';
+import { useNotification } from '../../contexts/NotificationContext/NotificationContext.tsx';
+import { useCustomTab } from '../../contexts/CustomTabContext/CustomTabContext.tsx';
+import { useUserSelection } from '../../contexts/UserSelectionContext/UserSelectionContext.tsx';
 import { useTypes } from '../../types/useTypes.tsx';
+import { BackendWayareaResult } from './types/BackendWayareaResult.ts';
+import { BackendDefaultShipResult } from './types/BackendDefaultShipResult.ts';
+import { FeatureCollection, Point, Polygon } from 'geojson';
+import { BackendRiskResultProperties } from './types/BackendRiskResultProperties.ts';
+import { GeoPoints, GeoPolygons } from '../../types/GeoJson.ts';
+import { WayareaProperties } from '../../types/WayareaProperties.ts';
+import { RiskProperties as RiskProperties } from '../../types/RiskProperties.ts';
+import { useTranslation } from 'react-i18next';
+import { BoatSpeed } from '../../types/BoatSpeed.ts';
+import { ChannelEdge } from '../../types/ChannelEdge.ts';
+import { ChannelType } from '../../types/ChannelType.ts';
+import { WindSpeed } from '../../types/WindSpeed.ts';
 
 /**
  * Convert UI internal variables to the format required by back end
@@ -28,7 +34,7 @@ import { useTypes } from '../../types/useTypes.tsx';
  * @param settings Risk settings converted to backend parameters
  * @returns Backend risk parameters
  */
-function toRiskParameters(settings: RiskSettings): RiskParameters {
+function toRiskParameters(settings: RiskSettings): BackendRiskSettings {
   return {
     calculation_interval: settings.calculationInterval,
     boat: {
@@ -174,25 +180,28 @@ function toRiskParameters(settings: RiskSettings): RiskParameters {
       U_bend_multiplier_4: settings.bend.U_bend[4],
       U_bend_multiplier_5: settings.bend.U_bend[5],
     },
-  } as RiskParameters;
+  } as BackendRiskSettings;
 }
 
 export default function useBackend() {
+  const { t } = useTranslation('backend');
   const { WayareaNameToString } = useTypes();
   const { setSpinnerVisibility } = useSpinner();
   const { get, post } = useHttp();
   const { updateDefaultShips } = useDefaultShip();
   const { updateWayareaNames } = useWayarea();
   const { riskSettings } = useRiskSettings();
-  const { setChannelArea } = useChannel();
-  const { setRIVResult } = useRisk();
+  const { setChannelGeometry } = useChannel();
+  const { setRiskGeometry } = useRisk();
   const { setNotificationStatus } = useNotification();
   const { setMainTab } = useCustomTab();
   const { selectRiskPointIndex } = useUserSelection();
 
   async function fetchAllDefaultShips(): Promise<DefaultShip[]> {
-    const boats: DefaultShip[] =
-      (await get<DefaultShip[], undefined>('get_all_default_ships')) ?? [];
+    const boats: BackendDefaultShipResult[] =
+      (await get<BackendDefaultShipResult[], undefined>(
+        'get_all_default_ships'
+      )) ?? [];
 
     boats.sort((a, b) => {
       const boatNameA = a.VAY_NIMISU.toLowerCase();
@@ -206,14 +215,28 @@ export default function useBackend() {
       return 0;
     });
 
-    return boats;
+    // Map the data received from backend into what we actually use in the UI
+    // Separates backend changes from UI logic
+    return boats.map(
+      (boat) =>
+        ({
+          VAY_NIMISU: boat.VAY_NIMISU,
+          JNRO: boat.JNRO,
+          PITUUS: boat.PITUUS,
+          LEVEYS: boat.LEVEYS,
+          SYVAYS: boat.SYVAYS,
+          KOKO: boat.KOKO,
+          SELITE: boat.SELITE,
+          RUNKO_TKERROIN: boat.RUNKO_TKERROIN,
+        }) as DefaultShip
+    );
   }
 
-  async function fetchWayareaNames(): Promise<WayareaName[]> {
+  async function fetchWayareaNames(): Promise<Wayarea[]> {
     const wayareas =
-      (await get<WayareaName[], undefined>('wayarea_names')) ?? [];
+      (await get<BackendWayareaResult[], undefined>('wayarea_names')) ?? [];
 
-    wayareas.sort((a: WayareaName, b: WayareaName) => {
+    wayareas.sort((a, b) => {
       const wayareaNameA = a.NIMIFI.toLowerCase();
       const wayareaNameB = b.NIMIFI.toLowerCase();
       if (wayareaNameA > wayareaNameB) {
@@ -225,31 +248,103 @@ export default function useBackend() {
       return 0;
     });
 
-    return wayareas;
+    // Map the data received from backend into what we actually use in the UI
+    // Separates backend changes from UI logic
+    return wayareas.map(
+      (wayarea) =>
+        ({
+          NIMIFI: wayarea.NIMIFI,
+          VAYLAT: wayarea.VAYLAT,
+        }) as Wayarea
+    );
   }
 
   async function fetchNavigationlineRisk(
     vaylat: number,
-    parameters: RiskParameters
-  ): Promise<RiskResult | undefined> {
+    riskSettings: RiskSettings
+  ): Promise<GeoPoints<RiskProperties> | undefined> {
     setSpinnerVisibility(true);
-
+    const parameters = toRiskParameters(riskSettings);
     const risks =
-      (await post<RiskResult, RiskParameters>(
+      (await post<
+        FeatureCollection<Point, BackendRiskResultProperties>,
+        BackendRiskSettings
+      >(
         `fairway/calculate_risk?vaylat=${encodeURIComponent(vaylat)}`,
         parameters
       )) ?? undefined;
 
-    // Arranges points in order, which adds curves to the top of the map
-    risks?.features.sort((a: RivFeature, b: RivFeature) => {
-      if (a.properties.bend_radius && !b.properties.bend_radius) {
-        return 1;
-      } else if (!a.properties.bend_radius && b.properties.bend_radius) {
-        return -1;
-      } else {
-        return 0;
-      }
+    // Return results in point order
+    risks?.features.sort((a, b) => {
+      if (a.properties.point_index === b.properties.point_index) return 0;
+      return a.properties.point_index < b.properties.point_index ? -1 : 1;
     });
+
+    risks?.features.map((f) => ({
+      ...f,
+      // Map the data received from backend into what we actually use in the UI
+      // Separates backend changes from UI logic
+      // This is also a good place to rename any weird names to domain specific conventions
+      //  or add extra information
+      properties: {
+        point_index: f.properties.point_index,
+        GDO_GID: f.properties.GDO_GID,
+        VAYLAT: f.properties.VAYLAT,
+        RISK_INDEX_SUM: f.properties.RISK_INDEX_SUM,
+        RIV_1_channel: f.properties.RIV_1_channel,
+        RIV_2_bend: f.properties.RIV_2_bend,
+        RIV_3_s_bend: f.properties.RIV_3_s_bend,
+        RIV_3_u_bend: f.properties.RIV_3_u_bend,
+        RIV_4_traffic_complexity: f.properties.RIV_4_traffic_complexity,
+        RIV_5_reduced_visibility: f.properties.RIV_5_reduced_visibility,
+        RIV_6_light_pollution: f.properties.RIV_6_light_pollution,
+        PF_1_channel: f.properties.PF_1_channel,
+        PF_2_bend: f.properties.PF_2_bend,
+        PF_3_s_bend: f.properties.PF_3_s_bend,
+        PF_3_u_bend: f.properties.PF_3_u_bend,
+        PF_4_traffic_complexity: f.properties.PF_4_traffic_complexity,
+        PF_5_reduced_visibility: f.properties.PF_5_reduced_visibility,
+        PF_6_light_pollution_value: f.properties.PF_6_light_pollution_value,
+        W_atn: f.properties.W_atn,
+        W_bank_clearance: f.properties.W_bank_clearance,
+        W_bottom_surface: f.properties.W_bottom_surface,
+        W_channel_depth: f.properties.W_channel_depth,
+        W_cross_current: f.properties.W_cross_current,
+        W_longitudinal_current: f.properties.W_longitudinal_current,
+        W_manoeuvrability: f.properties.W_manoeuvrability,
+        W_speed: f.properties.W_speed,
+        W_wave_height: f.properties.W_wave_height,
+        W_wind: f.properties.W_wind,
+        bend_angle: f.properties.bend_angle,
+        bend_radius: f.properties.bend_radius,
+        bend_S_length: f.properties.bend_S_length,
+        bend_U_length: f.properties.bend_U_length,
+        BSI: f.properties.BSI,
+        channel_depth_value: f.properties.channel_depth_value,
+        MID_POINT: f.properties.MID_POINT,
+        PF_bend1: f.properties.PF_bend1,
+        PF_bend2: f.properties.PF_bend2,
+        W_channel: f.properties.W_channel,
+        aids_to_navigation_category: f.properties.aids_to_navigation_category,
+        bottom_surface_category: f.properties.bottom_surface_category,
+        channel_edge_type: f.properties.channel_edge_type,
+        channel_type: f.properties.channel_type,
+        cross_current_category: f.properties.cross_current_category,
+        longitudinal_current_category:
+          f.properties.longitudinal_current_category,
+        number_of_lanes: f.properties.number_of_lanes,
+        PF_6_light_pollution: f.properties.PF_6_light_pollution,
+        PF_traffic_complexity: f.properties.PF_traffic_complexity,
+        PF_traffic_value: f.properties.PF_traffic_value,
+        PF_traffic_volume: f.properties.PF_traffic_volume,
+        vessel_speed_category: f.properties.vessel_speed_category,
+        visibility: f.properties.visibility,
+        wave_height_category: f.properties.wave_height_category,
+        wind_speed_category: f.properties.wind_speed_category,
+        draft_is_greater_than_depth: f.properties.draft_is_greater_than_depth,
+        ROUTELINE: f.properties.ROUTELINE,
+      } as RiskProperties,
+    }));
 
     setSpinnerVisibility(false);
     return risks;
@@ -257,17 +352,35 @@ export default function useBackend() {
 
   async function fetchNavigationlineChannel(
     vaylat: number
-  ): Promise<WayareaPolygon | undefined> {
+  ): Promise<GeoPolygons<WayareaProperties> | undefined> {
     setSpinnerVisibility(true);
-    const channel_area = await get<WayareaPolygon, undefined>(
-      `wayarea?vaylat=${encodeURIComponent(vaylat)}`
-    );
+    const channel_area = await get<
+      FeatureCollection<
+        Polygon,
+        {
+          readonly GDO_GID: number;
+          readonly VAYLAT: number;
+        }
+      >,
+      undefined
+    >(`wayarea?vaylat=${encodeURIComponent(vaylat)}`);
+
+    channel_area?.features.map((f) => ({
+      ...f,
+      // Map the data received from backend into what we actually use in the UI
+      // Separates backend changes from UI logic
+      properties: {
+        GDO_GID: f.properties.GDO_GID,
+        VAYLAT: f.properties.VAYLAT,
+      } as WayareaProperties,
+    }));
+
     setSpinnerVisibility(false);
     return channel_area;
   }
 
-  async function fetchTest(): Promise<TestResult | undefined> {
-    return await get<TestResult, undefined>('app');
+  async function fetchTest(): Promise<void> {
+    await get<BackendTestResult, undefined>('app');
   }
 
   async function fetchGdoGidsForVaylat(VAYLAT: number): Promise<number[]> {
@@ -300,10 +413,14 @@ export default function useBackend() {
 
   async function fetchRoutelineRisk(
     routename: string,
-    parameters: RiskParameters
-  ): Promise<RiskResult | undefined> {
+    riskSettings: RiskSettings
+  ): Promise<GeoPoints<{}> | undefined> {
+    const parameters = toRiskParameters(riskSettings);
     const risks =
-      (await post<RiskResult, RiskParameters>(
+      (await post<
+        FeatureCollection<Point, BackendRiskResultProperties>,
+        BackendRiskSettings
+      >(
         `routeline/calculate_risk?routename=${encodeURIComponent(routename)}`,
         parameters
       )) ?? undefined;
@@ -321,14 +438,22 @@ export default function useBackend() {
 
     // TODO: Return let the place that uses this
     //  store them into context and display them
-    return risks;
+    return undefined;
   }
 
   async function fetchRoutelineChannel(
     routename: string,
     boatDraft: number
-  ): Promise<WayareaPolygonRoute | undefined> {
-    const channel = get<WayareaPolygonRoute, undefined>(
+  ): Promise<GeoPolygons<{}> | undefined> {
+    const channel = get<
+      FeatureCollection<
+        Polygon,
+        {
+          readonly haraus_syv: number;
+        }
+      >,
+      undefined
+    >(
       `routeline/wayarea_polygons?routename=${encodeURIComponent(
         routename
       )}&draft=${encodeURIComponent(boatDraft)}`
@@ -336,7 +461,7 @@ export default function useBackend() {
 
     // TODO: Return and let the place that uses this
     //  store them into context and display them
-    return channel;
+    return undefined;
   }
 
   async function refreshMainPage() {
@@ -349,16 +474,15 @@ export default function useBackend() {
   async function calculateRisks() {
     const selected = riskSettings.channel.selected_channel;
     if (!selected) return false;
-    const parameters = toRiskParameters(riskSettings);
     setSpinnerVisibility(true);
     const channel = await fetchNavigationlineChannel(selected.VAYLAT);
-    const risk = await fetchNavigationlineRisk(selected.VAYLAT, parameters);
+    const risk = await fetchNavigationlineRisk(selected.VAYLAT, riskSettings);
     setSpinnerVisibility(false);
 
     if (!channel || !risk) {
       // Error message(s) should've already been shown
-      setChannelArea(undefined);
-      setRIVResult(undefined);
+      setChannelGeometry(undefined);
+      setRiskGeometry(undefined);
       return;
     }
 
@@ -369,21 +493,21 @@ export default function useBackend() {
     if (boatHitsChannelBottom) {
       setNotificationStatus({
         severity: 'warning',
-        message: 'Laivan syväys on suurempi kuin väylän syvyys!',
+        message: t('ShallowChannel'),
         visible: true,
       });
-      setChannelArea(undefined);
-      setRIVResult(undefined);
+      setChannelGeometry(undefined);
+      setRiskGeometry(undefined);
       return;
     }
 
     setNotificationStatus({
       severity: 'success',
-      message: `Väylän ${WayareaNameToString(selected)} riski on laskettu`,
+      message: t('RiskCalculated', { name: WayareaNameToString(selected) }),
       visible: true,
     });
-    setChannelArea(channel);
-    setRIVResult(risk);
+    setChannelGeometry(channel);
+    setRiskGeometry(risk);
     // Open results tab if we calculated the risks
     // For now the tab should just be known to be this from the main menu component
     // It is left this ugly for now to save development time

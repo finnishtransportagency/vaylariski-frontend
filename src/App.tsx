@@ -2,18 +2,18 @@ import { createTheme, Grid, ThemeProvider } from '@mui/material';
 
 import { CSSColorCode } from './types/CSSColorCode.ts';
 import Main from './views/Main.tsx';
-import { NotificationProvider } from './contexts/NotificationContext.tsx';
-import { SpinnerProvider } from './contexts/SpinnerContext.tsx';
-import { RiskSettingProvider } from './contexts/RiskSettingsContext.tsx';
-import { ChannelProvider } from './contexts/NewChannelContext.tsx';
-import { DefaultShipProvider } from './contexts/NewBoatContext.tsx';
-import { WayareaProvider } from './contexts/NewWayareaContext.tsx';
-import { RiskProvider } from './contexts/NewRiskContext.tsx';
-import { UserSelectionProvider } from './contexts/NewUserSelectionContext.tsx';
+import { NotificationProvider } from './contexts/NotificationContext/NotificationContext.tsx';
+import { SpinnerProvider } from './contexts/SpinnerContext/SpinnerContext.tsx';
+import { RiskSettingProvider } from './contexts/RiskSettingsContext/RiskSettingsContext.tsx';
+import { ChannelProvider } from './contexts/ChannelContext/ChannelContext.tsx';
+import { DefaultShipProvider } from './contexts/BoatContext/BoatContext.tsx';
+import { WayareaProvider } from './contexts/WayareaContext/WayareaContext.tsx';
+import { RiskProvider } from './contexts/RiskContext/RiskContext.tsx';
+import { UserSelectionProvider } from './contexts/UserSelectionContext/UserSelectionContext.tsx';
 import styles from './App.module.css';
 import packageJson from '../package.json';
-import { CustomTabProvider } from './contexts/CustomTabContext.tsx';
-import { BrowserSettingsProvider } from './contexts/BrowserSettingsContext.tsx';
+import { CustomTabProvider } from './contexts/CustomTabContext/CustomTabContext.tsx';
+import { BrowserStorageProvider } from './contexts/BrowserStorageContext/BrowserStorageContext.tsx';
 import { useTranslation } from 'react-i18next';
 
 const theme = createTheme({
@@ -80,13 +80,13 @@ function App() {
                   <ChannelProvider>
                     <WayareaProvider>
                       <DefaultShipProvider>
-                        <BrowserSettingsProvider>
+                        <BrowserStorageProvider>
                           <UserSelectionProvider>
                             <CustomTabProvider>
                               <Main />
                             </CustomTabProvider>
                           </UserSelectionProvider>
-                        </BrowserSettingsProvider>
+                        </BrowserStorageProvider>
                       </DefaultShipProvider>
                     </WayareaProvider>
                   </ChannelProvider>

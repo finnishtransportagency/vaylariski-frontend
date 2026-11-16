@@ -11,6 +11,7 @@ import {
 
 import TooltipRender from './TooltipRender.tsx';
 import useDiagramTab from './useDiagramTab.ts';
+import styles from './DiagramTab.module.css';
 
 export default function DiagramTab() {
   const { diagramRef, results, maxDataValue, RIVTrafficLight, handleOnClick } =
@@ -18,13 +19,13 @@ export default function DiagramTab() {
 
   // TODO: Use recharts with typescript support!
   return (
-    <div className="riv-tab-container">
-      <div className="riv-tab-content">
+    <div className={styles.container}>
+      <div className={styles.content}>
         <div
           role="TabPanelComponent"
           id={`simple-tabpanel-1`}
           aria-labelledby={`simple-tab-1`}
-          className="riv-diagram-tab-component"
+          className={styles.tab}
         >
           <ResponsiveContainer width="100%" height="95%">
             <LineChart

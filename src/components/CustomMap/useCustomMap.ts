@@ -1,10 +1,11 @@
 import { LatLngLiteral } from 'leaflet';
-import { RivResult } from '../../types/RivResult.ts';
+import { RiskProperties } from '../../types/RiskProperties.ts';
 import { useEffect, useState } from 'react';
-import { useRisk } from '../../contexts/NewRiskContext.tsx';
+import { useRisk } from '../../contexts/RiskContext/RiskContext.tsx';
+import { GeoPoints } from '../../types/GeoJson.ts';
 
 export default function useCustomMap() {
-  const { RIVResult } = useRisk();
+  const { riskGeometry } = useRisk();
 
   const AUREJARVI: LatLngLiteral = {
     lat: 62,
@@ -16,11 +17,11 @@ export default function useCustomMap() {
   const [center, setCenter] = useState<LatLngLiteral>(AUREJARVI);
 
   function findRiskLocation(
-    risks?: RivResult,
+    riskGeometry?: GeoPoints<RiskProperties>,
     pointIndex?: number
   ): LatLngLiteral | undefined {
-    if (!risks?.features || !pointIndex) return undefined;
-    const foundFeature = risks.features.find(
+    if (!riskGeometry?.features || !pointIndex) return undefined;
+    const foundFeature = riskGeometry.features.find(
       (feature) => feature.properties.point_index === pointIndex
     );
     if (!foundFeature) return undefined;
@@ -33,12 +34,12 @@ export default function useCustomMap() {
 
   useEffect(() => {
     // Changes center to new first location if possible
-    if (!RIVResult || RIVResult.features.length < 1) {
+    if (!riskGeometry || riskGeometry.features.length < 1) {
       setCenter(AUREJARVI);
       return;
     }
 
-    const firstBoatLocation = RIVResult.features[0].geometry.coordinates;
+    const firstBoatLocation = riskGeometry.features[0].geometry.coordinates;
     const newCenter: LatLngLiteral = {
       lat: firstBoatLocation[1],
       lng: firstBoatLocation[0],
@@ -47,7 +48,7 @@ export default function useCustomMap() {
       return;
     }
     setCenter(newCenter);
-  }, [RIVResult]);
+  }, [riskGeometry]);
 
   return {
     center,

@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import useBackend from '../../services/Backend/useBackend.ts';
 import ResultsTab from './ResultsTab/ResultsTab.tsx';
 import { CustomTextButton } from '../../components/CustomButton/CustomTextButton.tsx';
-import { useRiskSettings } from '../../contexts/RiskSettingsContext.tsx';
+import { useRiskSettings } from '../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useTypes } from '../../types/useTypes.tsx';

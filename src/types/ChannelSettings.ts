@@ -1,7 +1,15 @@
-import { WayareaName } from './WayareaName.ts';
+import { ChannelAids } from './ChannelAids.ts';
+import { ChannelBottom } from './ChannelBottom.ts';
+import { ChannelEdge } from './ChannelEdge.ts';
+import { ChannelLanes } from './ChannelLanes.ts';
+import { ChannelLightPollution } from './ChannelLightPollution.ts';
+import { ChannelTrafficComplexity } from './ChannelTrafficComplexity.ts';
+import { ChannelTrafficVolume } from './ChannelTrafficVolume.ts';
+import { ChannelType } from './ChannelType.ts';
+import { Wayarea } from './Wayarea.ts';
 
 export type ChannelSettings = {
-  readonly selected_channel?: WayareaName;
+  readonly selected_channel?: Wayarea;
   readonly number_of_lanes: ChannelLanes;
   readonly type: ChannelType;
   readonly bottom_surface: ChannelBottom;
@@ -12,47 +20,3 @@ export type ChannelSettings = {
   readonly traffic_volume: ChannelTrafficVolume;
   readonly traffic_complexity: ChannelTrafficComplexity;
 };
-
-export enum ChannelLanes {
-  ONE_WAY = 1,
-  TWO_WAY = 2,
-}
-export enum ChannelType {
-  INNER = 'inner',
-  OUTER = 'outer',
-}
-export enum ChannelBottom {
-  SMOOTH = 'smooth_and_soft',
-  ROUGH = 'rough_and_hard',
-}
-export enum ChannelEdge {
-  GENTLE = 'gentle_slope',
-  SLOPING = 'sloping_edges',
-  STEEP = 'steep_and_hard',
-}
-export enum ChannelAids {
-  MODERATE = 'moderate',
-  GOOD = 'good',
-  EXCELLENT = 'excellent',
-}
-export enum ChannelLightPollution {
-  NEGLIGIBLE = 'negligible',
-  LOW = 'low',
-  MODERATE = 'moderate',
-  HEAVY = 'heavy',
-  VERY_HEAVY = 'very_heavy',
-}
-export enum ChannelTrafficVolume {
-  NEGLIGIBLE = 'negligible',
-  LOW = 'low',
-  MODERATE = 'moderate',
-  HEAVY = 'heavy',
-  VERY_HEAVY = 'very_heavy',
-}
-export enum ChannelTrafficComplexity {
-  NEGLIGIBLE = 'negligible',
-  LOW = 'low',
-  MODERATE = 'moderate',
-  HIGH = 'high',
-  VERY_HIGH = 'very_high',
-}

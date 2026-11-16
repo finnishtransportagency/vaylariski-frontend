@@ -1,5 +1,5 @@
 import axios, { AxiosError, HttpStatusCode } from 'axios';
-import { useNotification } from '../../contexts/NotificationContext.tsx';
+import { useNotification } from '../../contexts/NotificationContext/NotificationContext.tsx';
 
 export default function useHttp() {
   const { setNotificationStatus } = useNotification();

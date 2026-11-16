@@ -1,25 +1,23 @@
 import { Divider, Grid } from '@mui/material';
-import { useWayarea } from '../../../../contexts/NewWayareaContext.tsx';
-import { WayareaName } from '../../../../types/WayareaName.ts';
+import { useWayarea } from '../../../../contexts/WayareaContext/WayareaContext.tsx';
+import { Wayarea } from '../../../../types/Wayarea.ts';
 import CustomAutoComplete from '../../../../components/CustomAutoComplete/CustomAutoComplete.tsx';
 import CustomNumber from '../../../../components/CustomNumber/CustomNumber.tsx';
 import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
 import { CustomSwitch } from '../../../../components/CustomSwitch/CustomSwitch.tsx';
-import { useRiskSettings } from '../../../../contexts/RiskSettingsContext.tsx';
+import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
 import { CalculationInterval } from '../../../../types/CalculationInterval.ts';
-import {
-  ChannelAids,
-  ChannelBottom,
-  ChannelEdge,
-  ChannelLanes,
-  ChannelLightPollution,
-  ChannelTrafficComplexity,
-  ChannelTrafficVolume,
-  ChannelType,
-} from '../../../../types/ChannelSettings.ts';
 import { useTranslation } from 'react-i18next';
 import { useTypes } from '../../../../types/useTypes.tsx';
+import { ChannelLanes } from '../../../../types/ChannelLanes.ts';
+import { ChannelType } from '../../../../types/ChannelType.ts';
+import { ChannelBottom } from '../../../../types/ChannelBottom.ts';
+import { ChannelEdge } from '../../../../types/ChannelEdge.ts';
+import { ChannelAids } from '../../../../types/ChannelAids.ts';
+import { ChannelLightPollution } from '../../../../types/ChannelLightPollution.ts';
+import { ChannelTrafficVolume } from '../../../../types/ChannelTrafficVolume.ts';
+import { ChannelTrafficComplexity } from '../../../../types/ChannelTrafficComplexity.ts';
 
 export default function ChannelTab() {
   const { t } = useTranslation('channelTab');
@@ -52,7 +50,7 @@ export default function ChannelTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={6}>
-        <CustomAutoComplete<WayareaName>
+        <CustomAutoComplete<Wayarea>
           id="vayla"
           title={t('SelectChannel')}
           options={wayareaNames}

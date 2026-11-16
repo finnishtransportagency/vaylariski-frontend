@@ -1,40 +1,34 @@
-import { Trans, useTranslation } from 'react-i18next';
-import { BrowserSettingsContextData } from './BrowserSettingsContextData.ts';
-import { RivResultProperty } from './RivResultProperty.ts';
-import { RivResultProperties } from './RivResultProperties.ts';
+import { useTranslation } from 'react-i18next';
+import { BrowserStorageContextData } from '../contexts/BrowserStorageContext/BrowserStorageContextData.ts';
+import { RiskProperty } from './RiskProperty.ts';
+import { RiskProperties } from './RiskProperties.ts';
 import { DefaultShip } from './DefaultShip.ts';
-import {
-  BoatManeuverabilityCoefficient,
-  BoatSpeed,
-  BoatTurningRadiusCoefficient,
-} from './BoatSettings.ts';
-import { WayareaName } from './WayareaName.ts';
+import { Wayarea } from './Wayarea.ts';
 import { CalculationInterval } from './CalculationInterval.ts';
-import {
-  ChannelAids,
-  ChannelBottom,
-  ChannelEdge,
-  ChannelLanes,
-  ChannelLightPollution,
-  ChannelTrafficComplexity,
-  ChannelTrafficVolume,
-  ChannelType,
-} from './ChannelSettings.ts';
-import {
-  CrossCurrent,
-  LongitudinalCurrent,
-  WaveHeight,
-  WindSpeed,
-} from './EnvironmentSettings.ts';
 import { Change } from '../services/BrowserStorage/Change.ts';
-import { useRiskSettings } from '../contexts/RiskSettingsContext.tsx';
+import { useRiskSettings } from '../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
+import { BoatManeuverabilityCoefficient } from './BoatManeuverabilityCoefficient.ts';
+import { BoatTurningRadiusCoefficient } from './BoatTurningRadiusCoefficient.ts';
+import { BoatSpeed } from './BoatSpeed.ts';
+import { ChannelLanes } from './ChannelLanes.ts';
+import { ChannelType } from './ChannelType.ts';
+import { ChannelBottom } from './ChannelBottom.ts';
+import { ChannelEdge } from './ChannelEdge.ts';
+import { ChannelAids } from './ChannelAids.ts';
+import { ChannelLightPollution } from './ChannelLightPollution.ts';
+import { ChannelTrafficVolume } from './ChannelTrafficVolume.ts';
+import { ChannelTrafficComplexity } from './ChannelTrafficComplexity.ts';
+import { WindSpeed } from './WindSpeed.ts';
+import { CrossCurrent } from './CrossCurrent.ts';
+import { LongitudinalCurrent } from './LongitudinalCurrent.ts';
+import { WaveHeight } from './WaveHeight.ts';
 
 export function useTypes() {
   const { t } = useTranslation('types');
   const { riskSettings } = useRiskSettings();
 
   function BrowserSettingsContextDataToString(
-    option: BrowserSettingsContextData
+    option: BrowserStorageContextData
   ): string {
     return !!option.date
       ? t('BrowserSettingsContextData', {
@@ -46,7 +40,7 @@ export function useTypes() {
         });
   }
 
-  function RivResultPropertyToString(columnKey: RivResultProperty): string {
+  function RivResultPropertyToString(columnKey: RiskProperty): string {
     return t(`RivResultProperty.${columnKey}`);
   }
 
@@ -55,98 +49,98 @@ export function useTypes() {
   }
 
   function RivResultPropertyToValue(
-    columnKey: RivResultProperty,
-    row: RivResultProperties
+    columnKey: RiskProperty,
+    row: RiskProperties
   ): string | number | boolean {
     switch (columnKey) {
       // ID values
-      case RivResultProperty.point_index:
-      case RivResultProperty.GDO_GID:
-      case RivResultProperty.VAYLAT:
+      case RiskProperty.point_index:
+      case RiskProperty.GDO_GID:
+      case RiskProperty.VAYLAT:
         return row[columnKey];
       // Calculation results (all numbers)
-      case RivResultProperty.RISK_INDEX_SUM:
-      case RivResultProperty.RIV_1_channel:
-      case RivResultProperty.RIV_2_bend:
-      case RivResultProperty.RIV_3_s_bend:
-      case RivResultProperty.RIV_3_u_bend:
-      case RivResultProperty.RIV_4_traffic_complexity:
-      case RivResultProperty.RIV_5_reduced_visibility:
-      case RivResultProperty.RIV_6_light_pollution:
-      case RivResultProperty.PF_1_channel:
-      case RivResultProperty.PF_2_bend:
-      case RivResultProperty.PF_3_s_bend:
-      case RivResultProperty.PF_3_u_bend:
-      case RivResultProperty.PF_4_traffic_complexity:
-      case RivResultProperty.PF_5_reduced_visibility:
-      case RivResultProperty.PF_6_light_pollution_value:
-      case RivResultProperty.W_atn:
-      case RivResultProperty.W_bank_clearance:
-      case RivResultProperty.W_bottom_surface:
-      case RivResultProperty.W_channel_depth:
-      case RivResultProperty.W_cross_current:
-      case RivResultProperty.W_longitudinal_current:
-      case RivResultProperty.W_manoeuvrability:
-      case RivResultProperty.W_speed:
-      case RivResultProperty.W_wave_height:
-      case RivResultProperty.W_wind:
-      case RivResultProperty.bend_angle:
-      case RivResultProperty.bend_radius:
-      case RivResultProperty.bend_S_length:
-      case RivResultProperty.bend_U_length:
-      case RivResultProperty.BSI:
-      case RivResultProperty.channel_depth_value:
-      case RivResultProperty.PF_bend1:
-      case RivResultProperty.PF_bend2:
-      case RivResultProperty.W_channel:
-      case RivResultProperty.MID_POINT:
+      case RiskProperty.RISK_INDEX_SUM:
+      case RiskProperty.RIV_1_channel:
+      case RiskProperty.RIV_2_bend:
+      case RiskProperty.RIV_3_s_bend:
+      case RiskProperty.RIV_3_u_bend:
+      case RiskProperty.RIV_4_traffic_complexity:
+      case RiskProperty.RIV_5_reduced_visibility:
+      case RiskProperty.RIV_6_light_pollution:
+      case RiskProperty.PF_1_channel:
+      case RiskProperty.PF_2_bend:
+      case RiskProperty.PF_3_s_bend:
+      case RiskProperty.PF_3_u_bend:
+      case RiskProperty.PF_4_traffic_complexity:
+      case RiskProperty.PF_5_reduced_visibility:
+      case RiskProperty.PF_6_light_pollution_value:
+      case RiskProperty.W_atn:
+      case RiskProperty.W_bank_clearance:
+      case RiskProperty.W_bottom_surface:
+      case RiskProperty.W_channel_depth:
+      case RiskProperty.W_cross_current:
+      case RiskProperty.W_longitudinal_current:
+      case RiskProperty.W_manoeuvrability:
+      case RiskProperty.W_speed:
+      case RiskProperty.W_wave_height:
+      case RiskProperty.W_wind:
+      case RiskProperty.bend_angle:
+      case RiskProperty.bend_radius:
+      case RiskProperty.bend_S_length:
+      case RiskProperty.bend_U_length:
+      case RiskProperty.BSI:
+      case RiskProperty.channel_depth_value:
+      case RiskProperty.PF_bend1:
+      case RiskProperty.PF_bend2:
+      case RiskProperty.W_channel:
+      case RiskProperty.MID_POINT:
         return row[columnKey];
       // Input types, many of which have special values
       //  so we'll just take them from browser itself because they
       //  should be removed from backend anyway
-      case RivResultProperty.aids_to_navigation_category:
+      case RiskProperty.aids_to_navigation_category:
         return ChannelAidsToString(riskSettings.channel.aids_to_navigation);
-      case RivResultProperty.bottom_surface_category:
+      case RiskProperty.bottom_surface_category:
         return ChannelBottomToString(riskSettings.channel.bottom_surface);
-      case RivResultProperty.channel_edge_type:
+      case RiskProperty.channel_edge_type:
         return ChannelEdgeToString(riskSettings.channel.channel_edge);
-      case RivResultProperty.channel_type:
+      case RiskProperty.channel_type:
         return ChannelTypeToString(riskSettings.channel.type);
-      case RivResultProperty.cross_current_category:
+      case RiskProperty.cross_current_category:
         return CrossCurrentToString(riskSettings.environment.cross_current);
-      case RivResultProperty.longitudinal_current_category:
+      case RiskProperty.longitudinal_current_category:
         return LongitudinalCurrentToString(
           riskSettings.environment.longitudinal_current
         );
-      case RivResultProperty.number_of_lanes:
+      case RiskProperty.number_of_lanes:
         return ChannelLanesToString(riskSettings.channel.number_of_lanes);
-      case RivResultProperty.PF_6_light_pollution:
+      case RiskProperty.PF_6_light_pollution:
         return ChannelLightPollutionToString(
           riskSettings.channel.light_pollution
         );
-      case RivResultProperty.PF_traffic_complexity:
+      case RiskProperty.PF_traffic_complexity:
         return ChannelTrafficComplexityToString(
           riskSettings.channel.traffic_complexity
         );
-      case RivResultProperty.PF_traffic_value:
+      case RiskProperty.PF_traffic_value:
         return row[columnKey]; // This might've been an intermediate result
-      case RivResultProperty.PF_traffic_volume:
+      case RiskProperty.PF_traffic_volume:
         return ChannelTrafficVolumeToString(
           riskSettings.channel.traffic_volume
         );
-      case RivResultProperty.vessel_speed_category:
+      case RiskProperty.vessel_speed_category:
         return BoatSpeedToString(riskSettings.boat.speed);
-      case RivResultProperty.visibility:
+      case RiskProperty.visibility:
         return riskSettings.channel.visibility;
-      case RivResultProperty.wave_height_category:
+      case RiskProperty.wave_height_category:
         return WaveHeightToString(riskSettings.environment.wave_height);
-      case RivResultProperty.wind_speed_category:
+      case RiskProperty.wind_speed_category:
         return WindSpeedToString(riskSettings.environment.wind_speed);
       // Ignore the following:
       default:
-      case RivResultProperty.draft_is_greater_than_depth:
-      case RivResultProperty.ROUTELINE:
-      case RivResultProperty.SORTING_INDEX:
+      case RiskProperty.draft_is_greater_than_depth:
+      case RiskProperty.ROUTELINE:
+      case RiskProperty.SORTING_INDEX:
         return '';
     }
   }
@@ -167,7 +161,7 @@ export function useTypes() {
     return t(`BoatSpeed.${value}`);
   }
 
-  function WayareaNameToString(wayareaName?: WayareaName): string {
+  function WayareaNameToString(wayareaName?: Wayarea): string {
     return wayareaName
       ? t('WayareaNameTitle', { wayareaName })
       : t('WayareaNameTitleNone');

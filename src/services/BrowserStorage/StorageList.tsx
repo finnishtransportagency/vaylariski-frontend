@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 import Paper from '@mui/material/Paper';
 import { CustomText } from '../../components/CustomText/CustomText.tsx';
-import { useRiskSettings } from '../../contexts/RiskSettingsContext.tsx';
+import { useRiskSettings } from '../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { useTranslation } from 'react-i18next';
 import { useTypes } from '../../types/useTypes.tsx';
 

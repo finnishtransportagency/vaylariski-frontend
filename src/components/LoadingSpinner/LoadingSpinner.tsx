@@ -1,6 +1,6 @@
 import { Backdrop, CircularProgress } from '@mui/material';
 
-import { useSpinner } from '../../contexts/SpinnerContext.tsx';
+import { useSpinner } from '../../contexts/SpinnerContext/SpinnerContext.tsx';
 
 export default function LoadingSpinner() {
   const { spinnerVisibility } = useSpinner();

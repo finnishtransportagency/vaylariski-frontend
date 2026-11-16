@@ -1,17 +1,18 @@
-import { BoatSpeed } from '../../types/BoatSettings.ts';
 import {
   BrowserStorageContents,
   isBrowserStorageContents,
 } from '../../types/BrowserStorageContents.ts';
-import { ChannelEdge, ChannelType } from '../../types/ChannelSettings.ts';
-import { WindSpeed } from '../../types/EnvironmentSettings.ts';
 import { RiskSettings } from '../../types/RiskSettings.ts';
 import { RISK_SETTING_DEFAULTS } from '../../constants/defaults.ts';
-import { useRiskSettings } from '../../contexts/RiskSettingsContext.tsx';
-import { useBrowserSettings } from '../../contexts/BrowserSettingsContext.tsx';
-import { BrowserSettingsContextData } from '../../types/BrowserSettingsContextData.ts';
+import { useRiskSettings } from '../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
+import { useBrowserStorageContext } from '../../contexts/BrowserStorageContext/BrowserStorageContext.tsx';
+import { BrowserStorageContextData } from '../../contexts/BrowserStorageContext/BrowserStorageContextData.ts';
+import { BoatSpeed } from '../../types/BoatSpeed.ts';
+import { ChannelEdge } from '../../types/ChannelEdge.ts';
+import { ChannelType } from '../../types/ChannelType.ts';
+import { WindSpeed } from '../../types/WindSpeed.ts';
 
-export const DEFAULT_BROWSER_SETTINGS: BrowserSettingsContextData = {
+export const DEFAULT_BROWSER_SETTINGS: BrowserStorageContextData = {
   name: 'Oletusparametrit',
   date: undefined,
   inUse: true,
@@ -302,7 +303,7 @@ function keys(): string[] {
 
 function loadFromBrowserStorage(
   name?: string
-): BrowserSettingsContextData | undefined {
+): BrowserStorageContextData | undefined {
   if (!name) return undefined;
   const contentsAsString = window.localStorage.getItem(name);
   if (!contentsAsString) return undefined;
@@ -323,13 +324,13 @@ function loadFromBrowserStorage(
   };
 }
 
-function loadAllFromBrowserStorage(): BrowserSettingsContextData[] {
+function loadAllFromBrowserStorage(): BrowserStorageContextData[] {
   return keys()
     .map(loadFromBrowserStorage)
     .filter((content) => !!content);
 }
 
-function saveAllToBrowserStorage(contents: BrowserSettingsContextData[]) {
+function saveAllToBrowserStorage(contents: BrowserStorageContextData[]) {
   // Clear old state to make sure we don't keep outdated content
   window.localStorage.clear();
   contents.forEach((content) => {
@@ -346,7 +347,7 @@ function saveAllToBrowserStorage(contents: BrowserSettingsContextData[]) {
 export default function useBrowserStorage() {
   const { riskSettings, setRiskSettings } = useRiskSettings();
   // Don't store default parameters for no reason as the implementation knows them
-  const { contents, setContents } = useBrowserSettings();
+  const { contents, setContents } = useBrowserStorageContext();
 
   function restoreSettings(name: string): boolean {
     if (name === DEFAULT_BROWSER_SETTINGS.name) {

@@ -1,31 +1,31 @@
 import { LatLngLiteral } from 'leaflet';
-import { RivFeature } from '../../../types/RivResult.ts';
-import { RivResultProperties } from '../../../types/RivResultProperties.ts';
+import { RiskProperties } from '../../../types/RiskProperties.ts';
 import RiskPopup from '../RiskPopup.tsx';
-import { RIVTrafficLight } from '../../../types/RIVTrafficLight.ts';
+import { TrafficLight } from '../../../types/TrafficLight.ts';
 import { CSSColorCode } from '../../../types/CSSColorCode.ts';
 import { CircleMarker } from 'react-leaflet';
 import { CircleMarker as LCircleMarker } from 'leaflet';
 import { useEffect, useRef, useState } from 'react';
+import { GeoPoint } from '../../../types/GeoJson.ts';
 
 type Props = {
-  readonly riskFeature: RivFeature;
-  readonly trafficLights: RIVTrafficLight;
+  readonly riskPoint: GeoPoint<RiskProperties>;
+  readonly trafficLights: TrafficLight;
   readonly selectedPointIndex?: number;
   readonly selectPointIndex: (pointIndex: number) => void;
 };
 
 export default function RiskMarker({
-  riskFeature,
+  riskPoint,
   trafficLights,
   selectedPointIndex,
   selectPointIndex,
 }: Props) {
   const location: LatLngLiteral = {
-    lat: riskFeature.geometry.coordinates[1],
-    lng: riskFeature.geometry.coordinates[0],
+    lat: riskPoint.geometry.coordinates[1],
+    lng: riskPoint.geometry.coordinates[0],
   };
-  const risk: RivResultProperties = riskFeature.properties;
+  const risk: RiskProperties = riskPoint.properties;
 
   const [style, setStyle] = useState<'danger' | 'safe' | 'risky' | 'unknown'>(
     'unknown'

@@ -1,10 +1,7 @@
 import { useState } from 'react';
 
-import { Angle } from '../../../../types/Angle.ts';
-import useBackend from '../../../../services/Backend/useBackend.ts';
-import { useWayarea } from '../../../../contexts/NewWayareaContext.tsx';
-import { RivResult } from '../../../../types/RivResult.ts';
-import { RivResultProperties } from '../../../../types/RivResultProperties.ts';
+import { Angle } from './Angle.ts';
+import { RiskProperties } from '../../../../types/RiskProperties.ts';
 
 export default function useOverrideTab() {
   const newAngle: Angle = {
@@ -13,13 +10,9 @@ export default function useOverrideTab() {
     S_BEND: '',
     BEND_ANGLE: '',
   };
-
-  const {} = useBackend();
-  const { selected: selectedWayarea } = useWayarea();
   const [selectedGDO_GIDs, setSelectedGDO_GIDs] = useState<number[]>([]);
-
   const [textFieldHasContent, setTextFieldHasContent] = useState<
-    RivResultProperties[]
+    RiskProperties[]
   >([]);
   const [allGDOGIDs, setAllGDOGIDs] = useState<number[]>([]);
 
@@ -77,7 +70,7 @@ export default function useOverrideTab() {
   return {
     newAngle,
     allGDOGIDs,
-    selectedWayarea,
+    selectedWayarea: undefined,
     selectedGDO_GIDs,
     textFieldHasContent,
     handleMenuItemClick: (newValue?: number, index?: number) => {},

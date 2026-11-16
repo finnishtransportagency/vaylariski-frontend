@@ -2,7 +2,7 @@ import { ReactNode, useState } from 'react';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import styles from './CustomTabs.module.css';
-import { useCustomTab } from '../../contexts/CustomTabContext.tsx';
+import { useCustomTab } from '../../contexts/CustomTabContext/CustomTabContext.tsx';
 
 type TabOption = {
   readonly label: string;

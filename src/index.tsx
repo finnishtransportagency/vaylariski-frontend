@@ -7,8 +7,6 @@ import reportWebVitals from './reportWebVitals.js';
 
 import 'leaflet/dist/leaflet.css';
 import './index.css';
-import './styles/generalStyles.css';
-import './styles/tab.css';
 
 const domNode = document.getElementById('root')!;
 const root = createRoot(domNode);

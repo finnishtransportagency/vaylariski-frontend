@@ -1,7 +1,7 @@
 import { Divider, Grid } from '@mui/material';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
-import { CustomRangeMultiplier } from '../../../../components/CustomPrefix/CustomPrefix.tsx';
-import { useRiskSettings } from '../../../../contexts/RiskSettingsContext.tsx';
+import { CustomRangeMultiplier } from '../../../../components/CustomRangeMultiplier/CustomRangeMultiplier.tsx';
+import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { CustomRangeSelect } from '../../../../components/CustomRangeSelect/CustomRangeSelect.tsx';
 import { CustomTooltip } from '../../../../components/CustomTooltip/CustomTooltip.tsx';
 import { ReactNode } from 'react';

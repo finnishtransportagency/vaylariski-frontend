@@ -4,24 +4,25 @@ import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
 import CustomAutoComplete from '../../../../components/CustomAutoComplete/CustomAutoComplete.tsx';
 import { DefaultShip } from '../../../../types/DefaultShip.ts';
 import CustomNumber from '../../../../components/CustomNumber/CustomNumber.tsx';
-import { CustomReadOnlyTextField } from '../../../../components/CustomForm/CustomReadOnlyTextField.tsx';
-import { useDefaultShip } from '../../../../contexts/NewBoatContext.tsx';
+import { CustomReadOnlyTextField } from '../../../../components/CustomText/CustomReadOnlyTextField.tsx';
+import { useDefaultShip } from '../../../../contexts/BoatContext/BoatContext.tsx';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
-import { useRiskSettings } from '../../../../contexts/RiskSettingsContext.tsx';
-import { CustomReadOnlyNumber } from '../../../../components/CustomForm/CustomReadOnlyNumber.tsx';
-import {
-  BoatManeuverabilityCoefficient,
-  BoatSpeed,
-  BoatTurningRadiusCoefficient,
-} from '../../../../types/BoatSettings.ts';
+import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
+import { CustomReadOnlyNumber } from '../../../../components/CustomNumber/CustomReadOnlyNumber.tsx';
 import { Trans, useTranslation } from 'react-i18next';
 import { useTypes } from '../../../../types/useTypes.tsx';
 import { TRANSLATION_SHORTHANDS } from '../../../../i18n/TranslationShorthands.tsx';
+import { useUserSelection } from '../../../../contexts/UserSelectionContext/UserSelectionContext.tsx';
+import { BoatSpeed } from '../../../../types/BoatSpeed.ts';
+import { BoatManeuverabilityCoefficient } from '../../../../types/BoatManeuverabilityCoefficient.ts';
+import { BoatTurningRadiusCoefficient } from '../../../../types/BoatTurningRadiusCoefficient.ts';
 
 export default function BoatTab() {
   const { t } = useTranslation('boatTab');
   const { boat } = useRiskSettings();
-  const { defaultShips, selected, selectDefaultShip } = useDefaultShip();
+  const { defaultShips } = useDefaultShip();
+  const { selectedDefaultShip: selected, selectDefaultShip } =
+    useUserSelection();
   const {
     BoatManeuverabilityCoefficientToString,
     BoatTurningRadiusCoefficientToString,

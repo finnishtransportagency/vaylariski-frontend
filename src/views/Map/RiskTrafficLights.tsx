@@ -2,26 +2,21 @@ import { CardContent, Slider, Grid } from '@mui/material';
 import { useState } from 'react';
 
 import { CSSColorCode } from '../../types/CSSColorCode.ts';
-import { useNotification } from '../../contexts/NotificationContext.tsx';
-import { useRisk } from '../../contexts/NewRiskContext.tsx';
+import { useNotification } from '../../contexts/NotificationContext/NotificationContext.tsx';
+import { useRisk } from '../../contexts/RiskContext/RiskContext.tsx';
 import { CustomText } from '../../components/CustomText/CustomText.tsx';
 import { useTranslation } from 'react-i18next';
 import { CustomTooltip } from '../../components/CustomTooltip/CustomTooltip.tsx';
-import { CustomSwitch } from '../../components/CustomSwitch/CustomSwitch.tsx';
-import { CustomRangeSelect } from '../../components/CustomRangeSelect/CustomRangeSelect.tsx';
-import { useTypes } from '../../types/useTypes.tsx';
-import { RivResultProperty } from '../../types/RivResultProperty.ts';
 import { CustomTextButton } from '../../components/CustomButton/CustomTextButton.tsx';
 
 export default function RiskTrafficLights() {
   const { t } = useTranslation('riskTrafficLights');
-  const { RivResultPropertyToString } = useTypes();
-  const { RIVTrafficLight, setRIVTrafficLight } = useRisk();
+  const { trafficLight: RIVTrafficLight, setTrafficLight: setRIVTrafficLight } =
+    useRisk();
   const { setNotificationStatus } = useNotification();
 
   const [tempRIVTrafficLight, setTempRIVTrafficLight] =
     useState(RIVTrafficLight);
-  const [showOld, setShowOld] = useState<boolean>(false);
 
   const minDistance = 0;
   const maxSliderValue = 50;
@@ -70,36 +65,6 @@ export default function RiskTrafficLights() {
           <CustomTooltip>{t('TitleTooltip')}</CustomTooltip>
         </Grid>
         <Grid size={12}>
-          <CustomSwitch
-            id="show-numbers"
-            label={t('ShowNumbersToggle')}
-            checked={showOld}
-            onChange={setShowOld}
-          />
-        </Grid>
-      </Grid>
-
-      {showOld && (
-        <>
-          <Grid size={12}>
-            <CustomRangeSelect
-              unit={RivResultPropertyToString(RivResultProperty.RISK_INDEX_SUM)}
-              upperLimit={tempRIVTrafficLight.green}
-              value={tempRIVTrafficLight.green}
-            />
-          </Grid>
-          <Grid size={12}>
-            <CustomRangeSelect
-              unit={RivResultPropertyToString(RivResultProperty.RISK_INDEX_SUM)}
-              upperLimit={tempRIVTrafficLight.yellow}
-              value={tempRIVTrafficLight.yellow}
-            />
-          </Grid>
-        </>
-      )}
-
-      {!showOld && (
-        <Grid size={12}>
           <Slider
             sx={{
               width: '100%',
@@ -142,26 +107,26 @@ export default function RiskTrafficLights() {
             onChange={handleChange}
           />
         </Grid>
-      )}
-      <Grid size={12}>
-        <CustomTextButton
-          label={t('SubmitButton')}
-          disabled={
-            !(
-              tempRIVTrafficLight.green < tempRIVTrafficLight.yellow &&
-              tempRIVTrafficLight.yellow < tempRIVTrafficLight.red
-            )
-          }
-          variant="contained"
-          onClick={() => {
-            setRIVTrafficLight(tempRIVTrafficLight);
-            setNotificationStatus({
-              severity: 'success',
-              message: t('SubmitNotification'),
-              visible: true,
-            });
-          }}
-        />
+        <Grid size={12}>
+          <CustomTextButton
+            label={t('SubmitButton')}
+            disabled={
+              !(
+                tempRIVTrafficLight.green < tempRIVTrafficLight.yellow &&
+                tempRIVTrafficLight.yellow < tempRIVTrafficLight.red
+              )
+            }
+            variant="contained"
+            onClick={() => {
+              setRIVTrafficLight(tempRIVTrafficLight);
+              setNotificationStatus({
+                severity: 'success',
+                message: t('SubmitNotification'),
+                visible: true,
+              });
+            }}
+          />
+        </Grid>
       </Grid>
     </CardContent>
   );

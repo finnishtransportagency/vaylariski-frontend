@@ -1,15 +1,13 @@
 import { Grid } from '@mui/material';
 
 import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
-import { useRiskSettings } from '../../../../contexts/RiskSettingsContext.tsx';
-import {
-  CrossCurrent,
-  LongitudinalCurrent,
-  WaveHeight,
-  WindSpeed,
-} from '../../../../types/EnvironmentSettings.ts';
-import { ChannelType } from '../../../../types/ChannelSettings.ts';
+import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { useTypes } from '../../../../types/useTypes.tsx';
+import { WindSpeed } from '../../../../types/WindSpeed.ts';
+import { CrossCurrent } from '../../../../types/CrossCurrent.ts';
+import { ChannelType } from '../../../../types/ChannelType.ts';
+import { LongitudinalCurrent } from '../../../../types/LongitudinalCurrent.ts';
+import { WaveHeight } from '../../../../types/WaveHeight.ts';
 
 export default function EnvironmentTab() {
   const { channel, environment } = useRiskSettings();

@@ -1,14 +1,14 @@
 import { Grid } from '@mui/material';
-import { useRiskSettings } from '../../../../contexts/RiskSettingsContext.tsx';
+import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import CustomNumber from '../../../../components/CustomNumber/CustomNumber.tsx';
 
 import { Divider } from '@mui/material';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
 import { CustomTooltip } from '../../../../components/CustomTooltip/CustomTooltip.tsx';
-import { CustomRangeMultiplier } from '../../../../components/CustomPrefix/CustomPrefix.tsx';
-import { ChannelType } from '../../../../types/ChannelSettings.ts';
+import { CustomRangeMultiplier } from '../../../../components/CustomRangeMultiplier/CustomRangeMultiplier.tsx';
 import { useTypes } from '../../../../types/useTypes.tsx';
 import { Trans, useTranslation } from 'react-i18next';
+import { ChannelType } from '../../../../types/ChannelType.ts';
 
 export default function MultipliersTab() {
   const { channel, environment, boat, multipliers } = useRiskSettings();

@@ -1,26 +1,23 @@
 import { BendSettings } from '../types/BendSettings.ts';
-import { BoatSettings, BoatSpeed } from '../types/BoatSettings.ts';
+import { BoatSettings } from '../types/BoatSettings.ts';
+import { BoatSpeed } from '../types/BoatSpeed.ts';
 import { CalculationInterval } from '../types/CalculationInterval.ts';
-import {
-  ChannelAids,
-  ChannelBottom,
-  ChannelEdge,
-  ChannelLanes,
-  ChannelLightPollution,
-  ChannelSettings,
-  ChannelTrafficComplexity,
-  ChannelTrafficVolume,
-  ChannelType,
-} from '../types/ChannelSettings.ts';
-import {
-  CrossCurrent,
-  EnvironmentSettings,
-  LongitudinalCurrent,
-  WaveHeight,
-  WindSpeed,
-} from '../types/EnvironmentSettings.ts';
+import { ChannelAids } from '../types/ChannelAids.ts';
+import { ChannelBottom } from '../types/ChannelBottom.ts';
+import { ChannelEdge } from '../types/ChannelEdge.ts';
+import { ChannelLanes } from '../types/ChannelLanes.ts';
+import { ChannelLightPollution } from '../types/ChannelLightPollution.ts';
+import { ChannelSettings } from '../types/ChannelSettings.ts';
+import { ChannelTrafficComplexity } from '../types/ChannelTrafficComplexity.ts';
+import { ChannelTrafficVolume } from '../types/ChannelTrafficVolume.ts';
+import { ChannelType } from '../types/ChannelType.ts';
+import { CrossCurrent } from '../types/CrossCurrent.ts';
+import { EnvironmentSettings } from '../types/EnvironmentSettings.ts';
+import { LongitudinalCurrent } from '../types/LongitudinalCurrent.ts';
 import { MultiplierSettings } from '../types/MultiplierSettings.ts';
 import { RiskSettings } from '../types/RiskSettings.ts';
+import { WaveHeight } from '../types/WaveHeight.ts';
+import { WindSpeed } from '../types/WindSpeed.ts';
 
 export const BOAT_SETTING_DEFAULTS: BoatSettings = {
   length: 210,
