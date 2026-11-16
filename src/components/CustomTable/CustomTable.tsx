@@ -10,11 +10,7 @@ import {
 import styles from './CustomTable.module.css';
 import useCustomTable, { CustomSortColumn } from './useCustomTable.ts';
 import { CustomText } from '../CustomText/CustomText.tsx';
-
-export type ColumnData<V> = {
-  readonly key: V;
-  readonly name: string;
-};
+import { useTranslation } from 'react-i18next';
 
 export type RowData<T> = {
   readonly id: number;
@@ -25,13 +21,16 @@ export type GetFunction<T, V> = (
   row: RowData<T>
 ) => string | boolean | number;
 
+export type GetLabel<V> = (columnKey: V) => string;
+
 type Props<T, V> = {
   readonly className: string;
-  readonly columns: ColumnData<V>[];
+  readonly columns: V[];
   readonly rows: RowData<T>[];
   readonly onClick: (row: RowData<T>) => void;
   readonly selectedRowId?: number;
   readonly getValue: GetFunction<T, V>;
+  readonly getLabel: GetLabel<V>;
 };
 
 export function CustomTable<T, V extends string>({
@@ -41,11 +40,13 @@ export function CustomTable<T, V extends string>({
   onClick,
   selectedRowId,
   getValue,
+  getLabel,
 }: Props<T, V>) {
+  const { t } = useTranslation('customTable');
   if (rows.length < 1) {
     return (
       <CustomText
-        label="Ei tuloksia"
+        label={t('NoResults')}
         textAlign="center"
         verticalAlign="middle"
         style="big"
@@ -75,7 +76,10 @@ export function CustomTable<T, V extends string>({
     <DataGrid<RowData<T>>
       className={className}
       ref={gridRef}
-      columns={columns}
+      columns={columns.map((col) => ({
+        key: col,
+        name: getLabel(col),
+      }))}
       rows={sortedRows}
       sortColumns={sortColumn ? [sortColumn] : []}
       onSortColumnsChange={(newSortColumns: SortColumn[]) => {

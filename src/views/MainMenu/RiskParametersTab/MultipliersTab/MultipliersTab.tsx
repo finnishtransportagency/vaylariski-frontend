@@ -6,122 +6,15 @@ import { Divider } from '@mui/material';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
 import { CustomTooltip } from '../../../../components/CustomTooltip/CustomTooltip.tsx';
 import { CustomRangeMultiplier } from '../../../../components/CustomPrefix/CustomPrefix.tsx';
-import { ChannelEdge, ChannelType } from '../../../../types/ChannelSettings.ts';
-import { BoatSpeed } from '../../../../types/BoatSettings.ts';
-import { WindSpeed } from '../../../../types/EnvironmentSettings.ts';
-import { ReactNode } from 'react';
+import { ChannelType } from '../../../../types/ChannelSettings.ts';
+import { useTypes } from '../../../../types/useTypes.tsx';
+import { Trans, useTranslation } from 'react-i18next';
 
 export default function MultipliersTab() {
   const { channel, environment, boat, multipliers } = useRiskSettings();
-
-  let shipSpeedLabel;
-  switch (boat.speed) {
-    case BoatSpeed.SLOW:
-      shipSpeedLabel = 'Hidas alus';
-      break;
-    case BoatSpeed.MODERATE:
-      shipSpeedLabel = 'Keskinopea alus';
-      break;
-    case BoatSpeed.FAST:
-      shipSpeedLabel = 'Nopea alus';
-      break;
-  }
-
-  let channelEdgeLabel;
-  switch (channel.channel_edge) {
-    case ChannelEdge.GENTLE:
-      channelEdgeLabel = `${shipSpeedLabel}, loivat väylän reunat`;
-      break;
-    case ChannelEdge.SLOPING:
-      channelEdgeLabel = `${shipSpeedLabel}, viistot väylän reunat`;
-      break;
-    case ChannelEdge.STEEP:
-      channelEdgeLabel = `${shipSpeedLabel}, jyrkät väylän reunat`;
-      break;
-  }
-
-  let windSpeedLabel;
-  switch (environment.wind_speed) {
-    case WindSpeed.MILD:
-      windSpeedLabel = `${shipSpeedLabel}, heikko tuuli`;
-      break;
-    case WindSpeed.MODERATE:
-      windSpeedLabel = `${shipSpeedLabel}, keskiverto tuuli`;
-      break;
-    case WindSpeed.STRONG:
-      windSpeedLabel = `${shipSpeedLabel}, voimakas tuuli`;
-      break;
-  }
-
-  let channelDepthHeader: string;
-  let channelDepthDeepLabel: ReactNode;
-  let channelDepthMediumLabel: ReactNode;
-  let channelDepthShallowLabel: ReactNode;
-  switch (channel.type) {
-    case ChannelType.INNER:
-      channelDepthHeader = 'Väylän sisäosan kertoimet';
-      channelDepthDeepLabel = (
-        <>
-          {'väylän syvyys ≥ '}
-          {1.5 * boat.draft} metriä
-          {/* <CustomVariable variable="S" subscript="V" />
-              {' ≥ 1.5 × '}
-              <CustomVariable variable="S" subscript="L" /> */}
-        </>
-      );
-      channelDepthMediumLabel = (
-        <>
-          {' '}
-          {'väylän syvyys < '}
-          {1.5 * boat.draft} metriä
-          {/* 1.15 × <CustomVariable variable="S" subscript="L" /> ≤{' '}
-              <CustomVariable variable="S" subscript="V" /> {'<'} 1.5 ×{' '}
-              <CustomVariable variable="S" subscript="L" /> */}
-        </>
-      );
-      channelDepthShallowLabel = (
-        <>
-          {' '}
-          {'väylän syvyys < '}
-          {1.15 * boat.draft} metriä
-          {/* <CustomVariable variable="S" subscript="V" /> {'<'} 1.15 ×{' '}
-              <CustomVariable variable="S" subscript="L" /> */}
-        </>
-      );
-      break;
-    case ChannelType.OUTER:
-      channelDepthHeader = 'Väylän ulko-osan kertoimet';
-      channelDepthDeepLabel = (
-        <>
-          {' '}
-          {'väylän syvyys ≥ '}
-          {1.5 * boat.draft} metriä
-          {/* <CustomVariable variable="S" subscript="V" />
-              {' ≥ 1.5 × '}
-              <CustomVariable variable="S" subscript="L" /> */}
-        </>
-      );
-      channelDepthMediumLabel = (
-        <>
-          {' '}
-          {'väylän syvyys < '}
-          {1.5 * boat.draft} metriä
-          {/* 1.25 × <CustomVariable variable="S" subscript="L" /> ≤{' '}
-              <CustomVariable variable="S" subscript="V" /> {'<'} 1.5 ×{' '}
-              <CustomVariable variable="S" subscript="L" /> */}
-        </>
-      );
-      channelDepthShallowLabel = (
-        <>
-          {' '}
-          {'väylän syvyys < '}
-          {1.25 * boat.draft} metriä
-          {/* <CustomVariable variable="S" subscript="V" /> {'<'} 1.25 ×{' '}
-              <CustomVariable variable="S" subscript="L" /> */}
-        </>
-      );
-      break;
-  }
+  const { t } = useTranslation('multipliersTab');
+  const { type, ChannelEdgeMultiplierToString, WindSpeedMultiplierToString } =
+    useTypes();
 
   return (
     <Grid container size={10}>
@@ -130,7 +23,7 @@ export default function MultipliersTab() {
       </Grid>
       <Grid size={12}>
         <CustomText
-          label="Riskiarvojen painokertoimet"
+          label={type('WeightFactorsTitle')}
           style="big"
           textAlign="center"
         />
@@ -138,7 +31,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id={'weight-channel'}
-          label={'Väylä'}
+          label={type(`WeightFactorsShort.channel`)}
           step={1}
           value={multipliers.weight_factors.channel}
         />
@@ -146,7 +39,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id="weight-visibility"
-          label={'Heikentynyt näkyvyys'}
+          label={type(`WeightFactorsShort.reduced_visibility`)}
           step={1}
           value={multipliers.weight_factors.reduced_visibility}
         />
@@ -154,7 +47,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id="weight-light-pollution"
-          label={'Taustavalon voimakkuus'}
+          label={type(`WeightFactorsShort.light_pollution`)}
           step={1}
           value={multipliers.weight_factors.light_pollution}
         />
@@ -162,7 +55,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id={'weight-bend'}
-          label={'Mutka'}
+          label={type(`WeightFactorsShort.bend`)}
           step={1}
           value={multipliers.weight_factors.bend}
         />
@@ -170,7 +63,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id={'weight-s-bend'}
-          label={'S-mutka'}
+          label={type(`WeightFactorsShort.s_bend`)}
           step={1}
           value={multipliers.weight_factors.s_bend}
         />
@@ -178,7 +71,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id="weight-u-bend"
-          label={'U-mutka'}
+          label={type(`WeightFactorsShort.u_bend`)}
           step={1}
           value={multipliers.weight_factors.u_bend}
         />
@@ -186,7 +79,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id="weight-traffic-complexity"
-          label={'Liikenteen monimutkaisuus'}
+          label={type(`WeightFactorsShort.traffic_complexity`)}
           step={1}
           value={multipliers.weight_factors.traffic_complexity}
         />
@@ -196,22 +89,17 @@ export default function MultipliersTab() {
       </Grid>
 
       <Grid size={10}>
-        <CustomText label={channelDepthHeader} style="big" textAlign="center" />
+        <CustomText
+          label={t(`ChannelDepthTitle.${channel.type}`)}
+          style="big"
+          textAlign="center"
+        />
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
-          Aluksen kölin läheisyys kanavan pohjaan vaikuttaa aluksen
-          ohjailtavuuteen veden pohjavaikutuksen kautta.
-          <br />
-          Alla olevilla kertoimilla määritetään kuinka paljon merkitystä sille
-          annetaan.
-          <br />
-          Laivan syväys {boat.draft} metriä on otettu huomioon alla olevissa
-          raja-arvoissa.
-          {/* <br />
-              <CustomVariable variable="S" subscript="V" /> = väylän syvyys,{' '}
-              <CustomVariable variable="S" subscript="L" /> = laivan syväys ={' '}
-              {boatDraft} metriä */}
+          <Trans ns="multipliersTab" i18nKey="ChannelDepthTooltip">
+            {{ boat }}
+          </Trans>
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
@@ -219,7 +107,11 @@ export default function MultipliersTab() {
           id={`channel-depth-deep-${channel.type}`}
           value={multipliers.channel_depth[channel.type].deep}
         >
-          {channelDepthDeepLabel}
+          <Trans
+            ns="multipliersTab"
+            i18nKey="ChannelDepthAtLeast"
+            values={{ draft: 1.5 * boat.draft }}
+          />
         </CustomRangeMultiplier>
       </Grid>
       <Grid size={12}>
@@ -227,7 +119,11 @@ export default function MultipliersTab() {
           id={`channel-depth-medium-${channel.type}`}
           value={multipliers.channel_depth[channel.type].medium}
         >
-          {channelDepthMediumLabel}
+          <Trans
+            ns="multipliersTab"
+            i18nKey="ChannelDepthBelow"
+            values={{ draft: 1.5 * boat.draft }}
+          />
         </CustomRangeMultiplier>
       </Grid>
       <Grid size={12}>
@@ -235,31 +131,38 @@ export default function MultipliersTab() {
           id={`channel-depth-shallow-${channel.type}`}
           value={multipliers.channel_depth[channel.type].shallow}
         >
-          {channelDepthShallowLabel}
+          <Trans
+            ns="multipliersTab"
+            i18nKey="ChannelDepthBelow"
+            values={{
+              draft:
+                channel.type === ChannelType.INNER
+                  ? 1.15 * boat.draft
+                  : 1.25 * boat.draft,
+            }}
+          />
         </CustomRangeMultiplier>
       </Grid>
 
       <Grid size={10}>
         <CustomText
           style="big"
-          label="Väylän reunan kerroin"
+          label={type('ChannelEdgeMultiplierTitle')}
           textAlign="center"
         />
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
-          Kanavan reunojen muoto ja jyrkkyys vaikuttavat aluksen syrjäyttämän
-          veden käyttäytymiseen ja siten aluksen ohjailtavuuteen.
-          <br />
-          Mitä nopeammin alus kulkee, sitä enemmän vettä se syrjäyttää.
-          <br />
-          Alla oleva kerroin määrittää kuinka paljon merkitystä sille annetaan.
+          <Trans ns="multipliersTab" i18nKey="ChannelEdgeMultiplierTooltip" />
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
         <CustomNumber
           id={`edge_${boat.speed}_${channel.channel_edge}`}
-          label={channelEdgeLabel}
+          label={ChannelEdgeMultiplierToString(
+            boat.speed,
+            channel.channel_edge
+          )}
           value={multipliers.channel_edge[boat.speed][channel.channel_edge]}
         />
       </Grid>
@@ -268,25 +171,23 @@ export default function MultipliersTab() {
       </Grid>
       <Grid size={10}>
         <CustomText
-          label="Tuulen nopeuden kerroin"
+          label={type('WindSpeedMultiplierTitle')}
           style="big"
           textAlign="center"
         />
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
-          Kovan tuulen osuminen alukseen vaikuttaa aluksen ohjailtavuuteen.
-          <br />
-          Mitä nopeammin alus kulkee, sitä suurempi suhteellinen tuuli vaikuttaa
-          alukseen.
-          <br />
-          Alla oleva kerroin määrittää kuinka paljon merkitystä sille annetaan.
+          <Trans ns="multipliersTab" i18nKey="WindSpeedMultiplierTooltip" />
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
         <CustomNumber
           id={`wind_${boat.speed}_${environment.wind_speed}`}
-          label={windSpeedLabel}
+          label={WindSpeedMultiplierToString(
+            boat.speed,
+            environment.wind_speed
+          )}
           value={multipliers.wind_speed[boat.speed][environment.wind_speed]}
         />
       </Grid>

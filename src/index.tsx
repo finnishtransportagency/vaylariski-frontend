@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import './i18n/init.ts';
 import App from './App.tsx';
 import reportWebVitals from './reportWebVitals.js';
 

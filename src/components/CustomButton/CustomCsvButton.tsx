@@ -1,25 +1,23 @@
 import DownloadIcon from '@mui/icons-material/Download';
 import { Button } from '@mui/material';
 import { CSVLink } from 'react-csv';
-import {
-  ColumnData,
-  GetFunction,
-  RowData,
-} from '../CustomTable/CustomTable.tsx';
+import { GetFunction, GetLabel, RowData } from '../CustomTable/CustomTable.tsx';
+import { useTranslation } from 'react-i18next';
 
 export type Props<T, V> = {
   readonly fileName: string;
-  readonly columns: ColumnData<V>[];
+  readonly columns: V[];
   readonly rows: RowData<T>[];
   readonly getValue: GetFunction<T, V>;
+  readonly getLabel: GetLabel<V>;
 };
 
 function getCsvValue<T, V>(
-  column: ColumnData<V>,
+  column: V,
   row: RowData<T>,
   getValue: GetFunction<T, V>
 ): string {
-  const value = getValue(column.key, row);
+  const value = getValue(column, row);
   if (typeof value === 'number') {
     // changing points to commas for excel
     return value.toString().replace(/\./g, ',');
@@ -40,11 +38,14 @@ export function CustomCsvButton<T, V>({
   columns,
   rows,
   getValue,
+  getLabel,
 }: Props<T, V>) {
+  const { t } = useTranslation('customButton');
+
   // NOTE: CSVLink is unable to properly add the headers to the data, despite claiming support for it, so we need to do it all manually
   const disabled = rows.length < 1 || columns.length < 1;
   const data: string[][] = [];
-  data.push(columns.map((col) => col.name));
+  data.push(columns.map((col) => getLabel(col)));
   rows.forEach((row) => {
     data.push(columns.map((col) => getCsvValue(col, row, getValue)));
   });
@@ -62,7 +63,7 @@ export function CustomCsvButton<T, V>({
         style={{ color: 'white' }}
       >
         <DownloadIcon />
-        Lataa CSV
+        {t('CSVButtonLabel')}
       </CSVLink>
     </Button>
   );

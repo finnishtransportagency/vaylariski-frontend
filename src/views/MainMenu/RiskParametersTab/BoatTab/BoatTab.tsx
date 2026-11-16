@@ -2,26 +2,33 @@ import { Divider, Grid } from '@mui/material';
 
 import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
 import CustomAutoComplete from '../../../../components/CustomAutoComplete/CustomAutoComplete.tsx';
-import {
-  defaultShipToString,
-  DefaultShip,
-} from '../../../../types/DefaultShip.ts';
+import { DefaultShip } from '../../../../types/DefaultShip.ts';
 import CustomNumber from '../../../../components/CustomNumber/CustomNumber.tsx';
 import { CustomReadOnlyTextField } from '../../../../components/CustomForm/CustomReadOnlyTextField.tsx';
 import { useDefaultShip } from '../../../../contexts/NewBoatContext.tsx';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
 import { useRiskSettings } from '../../../../contexts/RiskSettingsContext.tsx';
 import { CustomReadOnlyNumber } from '../../../../components/CustomForm/CustomReadOnlyNumber.tsx';
-import { CustomVariable } from '../../../../components/CustomVariable/CustomVariable.tsx';
 import {
   BoatManeuverabilityCoefficient,
   BoatSpeed,
   BoatTurningRadiusCoefficient,
 } from '../../../../types/BoatSettings.ts';
+import { Trans, useTranslation } from 'react-i18next';
+import { useTypes } from '../../../../types/useTypes.tsx';
+import { TRANSLATION_SHORTHANDS } from '../../../../i18n/TranslationShorthands.tsx';
 
 export default function BoatTab() {
+  const { t } = useTranslation('boatTab');
   const { boat } = useRiskSettings();
   const { defaultShips, selected, selectDefaultShip } = useDefaultShip();
+  const {
+    BoatManeuverabilityCoefficientToString,
+    BoatTurningRadiusCoefficientToString,
+    BoatSpeedToString,
+    DefaultShipToString,
+    type,
+  } = useTypes();
 
   return (
     <Grid container spacing={1}>
@@ -32,10 +39,10 @@ export default function BoatTab() {
         <Grid size={12}>
           <CustomAutoComplete<DefaultShip>
             id="boat"
-            title="Valitse alus"
+            title={t('Select')}
             options={defaultShips}
             selected={selected}
-            getLabel={defaultShipToString}
+            getLabel={DefaultShipToString}
             setSelected={selectDefaultShip}
           />
         </Grid>
@@ -47,7 +54,7 @@ export default function BoatTab() {
           </Grid>
           <Grid size={12}>
             <CustomText
-              label="Valinnan tiedot"
+              label={t('SelectionTitle')}
               style="big"
               textAlign="center"
             />
@@ -55,35 +62,35 @@ export default function BoatTab() {
           <Grid size={3}>
             <CustomReadOnlyNumber
               id="boat-jnro"
-              label="Väylän tunnus"
+              label={type('DefaultShip.JNRO')}
               value={selected?.JNRO}
             />
           </Grid>
           <Grid size={9}>
             <CustomReadOnlyTextField
               id="boat-route"
-              label={'Väylän nimi'}
+              label={type('DefaultShip.VAY_NIMISU')}
               value={selected?.VAY_NIMISU}
             />
           </Grid>
           <Grid size={12}>
             <CustomReadOnlyTextField
               id="boat-label"
-              label={'Selite'}
+              label={type('DefaultShip.SELITE')}
               value={selected?.SELITE}
             />
           </Grid>
           <Grid size={3}>
             <CustomReadOnlyNumber
               id="boat-size"
-              label={'Koko'}
+              label={type('DefaultShip.KOKO')}
               value={selected?.KOKO}
             />
           </Grid>
           <Grid size={3}>
             <CustomReadOnlyTextField
               id="boat-hull"
-              label={'Runko kerroin'}
+              label={type('DefaultShip.RUNKO_TKERROIN')}
               value={selected?.RUNKO_TKERROIN}
             />
           </Grid>
@@ -93,12 +100,12 @@ export default function BoatTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={12}>
-        <CustomText label="Aluksen tiedot" style="big" textAlign="center" />
+        <CustomText label={t('BoatTitle')} style="big" textAlign="center" />
       </Grid>
       <Grid size={4}>
         <CustomNumber
           id="boat-length"
-          label="Pituus (m)"
+          label={type('Boat.length')}
           step={0.1}
           value={boat.length}
         />
@@ -106,7 +113,7 @@ export default function BoatTab() {
       <Grid size={4}>
         <CustomNumber
           id="boat-beam"
-          label="Leveys (m)"
+          label={type('Boat.beam')}
           step={0.1}
           value={boat.beam}
         />
@@ -114,7 +121,7 @@ export default function BoatTab() {
       <Grid size={4}>
         <CustomNumber
           id="boat-draft"
-          label="Syväys (m)"
+          label={type('Boat.draft')}
           step={0.1}
           value={boat.draft}
         />
@@ -122,21 +129,21 @@ export default function BoatTab() {
       <Grid size={12}>
         <CustomSelect<BoatSpeed>
           id="boat-speed"
-          label="Nopeus"
+          label={type('Boat.speed')}
           value={boat.speed}
           onChange={() => {}}
           options={[
             {
               value: BoatSpeed.SLOW,
-              label: 'Hidas (5 ≤ v < 8 solmua)',
+              label: BoatSpeedToString(BoatSpeed.SLOW),
             },
             {
               value: BoatSpeed.MODERATE,
-              label: 'Keskiverto (8 ≤ v < 12 solmua)',
+              label: BoatSpeedToString(BoatSpeed.MODERATE),
             },
             {
               value: BoatSpeed.FAST,
-              label: 'Nopea (v ≥ 12 solmua)',
+              label: BoatSpeedToString(BoatSpeed.FAST),
             },
           ]}
         />
@@ -145,27 +152,32 @@ export default function BoatTab() {
         <CustomSelect<BoatManeuverabilityCoefficient>
           id="boat-c-maneuverability"
           label={
-            <>
-              Ohjailtavuusparametri{' '}
-              <CustomVariable variable="C" subscript="M" />
-            </>
+            <Trans
+              ns="types"
+              i18nKey="Boat.maneuverability_coefficient"
+              components={TRANSLATION_SHORTHANDS}
+            />
           }
           value={boat.maneuverability_coefficient}
           onChange={() => {}}
           options={[
             {
               value: BoatManeuverabilityCoefficient.GOOD,
-              label:
-                '1.3 - (Hyvä) - (Twin-propeller ships, RoPax ships, and cruise ships)',
+              label: BoatManeuverabilityCoefficientToString(
+                BoatManeuverabilityCoefficient.GOOD
+              ),
             },
             {
               value: BoatManeuverabilityCoefficient.AVERAGE,
-              label:
-                '1.5 - (Keskiverto) - (Container ships, car carriers, RoRo ships, LNG ships, and LPG ships)',
+              label: BoatManeuverabilityCoefficientToString(
+                BoatManeuverabilityCoefficient.AVERAGE
+              ),
             },
             {
               value: BoatManeuverabilityCoefficient.WEAK,
-              label: '1.8 - (Heikko) - (Tankers, bulk carriers)',
+              label: BoatManeuverabilityCoefficientToString(
+                BoatManeuverabilityCoefficient.WEAK
+              ),
             },
           ]}
         />
@@ -174,31 +186,38 @@ export default function BoatTab() {
         <CustomSelect<BoatTurningRadiusCoefficient>
           id="boat-turning-radius"
           label={
-            <>
-              Kääntösäde parametri
-              <CustomVariable variable="C" subscript="tr" />
-            </>
+            <Trans
+              ns="types"
+              i18nKey="Boat.turning_radius_coefficient"
+              components={TRANSLATION_SHORTHANDS}
+            />
           }
           value={boat.turning_radius_coefficient}
           onChange={() => {}}
           options={[
             {
               value: BoatTurningRadiusCoefficient.PASSENGER_SHIP,
-              label: '4 - (LNG ships, passenger ships)',
+              label: BoatTurningRadiusCoefficientToString(
+                BoatTurningRadiusCoefficient.PASSENGER_SHIP
+              ),
             },
             {
               value: BoatTurningRadiusCoefficient.SMALL_BULK_CARRIER,
-              label:
-                '5 - (Cargo ships, small bulk carriers, VLCCs, small tankers, refrigerated cargo carriers, ferry boats)',
+              label: BoatTurningRadiusCoefficientToString(
+                BoatTurningRadiusCoefficient.SMALL_BULK_CARRIER
+              ),
             },
             {
               value: BoatTurningRadiusCoefficient.LARGE_BULK_CARRIER,
-              label:
-                '6 - (Small cargo ships, Panamax container ships, very large bulk carriers, Panamax bulk carriers)',
+              label: BoatTurningRadiusCoefficientToString(
+                BoatTurningRadiusCoefficient.LARGE_BULK_CARRIER
+              ),
             },
             {
               value: BoatTurningRadiusCoefficient.POST_PANAMAX,
-              label: '7 - (Post-Panamax container ships)',
+              label: BoatTurningRadiusCoefficientToString(
+                BoatTurningRadiusCoefficient.POST_PANAMAX
+              ),
             },
           ]}
         />

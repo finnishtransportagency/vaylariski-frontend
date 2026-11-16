@@ -3,6 +3,7 @@ import { Filter } from './CustomRowFilterModal.tsx';
 import { CustomText } from '../CustomText/CustomText.tsx';
 import CustomNumber from '../CustomNumber/CustomNumber.tsx';
 import { CustomIconButton } from '../CustomButton/CustomIconButton.tsx';
+import { useTranslation } from 'react-i18next';
 
 type Props<V> = {
   readonly filter: Filter<V>;
@@ -13,6 +14,7 @@ export default function CustomRowFilterOption<V>({
   filter,
   setFilter,
 }: Props<V>) {
+  const { t } = useTranslation('customFilteredTable');
   return (
     <>
       <Grid
@@ -31,13 +33,13 @@ export default function CustomRowFilterOption<V>({
           />
         </Grid>
         <Grid size={1}>
-          <CustomText label=" ≤ " style="big" textAlign="center" />
+          <CustomText label={t('LessOrEqual')} style="big" textAlign="center" />
         </Grid>
         <Grid size={4}>
           <CustomText label={filter.name} style="big" textAlign="center" />
         </Grid>
         <Grid size={1}>
-          <CustomText label=" ≤ " style="big" textAlign="center" />
+          <CustomText label={t('LessOrEqual')} style="big" textAlign="center" />
         </Grid>
         <Grid size={2}>
           <CustomNumber

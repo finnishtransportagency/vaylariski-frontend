@@ -4,8 +4,9 @@ import { CustomRangeMultiplier } from '../../../../components/CustomPrefix/Custo
 import { useRiskSettings } from '../../../../contexts/RiskSettingsContext.tsx';
 import { CustomRangeSelect } from '../../../../components/CustomRangeSelect/CustomRangeSelect.tsx';
 import { CustomTooltip } from '../../../../components/CustomTooltip/CustomTooltip.tsx';
-import { CustomVariable } from '../../../../components/CustomVariable/CustomVariable.tsx';
 import { ReactNode } from 'react';
+import { Trans } from 'react-i18next';
+import { TRANSLATION_SHORTHANDS } from '../../../../i18n/TranslationShorthands.tsx';
 
 export default function BendTab() {
   const { boat, bend } = useRiskSettings();
@@ -14,11 +15,14 @@ export default function BendTab() {
   const boatLength = boat.length;
   const boatTurningRadiusCoefficient = boat.turning_radius_coefficient;
   const boatTurningRadius = boatLength * boatTurningRadiusCoefficient;
-  const BSI_unit: ReactNode = (
+  const BSIUnit: ReactNode = (
     <>
-      <CustomVariable variable="R" subscript="b" /> / {boatTurningRadius} m
+      {TRANSLATION_SHORTHANDS.Rb} / {boatTurningRadius} m
     </>
   );
+  const angle: ReactNode = TRANSLATION_SHORTHANDS.angle;
+
+  const components = { ...TRANSLATION_SHORTHANDS, BSIUnit: BSIUnit };
 
   return (
     <Grid container size={12}>
@@ -28,13 +32,7 @@ export default function BendTab() {
       <Grid size={10}>
         <CustomText
           label={
-            <>
-              Mutkan kertoimet raja-arvoittain
-              <br />
-              {'('}
-              <CustomVariable variable="PF" subscript="bend" />
-              {')'}
-            </>
+            <Trans ns="bendTab" i18nKey="PFBend" components={components} />
           }
           style="big"
           textAlign="center"
@@ -42,11 +40,7 @@ export default function BendTab() {
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
-          Mutkan toistuvuus (PF) lasketaan summasta:
-          <br />
-          <CustomVariable variable="PF" subscript="bend" /> ={' '}
-          <CustomVariable variable="PF" subscript="bend1" /> +{' '}
-          <CustomVariable variable="PF" subscript="bend2" />
+          <Trans ns="bendTab" i18nKey="PFBendTooltip" components={components} />
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
@@ -55,13 +49,7 @@ export default function BendTab() {
       <Grid size={10}>
         <CustomText
           label={
-            <>
-              Mutkan laajuus
-              <br />
-              {'('}
-              <CustomVariable variable="PF" subscript="bend1" />
-              {')'}
-            </>
+            <Trans ns="bendTab" i18nKey="PFBend1" components={components} />
           }
           style="medium"
           textAlign="center"
@@ -69,37 +57,21 @@ export default function BendTab() {
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
-          <CustomVariable variable="PF" subscript="bend1" /> on kerroin aluksen
-          tekemän käännöksen laajuudelle.
-          <br />
-          Käännöksen laajuutta arvioidaan BSI:llä, joka vertaa mutkan sädettä
-          aluksen kääntösäteeseen:
-          <br />
-          BSI = <CustomVariable variable="R" subscript="b" /> /{' ('}
-          <CustomVariable variable="C" subscript="tr" /> *{' '}
-          <CustomVariable variable="L" />
-          {') = '}
-          {BSI_unit}, kun
-          <br />
-          <CustomVariable variable="R" subscript="b" /> on kanavan käännöksen
-          säde metreissä,
-          <br />
-          <CustomVariable variable="C" subscript="tr" /> on aluksen kääntösäteen
-          kerroin {boatTurningRadiusCoefficient} ja
-          <br />
-          <CustomVariable variable="L" /> on aluksen pituus {boatLength} metriä.
+          <Trans ns="bendTab" i18nKey="PFBend1Tooltip" components={components}>
+            {{ boat }}
+          </Trans>
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
         <CustomRangeSelect
-          unit={BSI_unit}
+          unit={BSIUnit}
           value={bend.bend_radius[1]}
           upperLimit={bend.bend_radius_limits[1]}
         />
       </Grid>
       <Grid size={12}>
         <CustomRangeSelect
-          unit={BSI_unit}
+          unit={BSIUnit}
           lowerLimit={bend.bend_radius_limits[1]}
           value={bend.bend_radius[2]}
           upperLimit={bend.bend_radius_limits[2]}
@@ -107,7 +79,7 @@ export default function BendTab() {
       </Grid>
       <Grid size={12}>
         <CustomRangeSelect
-          unit={BSI_unit}
+          unit={BSIUnit}
           lowerLimit={bend.bend_radius_limits[2]}
           value={bend.bend_radius[3]}
           upperLimit={bend.bend_radius_limits[3]}
@@ -115,7 +87,7 @@ export default function BendTab() {
       </Grid>
       <Grid size={12}>
         <CustomRangeSelect
-          unit={BSI_unit}
+          unit={BSIUnit}
           lowerLimit={bend.bend_radius_limits[3]}
           value={bend.bend_radius[4]}
           upperLimit={bend.bend_radius_limits[4]}
@@ -123,7 +95,7 @@ export default function BendTab() {
       </Grid>
       <Grid size={12}>
         <CustomRangeSelect
-          unit={BSI_unit}
+          unit={BSIUnit}
           lowerLimit={bend.bend_radius_limits[4]}
           value={bend.bend_radius[5]}
         />
@@ -134,13 +106,7 @@ export default function BendTab() {
       <Grid size={10}>
         <CustomText
           label={
-            <>
-              Mutkan jyrkkyys
-              <br />
-              {'('}
-              <CustomVariable variable="PF" subscript="bend2" />
-              {')'}
-            </>
+            <Trans ns="bendTab" i18nKey="PFBend2" components={components} />
           }
           style="medium"
           textAlign="center"
@@ -148,21 +114,23 @@ export default function BendTab() {
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
-          <CustomVariable variable="PF" subscript="bend2" /> on kerroin mutkan
-          jyrkkyydelle suhteessa käännöksen suuntakulmaan (α).
-          <br />
+          <Trans
+            ns="bendTab"
+            i18nKey="PFBend2Tooltip"
+            components={components}
+          />
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
         <CustomRangeSelect
-          unit="α"
+          unit={angle}
           value={bend.bend_angle[1]}
           upperLimit={bend.bend_angle_limits[1]}
         />
       </Grid>
       <Grid size={12}>
         <CustomRangeSelect
-          unit="α"
+          unit={angle}
           lowerLimit={bend.bend_angle_limits[1]}
           value={bend.bend_angle[2]}
           upperLimit={bend.bend_angle_limits[2]}
@@ -170,7 +138,7 @@ export default function BendTab() {
       </Grid>
       <Grid size={12}>
         <CustomRangeSelect
-          unit="α"
+          unit={angle}
           lowerLimit={bend.bend_angle_limits[2]}
           value={bend.bend_angle[3]}
           upperLimit={bend.bend_angle_limits[3]}
@@ -178,7 +146,7 @@ export default function BendTab() {
       </Grid>
       <Grid size={12}>
         <CustomRangeSelect
-          unit="α"
+          unit={angle}
           lowerLimit={bend.bend_angle_limits[3]}
           value={bend.bend_angle[4]}
           upperLimit={bend.bend_angle_limits[4]}
@@ -186,7 +154,7 @@ export default function BendTab() {
       </Grid>
       <Grid size={12}>
         <CustomRangeSelect
-          unit="α"
+          unit={angle}
           lowerLimit={bend.bend_angle_limits[4]}
           value={bend.bend_angle[5]}
         />
@@ -196,56 +164,61 @@ export default function BendTab() {
       </Grid>
       <Grid size={10}>
         <CustomText
-          label="S-mutkan kertoimet raja-arvoittain"
+          label={<Trans ns="bendTab" i18nKey="SBend" />}
           style="big"
           textAlign="center"
         />
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
-          S-mutkan riski määräytyy siitä kuinka pian sen aloittamisesta aluksen
-          pitää siitä poistua.
-          <br />
-          Mitä pidempi alus on, sitä pidempi S-mutkan pitää olla jotta
-          käännökseen ehditään reagoida.
-          <br />
-          Alla olevissa raja-arvoissa on jo otettu huomioon aluksen pituus{' '}
-          {boatLength} metriä.
+          <Trans ns="bendTab" i18nKey="SBendTooltip">
+            {{ boat }}
+          </Trans>
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
         <CustomRangeMultiplier id="multipliers-sbend-1" value={bend.S_bend[1]}>
-          {'S-mutkan pituus ≥ '}
-          {6 * boatLength}
-          {' metriä'}
+          <Trans
+            ns="bendTab"
+            i18nKey="SBendLengthAtLeast"
+            values={{ length: 6 * boat.length }}
+          />
         </CustomRangeMultiplier>
       </Grid>
       <Grid size={12}>
         <CustomRangeMultiplier id="multipliers-sbend-2" value={bend.S_bend[2]}>
-          {'S-mutkan pituus < '}
-          {6 * boatLength}
-          {' metriä'}
+          <Trans
+            ns="bendTab"
+            i18nKey="SBendLengthBelow"
+            values={{ length: 6 * boat.length }}
+          />
         </CustomRangeMultiplier>
       </Grid>
       <Grid size={12}>
         <CustomRangeMultiplier id="multipliers-sbend-3" value={bend.S_bend[3]}>
-          {'S-mutkan pituus < '}
-          {5 * boatLength}
-          {' metriä'}
+          <Trans
+            ns="bendTab"
+            i18nKey="SBendLengthBelow"
+            values={{ length: 5 * boat.length }}
+          />
         </CustomRangeMultiplier>
       </Grid>
       <Grid size={12}>
         <CustomRangeMultiplier id="multipliers-sbend-4" value={bend.S_bend[4]}>
-          {'S-mutkan pituus < '}
-          {4 * boatLength}
-          {' metriä'}
+          <Trans
+            ns="bendTab"
+            i18nKey="SBendLengthBelow"
+            values={{ length: 4 * boat.length }}
+          />
         </CustomRangeMultiplier>
       </Grid>
       <Grid size={12}>
         <CustomRangeMultiplier id="multipliers-sbend-5" value={bend.S_bend[5]}>
-          {'S-mutkan pituus < '}
-          {3 * boatLength}
-          {' metriä'}
+          <Trans
+            ns="bendTab"
+            i18nKey="SBendLengthBelow"
+            values={{ length: 3 * boat.length }}
+          />
         </CustomRangeMultiplier>
       </Grid>
       <Grid size={12}>
@@ -253,60 +226,61 @@ export default function BendTab() {
       </Grid>
       <Grid size={10}>
         <CustomText
-          label="U-mutkan kertoimet raja-arvoittain"
+          label={<Trans ns="bendTab" i18nKey="UBend" />}
           style="big"
           textAlign="center"
         />
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
-          U-mutkan riski määräytyy siitä kuinka pian sen aloittamisesta aluksen
-          pitää siitä poistua.
-          <br />
-          Mitä pidempi alus on, sitä pidempi U-mutkan pitää olla jotta
-          käännökseen ehditään reagoida.
-          <br />
-          Alla olevissa raja-arvoissa on jo otettu huomioon aluksen pituus{' '}
-          {boatLength} metriä.
+          <Trans ns="bendTab" i18nKey="UBendTooltip">
+            {{ boat }}
+          </Trans>
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
         <CustomRangeMultiplier id="multipliers-ubend-1" value={bend.U_bend[1]}>
-          {'U-mutkan pituus ≥ '}
-          {5 * boatLength}
-          {' metriä'}
+          <Trans
+            ns="bendTab"
+            i18nKey="UBendLengthAtLeast"
+            values={{ length: 5 * boat.length }}
+          />
         </CustomRangeMultiplier>
       </Grid>
-
       <Grid size={12}>
         <CustomRangeMultiplier id="multipliers-ubend-2" value={bend.U_bend[2]}>
-          {'U-mutkan pituus < '}
-          {5 * boatLength}
-          {' metriä'}
+          <Trans
+            ns="bendTab"
+            i18nKey="UBendLengthBelow"
+            values={{ length: 5 * boat.length }}
+          />
         </CustomRangeMultiplier>
       </Grid>
-
       <Grid size={12}>
         <CustomRangeMultiplier id="multipliers-ubend-3" value={bend.U_bend[3]}>
-          {'U-mutkan pituus < '}
-          {4 * boatLength}
-          {' metriä'}
+          <Trans
+            ns="bendTab"
+            i18nKey="UBendLengthBelow"
+            values={{ length: 4 * boat.length }}
+          />
         </CustomRangeMultiplier>
       </Grid>
-
       <Grid size={12}>
         <CustomRangeMultiplier id="multipliers-ubend-4" value={bend.U_bend[4]}>
-          {'U-mutkan pituus < '}
-          {3 * boatLength}
-          {' metriä'}
+          <Trans
+            ns="bendTab"
+            i18nKey="UBendLengthBelow"
+            values={{ length: 3 * boat.length }}
+          />
         </CustomRangeMultiplier>
       </Grid>
-
       <Grid size={12}>
         <CustomRangeMultiplier id="multipliers-ubend-5" value={bend.U_bend[5]}>
-          {'U-mutkan pituus < '}
-          {2 * boatLength}
-          {' metriä'}
+          <Trans
+            ns="bendTab"
+            i18nKey="UBendLengthBelow"
+            values={{ length: 2 * boat.length }}
+          />
         </CustomRangeMultiplier>
       </Grid>
     </Grid>

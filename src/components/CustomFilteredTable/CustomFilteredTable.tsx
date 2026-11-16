@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  ColumnData,
   CustomTable,
   GetFunction,
   RowData,
@@ -10,13 +9,16 @@ import styles from './CustomFilteredTable.module.css';
 import { CustomCsvButton } from '../CustomButton/CustomCsvButton.tsx';
 import CustomColumnSelectionModal from './CustomColumnSelectionModal.tsx';
 import CustomRowFilterModal, { NumberFilter } from './CustomRowFilterModal.tsx';
+import { useTranslation } from 'react-i18next';
 
-export type FilteredColumnData<V> = ColumnData<V> & {
+export type FilteredColumnData<V> = {
+  readonly key: V;
   readonly isDefault: boolean;
   readonly isFiltered: boolean;
 };
 
-export type ShownColumn<V> = ColumnData<V> & {
+export type ShownColumn<V> = {
+  readonly key: V;
   readonly show: boolean;
 };
 
@@ -31,6 +33,7 @@ type Props<T, V> = {
   readonly onClick: (row: RowData<T>) => void;
   readonly selectedRowId?: number;
   readonly getValue: GetFunction<T, V>;
+  readonly getLabel: (columnKey: V) => string;
 };
 
 export default function CustomFilteredTable<T, V extends string>({
@@ -40,7 +43,9 @@ export default function CustomFilteredTable<T, V extends string>({
   onClick,
   selectedRowId,
   getValue,
+  getLabel,
 }: Props<T, V>) {
+  const { t } = useTranslation('customFilteredTable');
   const [showColumns, setShowColumns] = useState<ShownColumn<V>[]>(
     columns.map((col) => ({ ...col, show: col.isDefault }))
   );
@@ -50,7 +55,7 @@ export default function CustomFilteredTable<T, V extends string>({
 
   const filters: NumberFilter<V>[] = columns
     .filter((col) => col.isFiltered)
-    .map((col) => ({ name: col.name, key: col.key }));
+    .map((col) => ({ name: getLabel(col.key), key: col.key }));
 
   return (
     <Grid container size={12} className={className}>
@@ -58,15 +63,18 @@ export default function CustomFilteredTable<T, V extends string>({
         <Grid size={4}>
           {/* Note: Downloads only the data visible on the table */}
           <CustomCsvButton<T, V>
-            fileName="vaylakohtainen_riski"
-            columns={showColumns.filter((col) => col.show)}
+            fileName={t('FileName')}
+            columns={showColumns
+              .filter((col) => col.show)
+              .map((col) => col.key)}
             rows={showRows.filter((row) => row.show)}
             getValue={getValue}
+            getLabel={getLabel}
           />
         </Grid>
         <Grid size={4}>
           <CustomColumnSelectionModal
-            label="Valitse sarakkeet"
+            label={t('SelectColumns')}
             columns={showColumns}
             toggleColumn={(key, show) => {
               setShowColumns(
@@ -76,11 +84,12 @@ export default function CustomFilteredTable<T, V extends string>({
                 })
               );
             }}
+            getLabel={getLabel}
           />
         </Grid>
         <Grid size={4}>
           <CustomRowFilterModal<T, V>
-            label="Suodata rivejä"
+            label={t('FilterRows')}
             filters={filters}
             rows={showRows}
             setRows={setShowRows}
@@ -92,10 +101,11 @@ export default function CustomFilteredTable<T, V extends string>({
         <CustomTable<T, V>
           className={styles.customTable}
           rows={showRows.filter((row) => row.show)}
-          columns={showColumns.filter((col) => col.show)}
+          columns={showColumns.filter((col) => col.show).map((col) => col.key)}
           onClick={onClick}
           selectedRowId={selectedRowId}
           getValue={getValue}
+          getLabel={getLabel}
         />
       </Grid>
     </Grid>

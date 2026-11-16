@@ -3,17 +3,20 @@ import { ShownColumn } from './CustomFilteredTable.tsx';
 import { useState } from 'react';
 import { CustomTextButton } from '../CustomButton/CustomTextButton.tsx';
 import styles from './CustomColumnSelectionModal.module.css';
+import { GetLabel } from '../CustomTable/CustomTable.tsx';
 
 type Props<V> = {
   readonly label: string;
   readonly columns: ShownColumn<V>[];
   readonly toggleColumn: (key: V, show: boolean) => void;
+  readonly getLabel: GetLabel<V>;
 };
 
 export default function CustomColumnSelectionModal<V extends string>({
   label,
   columns,
   toggleColumn,
+  getLabel,
 }: Props<V>) {
   const [open, setOpen] = useState<boolean>(false);
   return (
@@ -30,7 +33,7 @@ export default function CustomColumnSelectionModal<V extends string>({
           {columns.map((col) => (
             <ListItem key={col.key}>
               <CustomTextButton
-                label={col.name}
+                label={getLabel(col.key)}
                 variant={col.show ? 'contained' : 'outlined'}
                 onClick={() => toggleColumn(col.key, !col.show)}
                 className={styles.selectionButton}

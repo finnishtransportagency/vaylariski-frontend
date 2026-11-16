@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { CustomText } from '../CustomText/CustomText.tsx';
 import CustomRowFilterOption from './CustomRowFilterOption.tsx';
 import { GetFunction } from '../CustomTable/CustomTable.tsx';
+import { useTranslation } from 'react-i18next';
 
 export type NumberFilter<V> = {
   readonly name: string;
@@ -52,6 +53,7 @@ export default function CustomRowFilterModal<T, V extends string>({
   setRows,
   getValue,
 }: Props<T, V>) {
+  const { t } = useTranslation('customFilteredTable');
   const [open, setOpen] = useState<boolean>(false);
   const [currentFilters, setCurrentFilters] = useState<Filter<V>[]>(
     filters.map((f) => ({
@@ -107,18 +109,27 @@ export default function CustomRowFilterModal<T, V extends string>({
         >
           <Grid size={1} />
           <Grid size={2}>
-            <CustomTextButton label="Suodata" onClick={applyFilters} />
+            <CustomTextButton
+              label={t('FilterRowAddButton')}
+              onClick={applyFilters}
+            />
           </Grid>
           <Grid size={1} />
           <Grid size={4}>
             <CustomText
-              label={`Näytetään: ${rows.filter((r) => !!r.show).length}/${rows.length}`}
+              label={t('FilterRowsDescription', {
+                shown: rows.filter((r) => !!r.show).length,
+                total: rows.length,
+              })}
               style="big"
             />
           </Grid>
           <Grid size={1} />
           <Grid size={2}>
-            <CustomTextButton label="Tyhjennä" onClick={clearAllFilters} />
+            <CustomTextButton
+              label={t('FilterRowClearButton')}
+              onClick={clearAllFilters}
+            />
           </Grid>
           <Grid size={1} />
           <Grid size={12}>

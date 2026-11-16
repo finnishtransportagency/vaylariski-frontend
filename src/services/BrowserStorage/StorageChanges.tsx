@@ -10,7 +10,8 @@ import Paper from '@mui/material/Paper';
 import { CustomText } from '../../components/CustomText/CustomText.tsx';
 import { useRiskSettings } from '../../contexts/RiskSettingsContext.tsx';
 import { BrowserSettingsContextData } from '../../types/BrowserSettingsContextData.ts';
-import { RISK_CHANGES } from '../../types/RiskSettings.ts';
+import { useTranslation } from 'react-i18next';
+import { useTypes } from '../../types/useTypes.tsx';
 
 type Props = {
   readonly collection?: BrowserSettingsContextData;
@@ -20,6 +21,8 @@ export default function StorageChanges({ collection }: Props) {
   if (!collection) {
     return <></>;
   }
+  const { t } = useTranslation('browserStorage');
+  const { RISK_CHANGES } = useTypes();
   const { riskSettings: current } = useRiskSettings();
 
   const changes = RISK_CHANGES.map((change) => ({
@@ -29,7 +32,7 @@ export default function StorageChanges({ collection }: Props) {
   })).filter((change) => change.collection !== change.current);
 
   if (changes.length < 1) {
-    return <CustomText textAlign="center" label="Ei muutoksia" style="big" />;
+    return <CustomText textAlign="center" label={t('NoChanges')} style="big" />;
   }
   return (
     <TableContainer component={Paper}>
@@ -37,20 +40,22 @@ export default function StorageChanges({ collection }: Props) {
         <TableHead>
           <TableRow>
             <TableCell align="left">
-              <CustomText label="Parametri" style="big" />
+              <CustomText label={t('Parameter')} style="big" />
             </TableCell>
             <TableCell align="center">
-              <CustomText label="Arvo" style="big" />
+              <CustomText label={t('CurrentValue')} style="big" />
             </TableCell>
             <TableCell align="center">
-              <CustomText label={`Kokoelma ${collection.name}`} style="big" />
+              <CustomText
+                label={t('CollectionValue', { name: collection.name })}
+                style="big"
+              />
             </TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {changes.map((change) => (
             <TableRow
-              key={change.name}
               sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
             >
               <TableCell align="left" component="th" scope="row">

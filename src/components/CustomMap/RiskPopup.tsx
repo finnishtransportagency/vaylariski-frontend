@@ -1,114 +1,196 @@
 import { Popup } from 'react-leaflet';
 import { RivResultProperties } from '../../types/RivResultProperties.ts';
 import styles from './RiskPopup.module.css';
+import { useTypes } from '../../types/useTypes.tsx';
+import { useTranslation } from 'react-i18next';
+import { RivResultProperty } from '../../types/RivResultProperty.ts';
 
 type Props = {
   readonly result: RivResultProperties;
 };
 
 export default function RiskPopup({ result }: Props) {
+  const { t } = useTranslation('customMap');
+  const { type } = useTypes();
   return (
     <Popup>
       <pre>
-        Indeksi: {result.point_index}
-        <br />
-        GDO_GID: {result.GDO_GID}
-        <br />
-        VAYLAT: {result.VAYLAT}
+        {t('Value', {
+          name: type('RivResultProperty.point_index'),
+          value: result[RivResultProperty.point_index],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.GDO_GID'),
+          value: result[RivResultProperty.GDO_GID],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.VAYLAT'),
+          value: result[RivResultProperty.VAYLAT],
+        })}
         <div className={styles.headerContainer}>
           <hr className={styles.header} />
           <span className={styles.headerSpan}>
-            <b>Riskiarvot</b>
+            <b>{t('RisksTitle')}</b>
           </span>
           <hr className={styles.header} />
         </div>
-        RIV summa: {result.RISK_INDEX_SUM}
-        <br />
-        RIV väylä: {result.RIV_1_channel}
-        <br />
-        RIV mutka: {result.RIV_2_bend}
-        <br />
-        RIV S-mutka: {result.RIV_3_s_bend}
-        <br />
-        RIV U-mutka: {result.RIV_3_u_bend}
-        <br />
-        RIV liikenne: {result.RIV_4_traffic_complexity}
-        <br />
-        RIV heikentynyt näkyvyys: {result.RIV_5_reduced_visibility}
-        <br />
-        RIV taustavalon voimakkuus: {result.RIV_6_light_pollution}
+        {t('Value', {
+          name: type('RivResultProperty.RISK_INDEX_SUM'),
+          value: result[RivResultProperty.RISK_INDEX_SUM],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.RIV_1_channel'),
+          value: result[RivResultProperty.RIV_1_channel],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.RIV_2_bend'),
+          value: result[RivResultProperty.RIV_2_bend],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.RIV_3_s_bend'),
+          value: result[RivResultProperty.RIV_3_s_bend],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.RIV_3_u_bend'),
+          value: result[RivResultProperty.RIV_3_u_bend],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.RIV_4_traffic_complexity'),
+          value: result[RivResultProperty.RIV_4_traffic_complexity],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.RIV_5_reduced_visibility'),
+          value: result[RivResultProperty.RIV_5_reduced_visibility],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.RIV_6_light_pollution'),
+          value: result[RivResultProperty.RIV_6_light_pollution],
+        })}
         <div className={styles.headerContainer}>
           <hr className={styles.header} />
           <span className={styles.headerSpan}>
-            <b>Toistuvuustekijät (PF)</b>
+            <b>{t('ProbabilityFactorsTitle')}</b>
           </span>
           <hr className={styles.header} />
         </div>
-        Väylän toistuvuus: {result.PF_1_channel}
-        <br />
-        Mutkan toistuvuus: {result.PF_2_bend}
-        <br />
-        S-mutkan toistuvuus: {result.PF_3_s_bend}
-        <br />
-        U-mutkan toistuvuus: {result.PF_3_u_bend}
-        <br />
-        Liikenteen toistuvuus: {result.PF_4_traffic_complexity}
-        <br />
-        Heikentyneen näkyvyyden toistuvuus: {result.PF_5_reduced_visibility}
-        <br />
-        Taustavalon toistuvuus: {result.PF_6_light_pollution_value}
+        {t('Value', {
+          name: type('RivResultProperty.PF_1_channel'),
+          value: result[RivResultProperty.PF_1_channel],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.PF_2_bend'),
+          value: result[RivResultProperty.PF_2_bend],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.PF_3_s_bend'),
+          value: result[RivResultProperty.PF_3_s_bend],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.PF_3_u_bend'),
+          value: result[RivResultProperty.PF_3_u_bend],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.PF_4_traffic_complexity'),
+          value: result[RivResultProperty.PF_4_traffic_complexity],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.PF_5_reduced_visibility'),
+          value: result[RivResultProperty.PF_5_reduced_visibility],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.PF_6_light_pollution_value'),
+          value: result[RivResultProperty.PF_6_light_pollution_value],
+        })}
         <div className={styles.headerContainer}>
           <hr className={styles.header} />
           <span className={styles.headerSpan}>
-            <b>Vaikuttavuustekijät (W)</b>
+            <b>{t('WeightsTitle')}</b>
           </span>
           <hr className={styles.header} />
         </div>
-        Aallon korkeuden vaikuttavuus: {result.W_wave_height}
-        <br />
-        ATN vaikuttavuus: {result.W_atn}
-        <br />
-        Nopeuden vaikuttavuus: {result.W_speed}
-        <br />
-        Ohjailtavuuden vaikuttavuus: {result.W_manoeuvrability}
-        <br />
-        Pitkittäisvirtauksen vaikuttavuus: {result.W_longitudinal_current}
-        <br />
-        Pohjan vaikuttavuus: {result.W_bottom_surface}
-        <br />
-        Poikkivirtauksen vaikuttavuus: {result.W_cross_current}
-        <br />
-        Reunan vaikuttavuus: {result.W_bank_clearance}
-        <br />
-        Syvyyden vaikuttavuus: {result.W_channel_depth}
-        <br />
-        Tuulen vaikuttavuus: {result.W_wind}
-        <br />
+        {t('Value', {
+          name: type('RivResultProperty.W_wave_height'),
+          value: result[RivResultProperty.W_wave_height],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.W_atn'),
+          value: result[RivResultProperty.W_atn],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.W_speed'),
+          value: result[RivResultProperty.W_speed],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.W_manoeuvrability'),
+          value: result[RivResultProperty.W_manoeuvrability],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.W_longitudinal_current'),
+          value: result[RivResultProperty.W_longitudinal_current],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.W_bottom_surface'),
+          value: result[RivResultProperty.W_bottom_surface],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.W_cross_current'),
+          value: result[RivResultProperty.W_cross_current],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.W_bank_clearance'),
+          value: result[RivResultProperty.W_bank_clearance],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.W_channel_depth'),
+          value: result[RivResultProperty.W_channel_depth],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.W_wind'),
+          value: result[RivResultProperty.W_wind],
+        })}
         <div className={styles.headerContainer}>
           <hr className={styles.header} />
           <span className={styles.headerSpan}>
-            <b>Väylän ominaisuudet</b>
+            <b>{t('ChannelTitle')}</b>
           </span>
           <hr className={styles.header} />
         </div>
-        Väylän leveys [m]: {result.W_channel}
-        <br />
-        Väylän syvyys [m]: {result.channel_depth_value}
-        <br />
-        S-mutka [m]: {result.bend_S_length}
-        <br />
-        U-mutka [m]: {result.bend_U_length}
-        <br />
-        Mutkan suuntakulma [°]: {result.bend_angle}
-        <br />
-        Mutkan säde [m]: {result.bend_radius}
-        <br />
-        PF_bend1: {result.PF_bend1}
-        <br />
-        PF_bend2: {result.PF_bend2}
-        <br />
-        BSI: {result.BSI}
-        <br />
+        {t('Value', {
+          name: type('RivResultProperty.W_channel'),
+          value: result[RivResultProperty.W_channel],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.channel_depth_value'),
+          value: result[RivResultProperty.channel_depth_value],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.bend_S_length'),
+          value: result[RivResultProperty.bend_S_length],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.bend_U_length'),
+          value: result[RivResultProperty.bend_U_length],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.bend_angle'),
+          value: result[RivResultProperty.bend_angle],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.bend_radius'),
+          value: result[RivResultProperty.bend_radius],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.PF_bend1'),
+          value: result[RivResultProperty.PF_bend1],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.PF_bend2'),
+          value: result[RivResultProperty.PF_bend2],
+        })}
+        {t('Value', {
+          name: type('RivResultProperty.BSI'),
+          value: result[RivResultProperty.BSI],
+        })}
       </pre>
     </Popup>
   );

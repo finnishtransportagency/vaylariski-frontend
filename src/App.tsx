@@ -14,6 +14,7 @@ import styles from './App.module.css';
 import packageJson from '../package.json';
 import { CustomTabProvider } from './contexts/CustomTabContext.tsx';
 import { BrowserSettingsProvider } from './contexts/BrowserSettingsContext.tsx';
+import { useTranslation } from 'react-i18next';
 
 const theme = createTheme({
   palette: {
@@ -41,6 +42,8 @@ const theme = createTheme({
 });
 
 function App() {
+  const { t } = useTranslation('app');
+
   return (
     <ThemeProvider theme={theme}>
       <div
@@ -58,14 +61,14 @@ function App() {
                   src="/vaylariski_logo_no_text.png"
                   alt="logo"
                 />
-                VäyläRiski
+                {t('header')}
               </p>
             </Grid>
             <Grid
               size={1}
               sx={{ alignItems: 'center', justifyContent: 'right' }}
             >
-              <h5>Versio {packageJson.version}</h5>
+              <h5>{t('version', { version: packageJson.version })}</h5>
             </Grid>
           </Grid>
         </header>

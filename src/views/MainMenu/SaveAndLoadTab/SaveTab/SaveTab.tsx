@@ -3,8 +3,10 @@ import useBrowserStorage from '../../../../services/BrowserStorage/useBrowserSto
 import { useState } from 'react';
 import { CustomTextButton } from '../../../../components/CustomButton/CustomTextButton.tsx';
 import StorageList from '../../../../services/BrowserStorage/StorageList.tsx';
+import { useTranslation } from 'react-i18next';
 
 export default function SaveTab() {
+  const { t } = useTranslation('saveTab');
   const { saveCurrentSettings, resetSettings } = useBrowserStorage();
   const [saveName, setSaveName] = useState<string | undefined>(undefined);
 
@@ -12,7 +14,7 @@ export default function SaveTab() {
     <Grid container size={12} spacing={1}>
       <Grid size={12}>
         <TextField
-          label="Parametrikokoelman nimi"
+          label={t('SaveName')}
           id="default-parameter-name"
           size="small"
           value={saveName}
@@ -25,7 +27,7 @@ export default function SaveTab() {
       <Grid size={6}>
         <CustomTextButton
           type="submit"
-          label="Lisää kokoelma"
+          label={t('Add')}
           disabled={!saveName}
           variant="contained"
           onClick={() => {
@@ -38,7 +40,7 @@ export default function SaveTab() {
       <Grid size={6}>
         <CustomTextButton
           type="submit"
-          label="Poista kaikki"
+          label={t('Remove')}
           variant="contained"
           onClick={() => {
             resetSettings();

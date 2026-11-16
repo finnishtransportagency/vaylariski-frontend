@@ -8,9 +8,3 @@ export type DefaultShip = {
   readonly SELITE?: string;
   readonly RUNKO_TKERROIN?: string;
 };
-
-export function defaultShipToString(boat?: DefaultShip): string {
-  return boat
-    ? `${boat.JNRO} - ${boat.VAY_NIMISU}, pituus: ${boat.PITUUS}, leveys: ${boat.LEVEYS},  syväys: ${boat.SYVAYS}`
-    : '';
-}

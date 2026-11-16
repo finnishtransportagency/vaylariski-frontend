@@ -9,9 +9,12 @@ import {
 import Paper from '@mui/material/Paper';
 import { CustomText } from '../../components/CustomText/CustomText.tsx';
 import { useRiskSettings } from '../../contexts/RiskSettingsContext.tsx';
-import { RISK_CHANGES } from '../../types/RiskSettings.ts';
+import { useTranslation } from 'react-i18next';
+import { useTypes } from '../../types/useTypes.tsx';
 
 export default function StorageList() {
+  const { t } = useTranslation('browserStorage');
+  const { RISK_CHANGES } = useTypes();
   const { riskSettings: current } = useRiskSettings();
   if (!current) {
     return <></>;
@@ -28,17 +31,16 @@ export default function StorageList() {
         <TableHead>
           <TableRow>
             <TableCell align="left">
-              <CustomText label="Parametri" style="big" />
+              <CustomText label={t('Parameter')} style="big" />
             </TableCell>
             <TableCell align="center">
-              <CustomText label="Arvo" style="big" />
+              <CustomText label={t('CurrentValue')} style="big" />
             </TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {values.map((value) => (
             <TableRow
-              key={value.name}
               sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
             >
               <TableCell align="left" component="th" scope="row">

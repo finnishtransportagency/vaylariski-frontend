@@ -1,9 +1,6 @@
 import { Divider, Grid } from '@mui/material';
 import { useWayarea } from '../../../../contexts/NewWayareaContext.tsx';
-import {
-  WayareaName,
-  wayareaNameToString,
-} from '../../../../types/WayareaName.ts';
+import { WayareaName } from '../../../../types/WayareaName.ts';
 import CustomAutoComplete from '../../../../components/CustomAutoComplete/CustomAutoComplete.tsx';
 import CustomNumber from '../../../../components/CustomNumber/CustomNumber.tsx';
 import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
@@ -21,8 +18,24 @@ import {
   ChannelTrafficVolume,
   ChannelType,
 } from '../../../../types/ChannelSettings.ts';
+import { useTranslation } from 'react-i18next';
+import { useTypes } from '../../../../types/useTypes.tsx';
 
 export default function ChannelTab() {
+  const { t } = useTranslation('channelTab');
+  const {
+    CalculationIntervalToString,
+    ChannelAidsToString,
+    ChannelBottomToString,
+    ChannelEdgeToString,
+    ChannelLanesToString,
+    ChannelLightPollutionToString,
+    ChannelTrafficComplexityToString,
+    ChannelTrafficVolumeToString,
+    ChannelTypeToString,
+    WayareaNameToString,
+    type,
+  } = useTypes();
   const { wayareaNames } = useWayarea();
   const {
     calculationInterval,
@@ -41,20 +54,22 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomAutoComplete<WayareaName>
           id="vayla"
-          title="Väylä"
+          title={t('SelectChannel')}
           options={wayareaNames}
           selected={channel.selected_channel}
-          getLabel={wayareaNameToString}
+          getLabel={WayareaNameToString}
           setSelected={(item) =>
             setChannelSettings({ ...channel, selected_channel: item })
           }
-          toolTip={channel.selected_channel ? '' : 'Väylä tarvitaan laskentaan'}
+          toolTip={
+            channel.selected_channel ? '' : t('SelectChannelNoSelection')
+          }
         />
       </Grid>
       <Grid size={6} sx={{ padding: 1 }}>
         <CustomSelect<CalculationInterval>
           id="calculation_interval"
-          label="Laskentapisteiden väli"
+          label={type('CalculationIntervalTitle')}
           value={calculationInterval}
           onChange={(interval) => {
             if (!interval) return;
@@ -63,7 +78,7 @@ export default function ChannelTab() {
           options={Object.values(CalculationInterval)
             .filter((value) => typeof value === 'number')
             .map((interval: number) => ({
-              label: `${interval} m`,
+              label: CalculationIntervalToString(interval),
               value: interval,
             }))}
         />
@@ -71,7 +86,7 @@ export default function ChannelTab() {
       <Grid size={12} sx={{ padding: 1 }}>
         <CustomSwitch
           id="use-min-width"
-          label="Rajaa väylän leveys sen lähimpään reunaan"
+          label={t('ChannelMinimumWidthSwitch')}
           checked={useChannelMinimumWidth}
           onChange={setUseChannelMinimumWidth}
         />
@@ -80,12 +95,16 @@ export default function ChannelTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={12}>
-        <CustomText label="Väylän rakenne" style="big" textAlign="center" />
+        <CustomText
+          label={t('ChannelStructureTitle')}
+          style="big"
+          textAlign="center"
+        />
       </Grid>
       <Grid size={6}>
         <CustomSelect<ChannelLanes>
           id="channel-lanes"
-          label={'Kaistat'}
+          label={type('ChannelLanesTitle')}
           value={channel.number_of_lanes}
           onChange={(selected) => {
             if (!selected) return;
@@ -97,11 +116,11 @@ export default function ChannelTab() {
           options={[
             {
               value: ChannelLanes.TWO_WAY,
-              label: 'Kaksisuuntainen väylä',
+              label: ChannelLanesToString(ChannelLanes.TWO_WAY),
             },
             {
               value: ChannelLanes.ONE_WAY,
-              label: 'Yksisuuntainen väylä',
+              label: ChannelLanesToString(ChannelLanes.ONE_WAY),
             },
           ]}
         />
@@ -109,17 +128,17 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelType>
           id="channel-type"
-          label="Tyyppi"
+          label={type('ChannelTypeTitle')}
           value={channel.type}
           onChange={() => {}}
           options={[
             {
               value: ChannelType.INNER,
-              label: 'Väylän sisäosa',
+              label: ChannelTypeToString(ChannelType.INNER),
             },
             {
               value: ChannelType.OUTER,
-              label: 'Väylän ulko-osa',
+              label: ChannelTypeToString(ChannelType.OUTER),
             },
           ]}
         />
@@ -127,17 +146,17 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelBottom>
           id="channel-bottom"
-          label="Pohja"
+          label={type('ChannelBottomTitle')}
           value={channel.bottom_surface}
           onChange={() => {}}
           options={[
             {
               value: ChannelBottom.SMOOTH,
-              label: 'Sileä ja pehmeä',
+              label: ChannelBottomToString(ChannelBottom.SMOOTH),
             },
             {
               value: ChannelBottom.ROUGH,
-              label: 'Epätasainen ja kova',
+              label: ChannelBottomToString(ChannelBottom.ROUGH),
             },
           ]}
         />
@@ -145,21 +164,21 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelEdge>
           id="channel-edge"
-          label="Reunan tyyppi"
+          label={type('ChannelEdgeTitle')}
           value={channel.channel_edge}
           onChange={() => {}}
           options={[
             {
               value: ChannelEdge.GENTLE,
-              label: 'Loiva kaltevuus',
+              label: ChannelEdgeToString(ChannelEdge.GENTLE),
             },
             {
               value: ChannelEdge.SLOPING,
-              label: 'Viistot reunat',
+              label: ChannelEdgeToString(ChannelEdge.SLOPING),
             },
             {
               value: ChannelEdge.STEEP,
-              label: 'Jyrkkä ja kova',
+              label: ChannelEdgeToString(ChannelEdge.STEEP),
             },
           ]}
         />
@@ -167,21 +186,21 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelAids>
           id="navigation-aids"
-          label="Turvalaitteet (ATN)"
+          label={type('ChannelAidsTitle')}
           value={channel.aids_to_navigation}
           onChange={() => {}}
           options={[
             {
               value: ChannelAids.EXCELLENT,
-              label: 'Erinomainen',
+              label: ChannelAidsToString(ChannelAids.EXCELLENT),
             },
             {
               value: ChannelAids.GOOD,
-              label: 'Hyvä',
+              label: ChannelAidsToString(ChannelAids.GOOD),
             },
             {
               value: ChannelAids.MODERATE,
-              label: 'Keskiverto',
+              label: ChannelAidsToString(ChannelAids.MODERATE),
             },
           ]}
         />
@@ -190,12 +209,16 @@ export default function ChannelTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={12}>
-        <CustomText label="Väylän näkyvyys" style="big" textAlign="center" />
+        <CustomText
+          label={t('ChannelVisiblityTitle')}
+          style="big"
+          textAlign="center"
+        />
       </Grid>
       <Grid size={6}>
         <CustomNumber
           id="navline-visibility"
-          label="Näkyvyys (m)"
+          label={type('ChannelVisibilityTitle')}
           value={channel.visibility}
           setValue={(visibility) => {
             if (!visibility) return;
@@ -210,29 +233,35 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelLightPollution>
           id="light-pollution"
-          label="Taustavalon voimakkuus"
+          label={type('ChannelLightPollutionTitle')}
           value={channel.light_pollution}
           onChange={() => {}}
           options={[
             {
               value: ChannelLightPollution.NEGLIGIBLE,
-              label: 'Olematon',
+              label: ChannelLightPollutionToString(
+                ChannelLightPollution.NEGLIGIBLE
+              ),
             },
             {
               value: ChannelLightPollution.LOW,
-              label: 'Heikko',
+              label: ChannelLightPollutionToString(ChannelLightPollution.LOW),
             },
             {
               value: ChannelLightPollution.MODERATE,
-              label: 'Keskiverto',
+              label: ChannelLightPollutionToString(
+                ChannelLightPollution.MODERATE
+              ),
             },
             {
               value: ChannelLightPollution.HEAVY,
-              label: 'Voimakas',
+              label: ChannelLightPollutionToString(ChannelLightPollution.HEAVY),
             },
             {
               value: ChannelLightPollution.VERY_HEAVY,
-              label: 'Todella voimakas',
+              label: ChannelLightPollutionToString(
+                ChannelLightPollution.VERY_HEAVY
+              ),
             },
           ]}
         />
@@ -241,34 +270,44 @@ export default function ChannelTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={12}>
-        <CustomText label="Väylän liikenne" style="big" textAlign="center" />
+        <CustomText
+          label={t('ChannelTrafficTitle')}
+          style="big"
+          textAlign="center"
+        />
       </Grid>
       <Grid size={6}>
         <CustomSelect<ChannelTrafficVolume>
           id="traffic-volume"
-          label="Liikenteen määrä"
+          label={type('ChannelTrafficVolumeTitle')}
           value={channel.traffic_volume}
           onChange={() => {}}
           options={[
             {
               value: ChannelTrafficVolume.NEGLIGIBLE,
-              label: 'Olematon',
+              label: ChannelTrafficVolumeToString(
+                ChannelTrafficVolume.NEGLIGIBLE
+              ),
             },
             {
               value: ChannelTrafficVolume.LOW,
-              label: 'Matala',
+              label: ChannelTrafficVolumeToString(ChannelTrafficVolume.LOW),
             },
             {
               value: ChannelTrafficVolume.MODERATE,
-              label: 'Keskiverto',
+              label: ChannelTrafficVolumeToString(
+                ChannelTrafficVolume.MODERATE
+              ),
             },
             {
               value: ChannelTrafficVolume.HEAVY,
-              label: 'Runsas',
+              label: ChannelTrafficVolumeToString(ChannelTrafficVolume.HEAVY),
             },
             {
               value: ChannelTrafficVolume.VERY_HEAVY,
-              label: 'Todella runsas',
+              label: ChannelTrafficVolumeToString(
+                ChannelTrafficVolume.VERY_HEAVY
+              ),
             },
           ]}
         />
@@ -276,29 +315,39 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelTrafficComplexity>
           id="traffic-complexity"
-          label="Liikenteen monimutkaisuus"
+          label={type('ChannelTrafficComplexityTitle')}
           value={channel.traffic_complexity}
           onChange={() => {}}
           options={[
             {
               value: ChannelTrafficComplexity.NEGLIGIBLE,
-              label: 'Olematon',
+              label: ChannelTrafficComplexityToString(
+                ChannelTrafficComplexity.NEGLIGIBLE
+              ),
             },
             {
               value: ChannelTrafficComplexity.LOW,
-              label: 'Matala',
+              label: ChannelTrafficComplexityToString(
+                ChannelTrafficComplexity.LOW
+              ),
             },
             {
               value: ChannelTrafficComplexity.MODERATE,
-              label: 'Keskiverto',
+              label: ChannelTrafficComplexityToString(
+                ChannelTrafficComplexity.MODERATE
+              ),
             },
             {
               value: ChannelTrafficComplexity.HIGH,
-              label: 'Monimutkainen',
+              label: ChannelTrafficComplexityToString(
+                ChannelTrafficComplexity.HIGH
+              ),
             },
             {
               value: ChannelTrafficComplexity.VERY_HIGH,
-              label: 'Erittäin monimutkainen',
+              label: ChannelTrafficComplexityToString(
+                ChannelTrafficComplexity.VERY_HIGH
+              ),
             },
           ]}
         />

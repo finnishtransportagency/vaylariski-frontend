@@ -9,30 +9,38 @@ import {
   WindSpeed,
 } from '../../../../types/EnvironmentSettings.ts';
 import { ChannelType } from '../../../../types/ChannelSettings.ts';
+import { useTypes } from '../../../../types/useTypes.tsx';
 
 export default function EnvironmentTab() {
   const { channel, environment } = useRiskSettings();
+  const {
+    type,
+    WindSpeedToString,
+    CrossCurrentToString,
+    LongitudinalCurrentToString,
+    WaveHeightToString,
+  } = useTypes();
 
   return (
     <Grid container spacing={1}>
       <Grid size={12}>
         <CustomSelect<WindSpeed>
           id="wind-speed"
-          label="Tuulen nopeusluokka"
+          label={type('WindSpeedTitle')}
           value={environment.wind_speed}
           onChange={() => {}}
           options={[
             {
               value: WindSpeed.MILD,
-              label: 'Heikko (< 7 m/s)',
+              label: WindSpeedToString(WindSpeed.MILD),
             },
             {
               value: WindSpeed.MODERATE,
-              label: 'Keskiverto (7 -17 m/s)',
+              label: WindSpeedToString(WindSpeed.MODERATE),
             },
             {
               value: WindSpeed.STRONG,
-              label: 'Voimakas (> 17 m/s)',
+              label: WindSpeedToString(WindSpeed.STRONG),
             },
           ]}
         />
@@ -40,7 +48,7 @@ export default function EnvironmentTab() {
       <Grid size={12}>
         <CustomSelect<CrossCurrent>
           id="cross-current"
-          label="Poikkivirtaus [solmu]"
+          label={type('CrossCurrentTitle')}
           value={environment.cross_current}
           onChange={() => {}}
           options={
@@ -49,33 +57,33 @@ export default function EnvironmentTab() {
               ? [
                   {
                     value: CrossCurrent.NEGLIGIBLE,
-                    label: 'Olematon (0 ≤ v < 0.2 solmua)',
+                    label: CrossCurrentToString(CrossCurrent.NEGLIGIBLE),
                   },
                   {
                     value: CrossCurrent.LOW,
-                    label: 'Heikko (0.2 ≤ v < 0.5 solmua)',
+                    label: CrossCurrentToString(CrossCurrent.LOW),
                   },
                   {
                     value: CrossCurrent.MODERATE,
-                    label: 'Keskiverto (0.5 ≤ v < 1.5 solmua)',
+                    label: CrossCurrentToString(CrossCurrent.MODERATE),
                   },
                 ]
               : [
                   {
                     value: CrossCurrent.NEGLIGIBLE,
-                    label: 'Olematon (0 ≤ v < 0.2 solmua)',
+                    label: CrossCurrentToString(CrossCurrent.NEGLIGIBLE),
                   },
                   {
                     value: CrossCurrent.LOW,
-                    label: 'Heikko (0.2 ≤ v < 0.5 solmua)',
+                    label: CrossCurrentToString(CrossCurrent.LOW),
                   },
                   {
                     value: CrossCurrent.MODERATE,
-                    label: 'Keskiverto (0.5 ≤ v < 1.5 solmua)',
+                    label: CrossCurrentToString(CrossCurrent.MODERATE),
                   },
                   {
                     value: CrossCurrent.STRONG,
-                    label: 'Voimakas (1.5 ≤ v < 2 solmua)',
+                    label: CrossCurrentToString(CrossCurrent.STRONG),
                   },
                 ]
           }
@@ -84,21 +92,23 @@ export default function EnvironmentTab() {
       <Grid size={12}>
         <CustomSelect<LongitudinalCurrent>
           id="longitudinal-current"
-          label="Pitkittäisvirtaus [solmu]"
+          label={type('LongitudinalCurrentTitle')}
           value={environment.longitudinal_current}
           onChange={() => {}}
           options={[
             {
               value: LongitudinalCurrent.NEGLIGIBLE,
-              label: 'Olematon (0 ≤ v < 0.2 solmua)',
+              label: LongitudinalCurrentToString(
+                LongitudinalCurrent.NEGLIGIBLE
+              ),
             },
             {
               value: LongitudinalCurrent.MODERATE,
-              label: 'Keskiverto (0.2 ≤ v < 0.5 solmua)',
+              label: LongitudinalCurrentToString(LongitudinalCurrent.MODERATE),
             },
             {
               value: LongitudinalCurrent.STRONG,
-              label: 'Voimakas (v ≥ 3 solmua)',
+              label: LongitudinalCurrentToString(LongitudinalCurrent.STRONG),
             },
           ]}
         />
@@ -106,21 +116,21 @@ export default function EnvironmentTab() {
       <Grid size={12}>
         <CustomSelect<WaveHeight>
           id="wave-height"
-          label="Aallon korkeus [m]"
+          label={type('WaveHeightTitle')}
           value={environment.wave_height}
           onChange={() => {}}
           options={[
             {
               value: WaveHeight.LOW,
-              label: 'Matala (0 ≤ h < 1 metriä)',
+              label: WaveHeightToString(WaveHeight.LOW),
             },
             {
               value: WaveHeight.MODERATE,
-              label: 'Keskiverto (1 ≤ h < 3 metriä)',
+              label: WaveHeightToString(WaveHeight.MODERATE),
             },
             {
               value: WaveHeight.HIGH,
-              label: 'Korkea (h > 3 metriä)',
+              label: WaveHeightToString(WaveHeight.HIGH),
             },
           ]}
         />

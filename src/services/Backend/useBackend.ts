@@ -6,7 +6,7 @@ import { TestResult } from '../../types/TestResult.ts';
 import { DefaultShip } from '../../types/DefaultShip.ts';
 import { WayareaPolygonRoute } from '../../types/WayareaPolygonRoute.ts';
 import useHttp from './http-common.ts';
-import { WayareaName, wayareaNameToString } from '../../types/WayareaName.ts';
+import { WayareaName } from '../../types/WayareaName.ts';
 import { useRiskSettings } from '../../contexts/RiskSettingsContext.tsx';
 import { useDefaultShip } from '../../contexts/NewBoatContext.tsx';
 import { useWayarea } from '../../contexts/NewWayareaContext.tsx';
@@ -19,6 +19,7 @@ import { WindSpeed } from '../../types/EnvironmentSettings.ts';
 import { useNotification } from '../../contexts/NotificationContext.tsx';
 import { useCustomTab } from '../../contexts/CustomTabContext.tsx';
 import { useUserSelection } from '../../contexts/NewUserSelectionContext.tsx';
+import { useTypes } from '../../types/useTypes.tsx';
 
 /**
  * Convert UI internal variables to the format required by back end
@@ -177,6 +178,7 @@ function toRiskParameters(settings: RiskSettings): RiskParameters {
 }
 
 export default function useBackend() {
+  const { WayareaNameToString } = useTypes();
   const { setSpinnerVisibility } = useSpinner();
   const { get, post } = useHttp();
   const { updateDefaultShips } = useDefaultShip();
@@ -377,7 +379,7 @@ export default function useBackend() {
 
     setNotificationStatus({
       severity: 'success',
-      message: `Väylän ${wayareaNameToString(selected)} riski on laskettu`,
+      message: `Väylän ${WayareaNameToString(selected)} riski on laskettu`,
       visible: true,
     });
     setChannelArea(channel);

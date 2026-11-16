@@ -3,30 +3,25 @@ import useBrowserStorage from '../../../../services/BrowserStorage/useBrowserSto
 import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
 import { useState } from 'react';
 import { CustomTextButton } from '../../../../components/CustomButton/CustomTextButton.tsx';
-import { BrowserSettingsContextData } from '../../../../types/BrowserSettingsContextData.ts';
 import StorageChanges from '../../../../services/BrowserStorage/StorageChanges.tsx';
+import { useTranslation } from 'react-i18next';
+import { useTypes } from '../../../../types/useTypes.tsx';
 
 export default function LoadTab() {
+  const { t } = useTranslation('loadTab');
   const { current, options, restoreSettings } = useBrowserStorage();
   const [selected, setSelected] = useState<string>(current.name);
-
-  function getLabel(option: BrowserSettingsContextData): string {
-    const dateString: string | undefined = option.date?.toLocaleString(
-      'fi-FI',
-      { timeZone: 'Europe/Helsinki' }
-    );
-    return dateString ? `${option.name} (${dateString})` : option.name;
-  }
+  const { BrowserSettingsContextDataToString } = useTypes();
 
   return (
     <Grid container size={12} spacing={1}>
       <Grid size={12}>
         <CustomSelect<string>
           id="load-storage"
-          label="Lataa parametrit"
+          label={t('Select')}
           options={options.map((option) => ({
             value: option.name,
-            label: getLabel(option),
+            label: BrowserSettingsContextDataToString(option),
           }))}
           value={selected}
           onChange={(value) => {
@@ -39,7 +34,7 @@ export default function LoadTab() {
       <Grid size={12}>
         <CustomTextButton
           type="submit"
-          label="Lataa parametrikokoelma"
+          label={t('Load')}
           disabled={!selected}
           variant="contained"
           onClick={() => {

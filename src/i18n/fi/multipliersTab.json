@@ -1,0 +1,11 @@
+{
+  "ChannelDepthTitle": {
+    "inner": "Väylän sisäosan kertoimet",
+    "outer": "Väylän ulko-osan kertoimet"
+  },
+  "ChannelDepthAtLeast": "väylän syvyys ≥ {{draft}} metriä",
+  "ChannelDepthBelow": "väylän syvyys < {{draft}} metriä",
+  "ChannelDepthTooltip": "Aluksen kölin läheisyys kanavan pohjaan vaikuttaa aluksen ohjailtavuuteen veden pohjavaikutuksen kautta.<br />Alla olevilla kertoimilla määritetään kuinka paljon merkitystä sille annetaan.<br />Laivan syväys {{boat.draft}} metriä on otettu huomioon alla olevissa raja-arvoissa.",
+  "ChannelEdgeMultiplierTooltip": "Kanavan reunojen muoto ja jyrkkyys vaikuttavat aluksen syrjäyttämän veden käyttäytymiseen ja siten aluksen ohjailtavuuteen.<br />Mitä nopeammin alus kulkee, sitä enemmän vettä se syrjäyttää.<br />Alla oleva kerroin määrittää kuinka paljon merkitystä sille annetaan.",
+  "WindSpeedMultiplierTooltip": "Kovan tuulen osuminen alukseen vaikuttaa aluksen ohjailtavuuteen.<br />Mitä nopeammin alus kulkee, sitä suurempi suhteellinen tuuli vaikuttaa alukseen.<br />Alla oleva kerroin määrittää kuinka paljon merkitystä sille annetaan."
+}
