@@ -6,7 +6,9 @@ type Props = {
   readonly label?: string | ReactNode;
   readonly value?: number;
   readonly setValue?: (value?: number) => void;
-  readonly step?: number | string;
+  readonly step?: number;
+  readonly minValue?: number;
+  readonly maxValue?: number;
   readonly disabled?: boolean;
   readonly textAlign?: 'center';
 };
@@ -17,35 +19,55 @@ export default function CustomNumber({
   value,
   setValue,
   step = 0.01,
+  minValue = 0,
+  maxValue = Number.MAX_SAFE_INTEGER,
   disabled = false,
   textAlign = undefined,
 }: Props) {
-  const isDisabled = disabled || typeof setValue === 'undefined';
+  const isDisabled = !!disabled || typeof setValue === 'undefined';
+  const isUndefined = typeof value === 'undefined';
+
+  function updateNumber(value?: number) {
+    if (!setValue) return;
+    if (typeof value === 'undefined') {
+      setValue(undefined);
+    } else if (value < minValue) {
+      setValue(minValue);
+    } else if (value > maxValue) {
+      setValue(maxValue);
+    } else {
+      setValue(value);
+    }
+  }
+
   return (
     <TextField
+      id={id}
+      data-cy-id={`${id}-input`}
       label={label ?? undefined}
       disabled={isDisabled}
-      id={id}
       error={false}
-      size={'small'}
+      size="small"
       fullWidth
       sx={{
         input: {
-          textAlign: textAlign,
+          textAlign,
         },
       }}
       slotProps={{
         htmlInput: {
-          step: step,
-          style: { fontSize: 14 },
+          step,
         },
       }}
-      type={isDisabled || !value ? 'text' : 'number'}
-      value={value ?? ''}
+      type={isDisabled || isUndefined ? 'text' : 'number'}
+      value={isUndefined ? '' : value}
       onChange={(e) => {
-        setValue?.(e.target.value ? Number(e.target.value) : undefined);
+        if (e.target.value === '') {
+          updateNumber(undefined);
+        } else {
+          updateNumber(Number(e.target.value));
+        }
       }}
-      data-cy-id={`${id}-input`}
     />
   );
 }

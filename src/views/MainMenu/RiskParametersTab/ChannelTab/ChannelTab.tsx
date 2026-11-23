@@ -240,13 +240,13 @@ export default function ChannelTab() {
           id="navline-visibility"
           label={GetChannelSettingsLabel(ChannelSettingsField.visibility)}
           value={channel.visibility}
-          setValue={(visibility) => {
-            if (!visibility) return;
+          setValue={(visibility) =>
             setChannelSettings({
               ...channel,
-              visibility,
-            });
-          }}
+              visibility: visibility ?? 0,
+            })
+          }
+          minValue={0}
           step={0.1}
         />
       </Grid>

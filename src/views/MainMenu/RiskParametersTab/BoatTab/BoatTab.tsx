@@ -54,7 +54,17 @@ export default function BoatTab() {
             selected={selected}
             getLabel={(val) => GetOptionalValue(GetBoatOptionNameString, val)}
             getValue={(val) => GetOptionalValue(GetBoatOptionNameString, val)}
-            setSelected={selectDefaultShip}
+            setSelected={(defaultShip) => {
+              selectDefaultShip(defaultShip);
+              if (!!defaultShip) {
+                setBoatSettings({
+                  ...boat,
+                  length: defaultShip[BoatOptionField.PITUUS],
+                  beam: defaultShip[BoatOptionField.LEVEYS],
+                  draft: defaultShip[BoatOptionField.SYVAYS],
+                });
+              }
+            }}
           />
         </Grid>
       )}
@@ -121,7 +131,17 @@ export default function BoatTab() {
           id="boat-length"
           label={GetBoatSettingsLabel(BoatSettingsField.length)}
           step={0.1}
+          minValue={0.1}
+          maxValue={10000}
+          setValue={(length) =>
+            typeof length !== 'undefined' &&
+            setBoatSettings({
+              ...boat,
+              length,
+            })
+          }
           value={boat.length}
+          textAlign="center"
         />
       </Grid>
       <Grid size={4}>
@@ -129,7 +149,17 @@ export default function BoatTab() {
           id="boat-beam"
           label={GetBoatSettingsLabel(BoatSettingsField.beam)}
           step={0.1}
+          minValue={0.1}
+          maxValue={2000}
           value={boat.beam}
+          setValue={(beam) =>
+            typeof beam !== 'undefined' &&
+            setBoatSettings({
+              ...boat,
+              beam,
+            })
+          }
+          textAlign="center"
         />
       </Grid>
       <Grid size={4}>
@@ -137,7 +167,17 @@ export default function BoatTab() {
           id="boat-draft"
           label={GetBoatSettingsLabel(BoatSettingsField.draft)}
           step={0.1}
+          minValue={0.1}
+          maxValue={500}
           value={boat.draft}
+          setValue={(draft) =>
+            typeof draft !== 'undefined' &&
+            setBoatSettings({
+              ...boat,
+              draft,
+            })
+          }
+          textAlign="center"
         />
       </Grid>
       <Grid size={12}>

@@ -26,9 +26,7 @@ export default function CustomRowFilterOption<V>({
           <CustomNumber
             id={`${filter.key}-lower`}
             value={filter.lowerLimit}
-            setValue={(value) => {
-              setFilter({ ...filter, lowerLimit: value });
-            }}
+            setValue={(lowerLimit) => setFilter({ ...filter, lowerLimit })}
             textAlign="center"
           />
         </Grid>

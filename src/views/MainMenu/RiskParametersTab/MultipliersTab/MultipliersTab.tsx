@@ -14,14 +14,16 @@ import { useBoatSpeedAndWindSpeed } from '../../../../types/values/BoatSpeedAndW
 import { useMultiplierSettings } from '../../../../types/settings/MultiplierSettings/useMultiplierSettings.tsx';
 import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { useWeightFactors } from '../../../../types/settings/WeightFactors/useWeightFactors.tsx';
+import { useNumber } from '../../../../types/values/Number/useNumber.ts';
 
 export default function MultipliersTab() {
-  const { channel, environment, boat, multipliers } = useRiskSettings();
-  const { t } = useTranslation('multipliersTab');
+  const { channel, environment, boat, multipliers, setMultiplierSettings } =
+    useRiskSettings();
   const { GetMultiplierSettingsLabel } = useMultiplierSettings();
   const { GetBoatSpeedAndWindSpeedLabel } = useBoatSpeedAndWindSpeed();
   const { GetBoatSpeedAndChannelEdgeLabel } = useBoatSpeedAndChannelEdge();
   const { GetWeightFactorsLabel } = useWeightFactors();
+  const { RoundNumber } = useNumber();
 
   return (
     <Grid container size={10}>
@@ -41,56 +43,147 @@ export default function MultipliersTab() {
         <CustomNumber
           id={'weight-channel'}
           label={GetWeightFactorsLabel(WeightFactorsField.channel)}
-          step={1}
           value={multipliers.weight_factors.channel}
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(channel) =>
+            typeof channel !== 'undefined' &&
+            setMultiplierSettings({
+              ...multipliers,
+              weight_factors: {
+                ...multipliers.weight_factors,
+                channel,
+              },
+            })
+          }
+          textAlign="center"
         />
       </Grid>
       <Grid size={4}>
         <CustomNumber
           id="weight-visibility"
           label={GetWeightFactorsLabel(WeightFactorsField.reduced_visibility)}
-          step={1}
           value={multipliers.weight_factors.reduced_visibility}
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(reduced_visibility) =>
+            typeof reduced_visibility !== 'undefined' &&
+            setMultiplierSettings({
+              ...multipliers,
+              weight_factors: {
+                ...multipliers.weight_factors,
+                reduced_visibility,
+              },
+            })
+          }
+          textAlign="center"
         />
       </Grid>
       <Grid size={4}>
         <CustomNumber
           id="weight-light-pollution"
           label={GetWeightFactorsLabel(WeightFactorsField.light_pollution)}
-          step={1}
           value={multipliers.weight_factors.light_pollution}
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(light_pollution) =>
+            typeof light_pollution !== 'undefined' &&
+            setMultiplierSettings({
+              ...multipliers,
+              weight_factors: {
+                ...multipliers.weight_factors,
+                light_pollution,
+              },
+            })
+          }
+          textAlign="center"
         />
       </Grid>
       <Grid size={4}>
         <CustomNumber
           id={'weight-bend'}
           label={GetWeightFactorsLabel(WeightFactorsField.bend)}
-          step={1}
           value={multipliers.weight_factors.bend}
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(bend) =>
+            typeof bend !== 'undefined' &&
+            setMultiplierSettings({
+              ...multipliers,
+              weight_factors: {
+                ...multipliers.weight_factors,
+                bend,
+              },
+            })
+          }
+          textAlign="center"
         />
       </Grid>
       <Grid size={4}>
         <CustomNumber
           id={'weight-s-bend'}
           label={GetWeightFactorsLabel(WeightFactorsField.s_bend)}
-          step={1}
           value={multipliers.weight_factors.s_bend}
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(s_bend) =>
+            typeof s_bend !== 'undefined' &&
+            setMultiplierSettings({
+              ...multipliers,
+              weight_factors: {
+                ...multipliers.weight_factors,
+                s_bend,
+              },
+            })
+          }
+          textAlign="center"
         />
       </Grid>
       <Grid size={4}>
         <CustomNumber
           id="weight-u-bend"
           label={GetWeightFactorsLabel(WeightFactorsField.u_bend)}
-          step={1}
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
           value={multipliers.weight_factors.u_bend}
+          setValue={(u_bend) =>
+            typeof u_bend !== 'undefined' &&
+            setMultiplierSettings({
+              ...multipliers,
+              weight_factors: {
+                ...multipliers.weight_factors,
+                u_bend,
+              },
+            })
+          }
+          textAlign="center"
         />
       </Grid>
       <Grid size={4}>
         <CustomNumber
           id="weight-traffic-complexity"
           label={GetWeightFactorsLabel(WeightFactorsField.traffic_complexity)}
-          step={1}
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
           value={multipliers.weight_factors.traffic_complexity}
+          setValue={(traffic_complexity) =>
+            typeof traffic_complexity !== 'undefined' &&
+            setMultiplierSettings({
+              ...multipliers,
+              weight_factors: {
+                ...multipliers.weight_factors,
+                traffic_complexity,
+              },
+            })
+          }
+          textAlign="center"
         />
       </Grid>
       <Grid size={12}>
@@ -117,11 +210,24 @@ export default function MultipliersTab() {
         <CustomRangeMultiplier
           id={`channel-depth-deep-${channel.type}`}
           value={multipliers.channel_depth[channel.type].deep}
+          setValue={(deep) => {
+            typeof deep !== 'undefined' &&
+              setMultiplierSettings({
+                ...multipliers,
+                channel_depth: {
+                  ...multipliers.channel_depth,
+                  [channel.type]: {
+                    ...multipliers.channel_depth[channel.type],
+                    deep,
+                  },
+                },
+              });
+          }}
         >
           <Trans
             ns="multipliersTab"
             i18nKey="ChannelDepthAtLeast"
-            values={{ draft: 1.5 * boat.draft }}
+            values={{ draft: RoundNumber(1.5 * boat.draft) }}
           />
         </CustomRangeMultiplier>
       </Grid>
@@ -129,11 +235,24 @@ export default function MultipliersTab() {
         <CustomRangeMultiplier
           id={`channel-depth-medium-${channel.type}`}
           value={multipliers.channel_depth[channel.type].medium}
+          setValue={(medium) => {
+            typeof medium !== 'undefined' &&
+              setMultiplierSettings({
+                ...multipliers,
+                channel_depth: {
+                  ...multipliers.channel_depth,
+                  [channel.type]: {
+                    ...multipliers.channel_depth[channel.type],
+                    medium,
+                  },
+                },
+              });
+          }}
         >
           <Trans
             ns="multipliersTab"
             i18nKey="ChannelDepthBelow"
-            values={{ draft: 1.5 * boat.draft }}
+            values={{ draft: RoundNumber(1.5 * boat.draft) }}
           />
         </CustomRangeMultiplier>
       </Grid>
@@ -141,6 +260,19 @@ export default function MultipliersTab() {
         <CustomRangeMultiplier
           id={`channel-depth-shallow-${channel.type}`}
           value={multipliers.channel_depth[channel.type].shallow}
+          setValue={(shallow) => {
+            typeof shallow !== 'undefined' &&
+              setMultiplierSettings({
+                ...multipliers,
+                channel_depth: {
+                  ...multipliers.channel_depth,
+                  [channel.type]: {
+                    ...multipliers.channel_depth[channel.type],
+                    shallow,
+                  },
+                },
+              });
+          }}
         >
           <Trans
             ns="multipliersTab"
@@ -148,8 +280,8 @@ export default function MultipliersTab() {
             values={{
               draft:
                 channel.type === ChannelType.INNER
-                  ? 1.15 * boat.draft
-                  : 1.25 * boat.draft,
+                  ? RoundNumber(1.15 * boat.draft)
+                  : RoundNumber(1.25 * boat.draft),
             }}
           />
         </CustomRangeMultiplier>
@@ -177,6 +309,23 @@ export default function MultipliersTab() {
             channel.channel_edge
           )}
           value={multipliers.channel_edge[boat.speed][channel.channel_edge]}
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(value) =>
+            typeof value !== 'undefined' &&
+            setMultiplierSettings({
+              ...multipliers,
+              channel_edge: {
+                ...multipliers.channel_edge,
+                [boat.speed]: {
+                  ...multipliers.channel_edge[boat.speed],
+                  [channel.channel_edge]: value,
+                },
+              },
+            })
+          }
+          textAlign="center"
         />
       </Grid>
       <Grid size={12}>
@@ -202,6 +351,23 @@ export default function MultipliersTab() {
             environment.wind_speed
           )}
           value={multipliers.wind_speed[boat.speed][environment.wind_speed]}
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(value) =>
+            typeof value !== 'undefined' &&
+            setMultiplierSettings({
+              ...multipliers,
+              wind_speed: {
+                ...multipliers.wind_speed,
+                [boat.speed]: {
+                  ...multipliers.wind_speed[boat.speed],
+                  [environment.wind_speed]: value,
+                },
+              },
+            })
+          }
+          textAlign="center"
         />
       </Grid>
     </Grid>

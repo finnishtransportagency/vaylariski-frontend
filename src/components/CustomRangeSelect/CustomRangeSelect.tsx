@@ -8,6 +8,8 @@ type Props = {
   readonly lowerLimit?: number;
   readonly value: number;
   readonly upperLimit?: number;
+  readonly setValue?: (value: number) => void;
+  readonly setLimit?: (limit: number) => void;
 };
 
 export function CustomRangeSelect({
@@ -15,6 +17,8 @@ export function CustomRangeSelect({
   lowerLimit,
   value,
   upperLimit,
+  setValue,
+  setLimit,
 }: Props) {
   let range: ReactNode;
   let limit: number;
@@ -43,7 +47,14 @@ export function CustomRangeSelect({
   return (
     <Grid container size={12}>
       <Grid size={3}>
-        <CustomNumber id="value" label={''} step={0.1} value={value} />
+        <CustomNumber
+          id="value"
+          step={0.1}
+          value={value}
+          setValue={(val) => typeof val !== 'undefined' && setValue?.(val)}
+          textAlign="center"
+          disabled={!setValue}
+        />
       </Grid>
       <Grid size={0.5}>
         <CustomText label=": " style="medium" textAlign="center" />
@@ -53,7 +64,13 @@ export function CustomRangeSelect({
         <CustomText label={range} style="medium" textAlign="center" />
       </Grid>
       <Grid size={3}>
-        <CustomNumber id="limit" step={0.1} label="" value={limit} />
+        <CustomNumber
+          id="limit"
+          step={0.1}
+          value={limit}
+          setValue={(lim) => typeof lim !== 'undefined' && setLimit?.(lim)}
+          disabled={!setLimit}
+        />
       </Grid>
     </Grid>
   );

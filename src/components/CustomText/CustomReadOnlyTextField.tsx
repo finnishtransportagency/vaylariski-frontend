@@ -12,8 +12,9 @@ export function CustomReadOnlyTextField({ id, label, value }: Props) {
     <TextField
       id={id}
       label={label}
-      defaultValue={value ?? '-'}
-      slotProps={{ input: { readOnly: true } }}
+      value={typeof value === 'undefined' || !value ? '-' : value}
+      disabled
+      fullWidth
     />
   );
 }
