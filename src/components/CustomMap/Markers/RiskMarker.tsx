@@ -1,15 +1,15 @@
 import { LatLngLiteral } from 'leaflet';
-import { RiskProperties } from '../../../types/RiskProperties.ts';
+import { Risk } from '../../../types/results/Risk/Risk.tsx';
 import RiskPopup from '../RiskPopup.tsx';
-import { TrafficLight } from '../../../types/TrafficLight.ts';
-import { CSSColorCode } from '../../../types/CSSColorCode.ts';
+import { TrafficLight } from '../../../types/frontend/TrafficLight.ts';
+import { CSSColorCode } from '../../../types/values/CSSColorCode.ts';
 import { CircleMarker } from 'react-leaflet';
 import { CircleMarker as LCircleMarker } from 'leaflet';
 import { useEffect, useRef, useState } from 'react';
-import { GeoPoint } from '../../../types/GeoJson.ts';
+import { GeoPoint } from '../../../types/results/GeoJson.ts';
 
 type Props = {
-  readonly riskPoint: GeoPoint<RiskProperties>;
+  readonly riskPoint: GeoPoint<Risk>;
   readonly trafficLights: TrafficLight;
   readonly selectedPointIndex?: number;
   readonly selectPointIndex: (pointIndex: number) => void;
@@ -25,7 +25,7 @@ export default function RiskMarker({
     lat: riskPoint.geometry.coordinates[1],
     lng: riskPoint.geometry.coordinates[0],
   };
-  const risk: RiskProperties = riskPoint.properties;
+  const risk: Risk = riskPoint.properties;
 
   const [style, setStyle] = useState<'danger' | 'safe' | 'risky' | 'unknown'>(
     'unknown'

@@ -1,8 +1,8 @@
 import { LatLngLiteral } from 'leaflet';
-import { RiskProperties } from '../../types/RiskProperties.ts';
+import { Risk } from '../../types/results/Risk/Risk.tsx';
 import { useEffect, useState } from 'react';
 import { useRisk } from '../../contexts/RiskContext/RiskContext.tsx';
-import { GeoPoints } from '../../types/GeoJson.ts';
+import { GeoPoints } from '../../types/results/GeoJson.ts';
 
 export default function useCustomMap() {
   const { riskGeometry } = useRisk();
@@ -17,7 +17,7 @@ export default function useCustomMap() {
   const [center, setCenter] = useState<LatLngLiteral>(AUREJARVI);
 
   function findRiskLocation(
-    riskGeometry?: GeoPoints<RiskProperties>,
+    riskGeometry?: GeoPoints<Risk>,
     pointIndex?: number
   ): LatLngLiteral | undefined {
     if (!riskGeometry?.features || !pointIndex) return undefined;

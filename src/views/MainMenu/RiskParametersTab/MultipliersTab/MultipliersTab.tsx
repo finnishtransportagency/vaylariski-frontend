@@ -1,20 +1,27 @@
-import { Grid } from '@mui/material';
-import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
-import CustomNumber from '../../../../components/CustomNumber/CustomNumber.tsx';
-
 import { Divider } from '@mui/material';
+import { Grid } from '@mui/material';
+import { Trans, useTranslation } from 'react-i18next';
+
+import CustomNumber from '../../../../components/CustomNumber/CustomNumber.tsx';
+import { ChannelType } from '../../../../types/values/ChannelType/ChannelType.ts';
+import { CustomRangeMultiplier } from '../../../../components/CustomRangeMultiplier/CustomRangeMultiplier.tsx';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
 import { CustomTooltip } from '../../../../components/CustomTooltip/CustomTooltip.tsx';
-import { CustomRangeMultiplier } from '../../../../components/CustomRangeMultiplier/CustomRangeMultiplier.tsx';
-import { useTypes } from '../../../../types/useTypes.tsx';
-import { Trans, useTranslation } from 'react-i18next';
-import { ChannelType } from '../../../../types/ChannelType.ts';
+import { MultiplierSettingField } from '../../../../types/settings/MultiplierSettings/MultiplierSettings.ts';
+import { WeightFactorsField } from '../../../../types/settings/WeightFactors/WeightFactors.ts';
+import { useBoatSpeedAndChannelEdge } from '../../../../types/values/BoatSpeedAndChannelEdge/useBoatSpeedAndChannelEdge.ts';
+import { useBoatSpeedAndWindSpeed } from '../../../../types/values/BoatSpeedAndWindSpeed/useBoatSpeedAndWindSpeed.ts';
+import { useMultiplierSettings } from '../../../../types/settings/MultiplierSettings/useMultiplierSettings.tsx';
+import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
+import { useWeightFactors } from '../../../../types/settings/WeightFactors/useWeightFactors.tsx';
 
 export default function MultipliersTab() {
   const { channel, environment, boat, multipliers } = useRiskSettings();
   const { t } = useTranslation('multipliersTab');
-  const { type, ChannelEdgeMultiplierToString, WindSpeedMultiplierToString } =
-    useTypes();
+  const { GetMultiplierSettingsLabel } = useMultiplierSettings();
+  const { GetBoatSpeedAndWindSpeedLabel } = useBoatSpeedAndWindSpeed();
+  const { GetBoatSpeedAndChannelEdgeLabel } = useBoatSpeedAndChannelEdge();
+  const { GetWeightFactorsLabel } = useWeightFactors();
 
   return (
     <Grid container size={10}>
@@ -23,7 +30,9 @@ export default function MultipliersTab() {
       </Grid>
       <Grid size={12}>
         <CustomText
-          label={type('WeightFactorsTitle')}
+          label={GetMultiplierSettingsLabel(
+            MultiplierSettingField.weight_factors
+          )}
           style="big"
           textAlign="center"
         />
@@ -31,7 +40,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id={'weight-channel'}
-          label={type(`WeightFactorsShort.channel`)}
+          label={GetWeightFactorsLabel(WeightFactorsField.channel)}
           step={1}
           value={multipliers.weight_factors.channel}
         />
@@ -39,7 +48,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id="weight-visibility"
-          label={type(`WeightFactorsShort.reduced_visibility`)}
+          label={GetWeightFactorsLabel(WeightFactorsField.reduced_visibility)}
           step={1}
           value={multipliers.weight_factors.reduced_visibility}
         />
@@ -47,7 +56,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id="weight-light-pollution"
-          label={type(`WeightFactorsShort.light_pollution`)}
+          label={GetWeightFactorsLabel(WeightFactorsField.light_pollution)}
           step={1}
           value={multipliers.weight_factors.light_pollution}
         />
@@ -55,7 +64,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id={'weight-bend'}
-          label={type(`WeightFactorsShort.bend`)}
+          label={GetWeightFactorsLabel(WeightFactorsField.bend)}
           step={1}
           value={multipliers.weight_factors.bend}
         />
@@ -63,7 +72,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id={'weight-s-bend'}
-          label={type(`WeightFactorsShort.s_bend`)}
+          label={GetWeightFactorsLabel(WeightFactorsField.s_bend)}
           step={1}
           value={multipliers.weight_factors.s_bend}
         />
@@ -71,7 +80,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id="weight-u-bend"
-          label={type(`WeightFactorsShort.u_bend`)}
+          label={GetWeightFactorsLabel(WeightFactorsField.u_bend)}
           step={1}
           value={multipliers.weight_factors.u_bend}
         />
@@ -79,7 +88,7 @@ export default function MultipliersTab() {
       <Grid size={4}>
         <CustomNumber
           id="weight-traffic-complexity"
-          label={type(`WeightFactorsShort.traffic_complexity`)}
+          label={GetWeightFactorsLabel(WeightFactorsField.traffic_complexity)}
           step={1}
           value={multipliers.weight_factors.traffic_complexity}
         />
@@ -90,7 +99,9 @@ export default function MultipliersTab() {
 
       <Grid size={10}>
         <CustomText
-          label={t(`ChannelDepthTitle.${channel.type}`)}
+          label={GetMultiplierSettingsLabel(
+            MultiplierSettingField.channel_depth
+          )}
           style="big"
           textAlign="center"
         />
@@ -147,7 +158,9 @@ export default function MultipliersTab() {
       <Grid size={10}>
         <CustomText
           style="big"
-          label={type('ChannelEdgeMultiplierTitle')}
+          label={GetMultiplierSettingsLabel(
+            MultiplierSettingField.channel_edge
+          )}
           textAlign="center"
         />
       </Grid>
@@ -159,7 +172,7 @@ export default function MultipliersTab() {
       <Grid size={12}>
         <CustomNumber
           id={`edge_${boat.speed}_${channel.channel_edge}`}
-          label={ChannelEdgeMultiplierToString(
+          label={GetBoatSpeedAndChannelEdgeLabel(
             boat.speed,
             channel.channel_edge
           )}
@@ -171,7 +184,7 @@ export default function MultipliersTab() {
       </Grid>
       <Grid size={10}>
         <CustomText
-          label={type('WindSpeedMultiplierTitle')}
+          label={GetMultiplierSettingsLabel(MultiplierSettingField.wind_speed)}
           style="big"
           textAlign="center"
         />
@@ -184,7 +197,7 @@ export default function MultipliersTab() {
       <Grid size={12}>
         <CustomNumber
           id={`wind_${boat.speed}_${environment.wind_speed}`}
-          label={WindSpeedMultiplierToString(
+          label={GetBoatSpeedAndWindSpeedLabel(
             boat.speed,
             environment.wind_speed
           )}

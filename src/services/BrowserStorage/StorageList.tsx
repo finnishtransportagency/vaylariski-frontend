@@ -10,17 +10,17 @@ import Paper from '@mui/material/Paper';
 import { CustomText } from '../../components/CustomText/CustomText.tsx';
 import { useRiskSettings } from '../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { useTranslation } from 'react-i18next';
-import { useTypes } from '../../types/useTypes.tsx';
+import { useRiskSettings as useRiskSettingsType } from '../../types/settings/RiskSettings/useRiskSettings.tsx';
 
 export default function StorageList() {
   const { t } = useTranslation('browserStorage');
-  const { RISK_CHANGES } = useTypes();
+  const { GetRiskSettingsChanges } = useRiskSettingsType();
   const { riskSettings: current } = useRiskSettings();
   if (!current) {
     return <></>;
   }
 
-  const values = RISK_CHANGES.map((change) => ({
+  const values = GetRiskSettingsChanges().map((change) => ({
     name: change.name,
     current: change.value(current),
   }));

@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext, useState } from 'react';
-import { DefaultShip } from '../../types/DefaultShip.ts';
 import { UserSelectionContextData } from './UserSelectionContextData.ts';
+import { BoatOption } from '../../types/results/BoatOption/BoatOption.tsx';
 
 const UserSelectionGetContext = createContext<UserSelectionContextData>({});
 const UserSelectionSetContext = createContext<
@@ -34,7 +34,7 @@ function useUserSelection() {
     });
   }
 
-  function selectDefaultShip(selected?: DefaultShip) {
+  function selectDefaultShip(selected?: BoatOption) {
     // We assume selected boat is one of the boats, if there are some
     setState({
       ...state,

@@ -1,21 +1,28 @@
 import { Divider, Grid } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
-import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
 import CustomAutoComplete from '../../../../components/CustomAutoComplete/CustomAutoComplete.tsx';
-import { DefaultShip } from '../../../../types/DefaultShip.ts';
 import CustomNumber from '../../../../components/CustomNumber/CustomNumber.tsx';
+import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
+import { BoatManeuverabilityCoefficient } from '../../../../types/values/BoatManeuverabilityCoefficient/BoatManeuverabilityCoefficient.ts';
+import {
+  BoatOption,
+  BoatOptionField,
+} from '../../../../types/results/BoatOption/BoatOption.ts';
+import { BoatSettingsField } from '../../../../types/settings/BoatSettings/BoatSettings.ts';
+import { BoatSpeed } from '../../../../types/values/BoatSpeed/BoatSpeed.ts';
+import { BoatTurningRadiusCoefficient } from '../../../../types/values/BoatTurningRadiusCoefficient/BoatTurningRadiusCoefficient.ts';
 import { CustomReadOnlyTextField } from '../../../../components/CustomText/CustomReadOnlyTextField.tsx';
-import { useDefaultShip } from '../../../../contexts/BoatContext/BoatContext.tsx';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
+import { useBoatManeuverabilityCoefficient } from '../../../../types/values/BoatManeuverabilityCoefficient/useBoatManeuverabilityCoefficient.ts';
+import { useBoatOption } from '../../../../types/results/BoatOption/useBoatOption.tsx';
+import { useBoatSettings } from '../../../../types/settings/BoatSettings/useBoatSettings.tsx';
+import { useBoatSpeed } from '../../../../types/values/BoatSpeed/useBoatSpeed.ts';
+import { useBoatTurningRadiusCoefficient } from '../../../../types/values/BoatTurningRadiusCoefficient/useBoatTurningRadiusCoefficient.ts';
+import { useDefaultShip } from '../../../../contexts/BoatContext/BoatContext.tsx';
+import { useOptional } from '../../../../types/values/Optional/useOptional.ts';
 import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
-import { CustomReadOnlyNumber } from '../../../../components/CustomNumber/CustomReadOnlyNumber.tsx';
-import { Trans, useTranslation } from 'react-i18next';
-import { useTypes } from '../../../../types/useTypes.tsx';
-import { TRANSLATION_SHORTHANDS } from '../../../../i18n/TranslationShorthands.tsx';
 import { useUserSelection } from '../../../../contexts/UserSelectionContext/UserSelectionContext.tsx';
-import { BoatSpeed } from '../../../../types/BoatSpeed.ts';
-import { BoatManeuverabilityCoefficient } from '../../../../types/BoatManeuverabilityCoefficient.ts';
-import { BoatTurningRadiusCoefficient } from '../../../../types/BoatTurningRadiusCoefficient.ts';
 
 export default function BoatTab() {
   const { t } = useTranslation('boatTab');
@@ -23,13 +30,15 @@ export default function BoatTab() {
   const { defaultShips } = useDefaultShip();
   const { selectedDefaultShip: selected, selectDefaultShip } =
     useUserSelection();
-  const {
-    BoatManeuverabilityCoefficientToString,
-    BoatTurningRadiusCoefficientToString,
-    BoatSpeedToString,
-    DefaultShipToString,
-    type,
-  } = useTypes();
+  const { GetBoatOptionNameString, GetBoatOptionValue, GetBoatOptionLabel } =
+    useBoatOption();
+  const { GetBoatSettingsLabel } = useBoatSettings();
+  const { GetOptionalValue } = useOptional();
+  const { GetBoatSpeedValue } = useBoatSpeed();
+  const { GetBoatManeuverabilityCoefficientValue } =
+    useBoatManeuverabilityCoefficient();
+  const { GetBoatTurningRadiusCoefficientValue } =
+    useBoatTurningRadiusCoefficient();
 
   return (
     <Grid container spacing={1}>
@@ -38,12 +47,13 @@ export default function BoatTab() {
       </Grid>
       {defaultShips.length > 0 && (
         <Grid size={12}>
-          <CustomAutoComplete<DefaultShip>
+          <CustomAutoComplete<BoatOption>
             id="boat"
             title={t('Select')}
             options={defaultShips}
             selected={selected}
-            getLabel={DefaultShipToString}
+            getLabel={(val) => GetOptionalValue(GetBoatOptionNameString, val)}
+            getValue={(val) => GetOptionalValue(GetBoatOptionNameString, val)}
             setSelected={selectDefaultShip}
           />
         </Grid>
@@ -61,38 +71,41 @@ export default function BoatTab() {
             />
           </Grid>
           <Grid size={3}>
-            <CustomReadOnlyNumber
+            <CustomReadOnlyTextField
               id="boat-jnro"
-              label={type('DefaultShip.JNRO')}
-              value={selected?.JNRO}
+              label={GetBoatOptionLabel(BoatOptionField.JNRO)}
+              value={GetBoatOptionValue(BoatOptionField.JNRO, selected)}
             />
           </Grid>
           <Grid size={9}>
             <CustomReadOnlyTextField
               id="boat-route"
-              label={type('DefaultShip.VAY_NIMISU')}
-              value={selected?.VAY_NIMISU}
+              label={GetBoatOptionLabel(BoatOptionField.VAY_NIMISU)}
+              value={GetBoatOptionValue(BoatOptionField.VAY_NIMISU, selected)}
             />
           </Grid>
           <Grid size={12}>
             <CustomReadOnlyTextField
               id="boat-label"
-              label={type('DefaultShip.SELITE')}
-              value={selected?.SELITE}
+              label={GetBoatOptionLabel(BoatOptionField.SELITE)}
+              value={GetBoatOptionValue(BoatOptionField.SELITE, selected)}
             />
           </Grid>
           <Grid size={3}>
-            <CustomReadOnlyNumber
+            <CustomReadOnlyTextField
               id="boat-size"
-              label={type('DefaultShip.KOKO')}
-              value={selected?.KOKO}
+              label={GetBoatOptionLabel(BoatOptionField.KOKO)}
+              value={GetBoatOptionValue(BoatOptionField.KOKO, selected)}
             />
           </Grid>
           <Grid size={3}>
             <CustomReadOnlyTextField
               id="boat-hull"
-              label={type('DefaultShip.RUNKO_TKERROIN')}
-              value={selected?.RUNKO_TKERROIN}
+              label={GetBoatOptionLabel(BoatOptionField.RUNKO_TKERROIN)}
+              value={GetBoatOptionValue(
+                BoatOptionField.RUNKO_TKERROIN,
+                selected
+              )}
             />
           </Grid>
         </>
@@ -106,7 +119,7 @@ export default function BoatTab() {
       <Grid size={4}>
         <CustomNumber
           id="boat-length"
-          label={type('Boat.length')}
+          label={GetBoatSettingsLabel(BoatSettingsField.length)}
           step={0.1}
           value={boat.length}
         />
@@ -114,7 +127,7 @@ export default function BoatTab() {
       <Grid size={4}>
         <CustomNumber
           id="boat-beam"
-          label={type('Boat.beam')}
+          label={GetBoatSettingsLabel(BoatSettingsField.beam)}
           step={0.1}
           value={boat.beam}
         />
@@ -122,7 +135,7 @@ export default function BoatTab() {
       <Grid size={4}>
         <CustomNumber
           id="boat-draft"
-          label={type('Boat.draft')}
+          label={GetBoatSettingsLabel(BoatSettingsField.draft)}
           step={0.1}
           value={boat.draft}
         />
@@ -130,21 +143,21 @@ export default function BoatTab() {
       <Grid size={12}>
         <CustomSelect<BoatSpeed>
           id="boat-speed"
-          label={type('Boat.speed')}
+          label={GetBoatSettingsLabel(BoatSettingsField.speed)}
           value={boat.speed}
           onChange={() => {}}
           options={[
             {
               value: BoatSpeed.SLOW,
-              label: BoatSpeedToString(BoatSpeed.SLOW),
+              label: GetBoatSpeedValue(BoatSpeed.SLOW),
             },
             {
               value: BoatSpeed.MODERATE,
-              label: BoatSpeedToString(BoatSpeed.MODERATE),
+              label: GetBoatSpeedValue(BoatSpeed.MODERATE),
             },
             {
               value: BoatSpeed.FAST,
-              label: BoatSpeedToString(BoatSpeed.FAST),
+              label: GetBoatSpeedValue(BoatSpeed.FAST),
             },
           ]}
         />
@@ -152,31 +165,27 @@ export default function BoatTab() {
       <Grid size={12}>
         <CustomSelect<BoatManeuverabilityCoefficient>
           id="boat-c-maneuverability"
-          label={
-            <Trans
-              ns="types"
-              i18nKey="Boat.maneuverability_coefficient"
-              components={TRANSLATION_SHORTHANDS}
-            />
-          }
+          label={GetBoatSettingsLabel(
+            BoatSettingsField.maneuverability_coefficient
+          )}
           value={boat.maneuverability_coefficient}
           onChange={() => {}}
           options={[
             {
               value: BoatManeuverabilityCoefficient.GOOD,
-              label: BoatManeuverabilityCoefficientToString(
+              label: GetBoatManeuverabilityCoefficientValue(
                 BoatManeuverabilityCoefficient.GOOD
               ),
             },
             {
               value: BoatManeuverabilityCoefficient.AVERAGE,
-              label: BoatManeuverabilityCoefficientToString(
+              label: GetBoatManeuverabilityCoefficientValue(
                 BoatManeuverabilityCoefficient.AVERAGE
               ),
             },
             {
               value: BoatManeuverabilityCoefficient.WEAK,
-              label: BoatManeuverabilityCoefficientToString(
+              label: GetBoatManeuverabilityCoefficientValue(
                 BoatManeuverabilityCoefficient.WEAK
               ),
             },
@@ -186,37 +195,33 @@ export default function BoatTab() {
       <Grid size={12}>
         <CustomSelect<BoatTurningRadiusCoefficient>
           id="boat-turning-radius"
-          label={
-            <Trans
-              ns="types"
-              i18nKey="Boat.turning_radius_coefficient"
-              components={TRANSLATION_SHORTHANDS}
-            />
-          }
+          label={GetBoatSettingsLabel(
+            BoatSettingsField.turning_radius_coefficient
+          )}
           value={boat.turning_radius_coefficient}
           onChange={() => {}}
           options={[
             {
               value: BoatTurningRadiusCoefficient.PASSENGER_SHIP,
-              label: BoatTurningRadiusCoefficientToString(
+              label: GetBoatTurningRadiusCoefficientValue(
                 BoatTurningRadiusCoefficient.PASSENGER_SHIP
               ),
             },
             {
               value: BoatTurningRadiusCoefficient.SMALL_BULK_CARRIER,
-              label: BoatTurningRadiusCoefficientToString(
+              label: GetBoatTurningRadiusCoefficientValue(
                 BoatTurningRadiusCoefficient.SMALL_BULK_CARRIER
               ),
             },
             {
               value: BoatTurningRadiusCoefficient.LARGE_BULK_CARRIER,
-              label: BoatTurningRadiusCoefficientToString(
+              label: GetBoatTurningRadiusCoefficientValue(
                 BoatTurningRadiusCoefficient.LARGE_BULK_CARRIER
               ),
             },
             {
               value: BoatTurningRadiusCoefficient.POST_PANAMAX,
-              label: BoatTurningRadiusCoefficientToString(
+              label: GetBoatTurningRadiusCoefficientValue(
                 BoatTurningRadiusCoefficient.POST_PANAMAX
               ),
             },

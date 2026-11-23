@@ -1,7 +1,7 @@
 import { CardContent, Slider, Grid } from '@mui/material';
 import { useState } from 'react';
 
-import { CSSColorCode } from '../../types/CSSColorCode.ts';
+import { CSSColorCode } from '../../types/values/CSSColorCode.ts';
 import { useNotification } from '../../contexts/NotificationContext/NotificationContext.tsx';
 import { useRisk } from '../../contexts/RiskContext/RiskContext.tsx';
 import { CustomText } from '../../components/CustomText/CustomText.tsx';

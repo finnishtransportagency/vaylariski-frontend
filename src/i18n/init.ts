@@ -20,6 +20,7 @@ import customFilteredTable from './fi/customFilteredTable.json';
 import customMap from './fi/customMap.json';
 import customButton from './fi/customButton.json';
 import backend from './fi/backend.json';
+import values from './fi/values.json';
 
 const resources: Resource = {
   fi: {
@@ -43,6 +44,7 @@ const resources: Resource = {
     customMap,
     customButton,
     backend,
+    values,
   },
 };
 
@@ -71,6 +73,7 @@ i18next.use(initReactI18next).init(
       'customMap',
       'customButton',
       'backend',
+      'values',
     ],
     defaultNS: undefined,
     resources,

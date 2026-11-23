@@ -1,44 +1,49 @@
 import { Grid } from '@mui/material';
 
 import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
+import { ChannelType } from '../../../../types/values/ChannelType/ChannelType.ts';
+import { CrossCurrent } from '../../../../types/values/CrossCurrent/CrossCurrent.ts';
+import { EnvironmentSettingsField } from '../../../../types/settings/EnvironmentSettings/EnvironmentSettings.ts';
+import { LongitudinalCurrent } from '../../../../types/values/LongitudinalCurrent/LongitudinalCurrent.ts';
+import { WaveHeight } from '../../../../types/values/WaveHeight/WaveHeight.ts';
+import { WindSpeed } from '../../../../types/values/WindSpeed/WindSpeed.ts';
+import { useCrossCurrent } from '../../../../types/values/CrossCurrent/useCrossCurrent.ts';
+import { useEnvironmentSettings } from '../../../../types/settings/EnvironmentSettings/useEnvironmentSettings.tsx';
+import { useLongitudinalCurrent } from '../../../../types/values/LongitudinalCurrent/useLongitudinalCurrent.ts';
 import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
-import { useTypes } from '../../../../types/useTypes.tsx';
-import { WindSpeed } from '../../../../types/WindSpeed.ts';
-import { CrossCurrent } from '../../../../types/CrossCurrent.ts';
-import { ChannelType } from '../../../../types/ChannelType.ts';
-import { LongitudinalCurrent } from '../../../../types/LongitudinalCurrent.ts';
-import { WaveHeight } from '../../../../types/WaveHeight.ts';
+import { useWaveHeight } from '../../../../types/values/WaveHeight/useWaveHeight.ts';
+import { useWindSpeed } from '../../../../types/values/WindSpeed/useWindSpeed.ts';
 
 export default function EnvironmentTab() {
   const { channel, environment } = useRiskSettings();
-  const {
-    type,
-    WindSpeedToString,
-    CrossCurrentToString,
-    LongitudinalCurrentToString,
-    WaveHeightToString,
-  } = useTypes();
+  const { GetEnvironmentSettingsLabel } = useEnvironmentSettings();
+  const { GetWindSpeedValue } = useWindSpeed();
+  const { GetCrossCurrentValue } = useCrossCurrent();
+  const { GetLongitudinalCurrentValue } = useLongitudinalCurrent();
+  const { GetWaveHeightValue } = useWaveHeight();
 
   return (
     <Grid container spacing={1}>
       <Grid size={12}>
         <CustomSelect<WindSpeed>
           id="wind-speed"
-          label={type('WindSpeedTitle')}
+          label={GetEnvironmentSettingsLabel(
+            EnvironmentSettingsField.wind_speed
+          )}
           value={environment.wind_speed}
           onChange={() => {}}
           options={[
             {
               value: WindSpeed.MILD,
-              label: WindSpeedToString(WindSpeed.MILD),
+              label: GetWindSpeedValue(WindSpeed.MILD),
             },
             {
               value: WindSpeed.MODERATE,
-              label: WindSpeedToString(WindSpeed.MODERATE),
+              label: GetWindSpeedValue(WindSpeed.MODERATE),
             },
             {
               value: WindSpeed.STRONG,
-              label: WindSpeedToString(WindSpeed.STRONG),
+              label: GetWindSpeedValue(WindSpeed.STRONG),
             },
           ]}
         />
@@ -46,7 +51,9 @@ export default function EnvironmentTab() {
       <Grid size={12}>
         <CustomSelect<CrossCurrent>
           id="cross-current"
-          label={type('CrossCurrentTitle')}
+          label={GetEnvironmentSettingsLabel(
+            EnvironmentSettingsField.cross_current
+          )}
           value={environment.cross_current}
           onChange={() => {}}
           options={
@@ -55,33 +62,33 @@ export default function EnvironmentTab() {
               ? [
                   {
                     value: CrossCurrent.NEGLIGIBLE,
-                    label: CrossCurrentToString(CrossCurrent.NEGLIGIBLE),
+                    label: GetCrossCurrentValue(CrossCurrent.NEGLIGIBLE),
                   },
                   {
                     value: CrossCurrent.LOW,
-                    label: CrossCurrentToString(CrossCurrent.LOW),
+                    label: GetCrossCurrentValue(CrossCurrent.LOW),
                   },
                   {
                     value: CrossCurrent.MODERATE,
-                    label: CrossCurrentToString(CrossCurrent.MODERATE),
+                    label: GetCrossCurrentValue(CrossCurrent.MODERATE),
                   },
                 ]
               : [
                   {
                     value: CrossCurrent.NEGLIGIBLE,
-                    label: CrossCurrentToString(CrossCurrent.NEGLIGIBLE),
+                    label: GetCrossCurrentValue(CrossCurrent.NEGLIGIBLE),
                   },
                   {
                     value: CrossCurrent.LOW,
-                    label: CrossCurrentToString(CrossCurrent.LOW),
+                    label: GetCrossCurrentValue(CrossCurrent.LOW),
                   },
                   {
                     value: CrossCurrent.MODERATE,
-                    label: CrossCurrentToString(CrossCurrent.MODERATE),
+                    label: GetCrossCurrentValue(CrossCurrent.MODERATE),
                   },
                   {
                     value: CrossCurrent.STRONG,
-                    label: CrossCurrentToString(CrossCurrent.STRONG),
+                    label: GetCrossCurrentValue(CrossCurrent.STRONG),
                   },
                 ]
           }
@@ -90,23 +97,25 @@ export default function EnvironmentTab() {
       <Grid size={12}>
         <CustomSelect<LongitudinalCurrent>
           id="longitudinal-current"
-          label={type('LongitudinalCurrentTitle')}
+          label={GetEnvironmentSettingsLabel(
+            EnvironmentSettingsField.longitudinal_current
+          )}
           value={environment.longitudinal_current}
           onChange={() => {}}
           options={[
             {
               value: LongitudinalCurrent.NEGLIGIBLE,
-              label: LongitudinalCurrentToString(
+              label: GetLongitudinalCurrentValue(
                 LongitudinalCurrent.NEGLIGIBLE
               ),
             },
             {
               value: LongitudinalCurrent.MODERATE,
-              label: LongitudinalCurrentToString(LongitudinalCurrent.MODERATE),
+              label: GetLongitudinalCurrentValue(LongitudinalCurrent.MODERATE),
             },
             {
               value: LongitudinalCurrent.STRONG,
-              label: LongitudinalCurrentToString(LongitudinalCurrent.STRONG),
+              label: GetLongitudinalCurrentValue(LongitudinalCurrent.STRONG),
             },
           ]}
         />
@@ -114,21 +123,23 @@ export default function EnvironmentTab() {
       <Grid size={12}>
         <CustomSelect<WaveHeight>
           id="wave-height"
-          label={type('WaveHeightTitle')}
+          label={GetEnvironmentSettingsLabel(
+            EnvironmentSettingsField.wave_height
+          )}
           value={environment.wave_height}
           onChange={() => {}}
           options={[
             {
               value: WaveHeight.LOW,
-              label: WaveHeightToString(WaveHeight.LOW),
+              label: GetWaveHeightValue(WaveHeight.LOW),
             },
             {
               value: WaveHeight.MODERATE,
-              label: WaveHeightToString(WaveHeight.MODERATE),
+              label: GetWaveHeightValue(WaveHeight.MODERATE),
             },
             {
               value: WaveHeight.HIGH,
-              label: WaveHeightToString(WaveHeight.HIGH),
+              label: GetWaveHeightValue(WaveHeight.HIGH),
             },
           ]}
         />

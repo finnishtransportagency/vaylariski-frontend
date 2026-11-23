@@ -1,8 +1,8 @@
 import { createContext, ReactNode, useContext, useState } from 'react';
-import { RiskProperties } from '../../types/RiskProperties.ts';
+import { Risk } from '../../types/results/Risk/Risk.tsx';
 import { RiskContextData } from './RiskContextData.ts';
-import { TrafficLight } from '../../types/TrafficLight.ts';
-import { GeoPoints } from '../../types/GeoJson.ts';
+import { TrafficLight } from '../../types/frontend/TrafficLight.ts';
+import { GeoPoints } from '../../types/results/GeoJson.ts';
 
 const RiskGetContext = createContext<RiskContextData>({
   trafficLight: { green: 10, yellow: 30, red: 80 },
@@ -31,7 +31,7 @@ function useRisk() {
   const state = useContext(RiskGetContext);
   const setState = useContext(RiskSetContext);
 
-  function setRiskGeometry(riskGeometry?: GeoPoints<RiskProperties>) {
+  function setRiskGeometry(riskGeometry?: GeoPoints<Risk>) {
     setState({
       ...state,
       riskGeometry,
@@ -45,7 +45,7 @@ function useRisk() {
     });
   }
 
-  const risks: RiskProperties[] =
+  const risks: Risk[] =
     state.riskGeometry?.features.map((el) => el.properties) ?? [];
 
   return {

@@ -1,32 +1,40 @@
 import { Popup } from 'react-leaflet';
-import { RiskProperties } from '../../types/RiskProperties.ts';
+import { Trans, useTranslation } from 'react-i18next';
+
 import styles from './RiskPopup.module.css';
-import { useTypes } from '../../types/useTypes.tsx';
-import { useTranslation } from 'react-i18next';
-import { RiskProperty } from '../../types/RiskProperty.ts';
+import { Risk, RiskField } from '../../types/results/Risk/Risk.ts';
+import { useRisk } from '../../types/results/Risk/useRisk.tsx';
+import { ReactElement } from 'react';
 
 type Props = {
-  readonly result: RiskProperties;
+  readonly result: Risk;
 };
 
 export default function RiskPopup({ result }: Props) {
   const { t } = useTranslation('customMap');
-  const { type } = useTypes();
+  const { GetRiskLabel, GetRiskValue } = useRisk();
+
+  function Value(field: RiskField, value: Risk): ReactElement {
+    return (
+      <>
+        {GetRiskLabel(field)}
+        <Trans
+          ns="customMap"
+          i18nKey="Value"
+          values={{
+            value: GetRiskValue(field, value),
+          }}
+        ></Trans>
+      </>
+    );
+  }
+
   return (
     <Popup>
       <pre>
-        {t('Value', {
-          name: type('RivResultProperty.point_index'),
-          value: result[RiskProperty.point_index],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.GDO_GID'),
-          value: result[RiskProperty.GDO_GID],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.VAYLAT'),
-          value: result[RiskProperty.VAYLAT],
-        })}
+        {Value(RiskField.point_index, result)}
+        {Value(RiskField.GDO_GID, result)}
+        {Value(RiskField.VAYLAT, result)}
         <div className={styles.headerContainer}>
           <hr className={styles.header} />
           <span className={styles.headerSpan}>
@@ -34,38 +42,14 @@ export default function RiskPopup({ result }: Props) {
           </span>
           <hr className={styles.header} />
         </div>
-        {t('Value', {
-          name: type('RivResultProperty.RISK_INDEX_SUM'),
-          value: result[RiskProperty.RISK_INDEX_SUM],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.RIV_1_channel'),
-          value: result[RiskProperty.RIV_1_channel],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.RIV_2_bend'),
-          value: result[RiskProperty.RIV_2_bend],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.RIV_3_s_bend'),
-          value: result[RiskProperty.RIV_3_s_bend],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.RIV_3_u_bend'),
-          value: result[RiskProperty.RIV_3_u_bend],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.RIV_4_traffic_complexity'),
-          value: result[RiskProperty.RIV_4_traffic_complexity],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.RIV_5_reduced_visibility'),
-          value: result[RiskProperty.RIV_5_reduced_visibility],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.RIV_6_light_pollution'),
-          value: result[RiskProperty.RIV_6_light_pollution],
-        })}
+        {Value(RiskField.RISK_INDEX_SUM, result)}
+        {Value(RiskField.RIV_1_channel, result)}
+        {Value(RiskField.RIV_2_bend, result)}
+        {Value(RiskField.RIV_3_s_bend, result)}
+        {Value(RiskField.RIV_3_u_bend, result)}
+        {Value(RiskField.RIV_4_traffic_complexity, result)}
+        {Value(RiskField.RIV_5_reduced_visibility, result)}
+        {Value(RiskField.RIV_6_light_pollution, result)}
         <div className={styles.headerContainer}>
           <hr className={styles.header} />
           <span className={styles.headerSpan}>
@@ -73,34 +57,13 @@ export default function RiskPopup({ result }: Props) {
           </span>
           <hr className={styles.header} />
         </div>
-        {t('Value', {
-          name: type('RivResultProperty.PF_1_channel'),
-          value: result[RiskProperty.PF_1_channel],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.PF_2_bend'),
-          value: result[RiskProperty.PF_2_bend],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.PF_3_s_bend'),
-          value: result[RiskProperty.PF_3_s_bend],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.PF_3_u_bend'),
-          value: result[RiskProperty.PF_3_u_bend],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.PF_4_traffic_complexity'),
-          value: result[RiskProperty.PF_4_traffic_complexity],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.PF_5_reduced_visibility'),
-          value: result[RiskProperty.PF_5_reduced_visibility],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.PF_6_light_pollution_value'),
-          value: result[RiskProperty.PF_6_light_pollution_value],
-        })}
+        {Value(RiskField.PF_1_channel, result)}
+        {Value(RiskField.PF_2_bend, result)}
+        {Value(RiskField.PF_3_s_bend, result)}
+        {Value(RiskField.PF_3_u_bend, result)}
+        {Value(RiskField.PF_4_traffic_complexity, result)}
+        {Value(RiskField.PF_5_reduced_visibility, result)}
+        {Value(RiskField.PF_6_light_pollution_value, result)}
         <div className={styles.headerContainer}>
           <hr className={styles.header} />
           <span className={styles.headerSpan}>
@@ -108,46 +71,16 @@ export default function RiskPopup({ result }: Props) {
           </span>
           <hr className={styles.header} />
         </div>
-        {t('Value', {
-          name: type('RivResultProperty.W_wave_height'),
-          value: result[RiskProperty.W_wave_height],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.W_atn'),
-          value: result[RiskProperty.W_atn],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.W_speed'),
-          value: result[RiskProperty.W_speed],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.W_manoeuvrability'),
-          value: result[RiskProperty.W_manoeuvrability],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.W_longitudinal_current'),
-          value: result[RiskProperty.W_longitudinal_current],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.W_bottom_surface'),
-          value: result[RiskProperty.W_bottom_surface],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.W_cross_current'),
-          value: result[RiskProperty.W_cross_current],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.W_bank_clearance'),
-          value: result[RiskProperty.W_bank_clearance],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.W_channel_depth'),
-          value: result[RiskProperty.W_channel_depth],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.W_wind'),
-          value: result[RiskProperty.W_wind],
-        })}
+        {Value(RiskField.W_wave_height, result)}
+        {Value(RiskField.W_atn, result)}
+        {Value(RiskField.W_speed, result)}
+        {Value(RiskField.W_manoeuvrability, result)}
+        {Value(RiskField.W_longitudinal_current, result)}
+        {Value(RiskField.W_bottom_surface, result)}
+        {Value(RiskField.W_cross_current, result)}
+        {Value(RiskField.W_bank_clearance, result)}
+        {Value(RiskField.W_channel_depth, result)}
+        {Value(RiskField.W_wind, result)}
         <div className={styles.headerContainer}>
           <hr className={styles.header} />
           <span className={styles.headerSpan}>
@@ -155,42 +88,15 @@ export default function RiskPopup({ result }: Props) {
           </span>
           <hr className={styles.header} />
         </div>
-        {t('Value', {
-          name: type('RivResultProperty.W_channel'),
-          value: result[RiskProperty.W_channel],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.channel_depth_value'),
-          value: result[RiskProperty.channel_depth_value],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.bend_S_length'),
-          value: result[RiskProperty.bend_S_length],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.bend_U_length'),
-          value: result[RiskProperty.bend_U_length],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.bend_angle'),
-          value: result[RiskProperty.bend_angle],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.bend_radius'),
-          value: result[RiskProperty.bend_radius],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.PF_bend1'),
-          value: result[RiskProperty.PF_bend1],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.PF_bend2'),
-          value: result[RiskProperty.PF_bend2],
-        })}
-        {t('Value', {
-          name: type('RivResultProperty.BSI'),
-          value: result[RiskProperty.BSI],
-        })}
+        {Value(RiskField.W_channel, result)}
+        {Value(RiskField.channel_depth_value, result)}
+        {Value(RiskField.bend_S_length, result)}
+        {Value(RiskField.bend_U_length, result)}
+        {Value(RiskField.bend_angle, result)}
+        {Value(RiskField.bend_radius, result)}
+        {Value(RiskField.PF_bend1, result)}
+        {Value(RiskField.PF_bend2, result)}
+        {Value(RiskField.BSI, result)}
       </pre>
     </Popup>
   );

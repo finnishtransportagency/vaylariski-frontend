@@ -1,20 +1,20 @@
 import { createContext, ReactNode, useContext, useState } from 'react';
-import { GeoPolygons } from '../../types/GeoJson.ts';
-import { WayareaProperties } from '../../types/WayareaProperties.ts';
+import { GeoPolygons } from '../../types/results/GeoJson.ts';
+import { Channel } from '../../types/results/Channel/Channel.tsx';
 
-const ChannelGetContext = createContext<
-  GeoPolygons<WayareaProperties> | undefined
->(undefined);
-const ChannelSetContext = createContext<
-  (data?: GeoPolygons<WayareaProperties>) => void
->(() => {});
+const ChannelGetContext = createContext<GeoPolygons<Channel> | undefined>(
+  undefined
+);
+const ChannelSetContext = createContext<(data?: GeoPolygons<Channel>) => void>(
+  () => {}
+);
 
 type Props = {
   readonly children: ReactNode;
 };
 
 function ChannelProvider({ children }: Props) {
-  const [state, setState] = useState<GeoPolygons<WayareaProperties>>();
+  const [state, setState] = useState<GeoPolygons<Channel>>();
 
   return (
     <ChannelGetContext.Provider value={state}>

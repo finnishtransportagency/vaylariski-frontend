@@ -1,16 +1,14 @@
-import {
-  BrowserStorageContents,
-  isBrowserStorageContents,
-} from '../../types/BrowserStorageContents.ts';
-import { RiskSettings } from '../../types/RiskSettings.ts';
-import { RISK_SETTING_DEFAULTS } from '../../constants/defaults.ts';
+import { BrowserStorageContents } from './types/BrowserStorageContents.ts';
+import { RiskSettings } from '../../types/settings/RiskSettings/RiskSettings.tsx';
+import { RISK_SETTING_DEFAULTS } from '../../constants/RiskSettings.ts';
 import { useRiskSettings } from '../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { useBrowserStorageContext } from '../../contexts/BrowserStorageContext/BrowserStorageContext.tsx';
 import { BrowserStorageContextData } from '../../contexts/BrowserStorageContext/BrowserStorageContextData.ts';
-import { BoatSpeed } from '../../types/BoatSpeed.ts';
-import { ChannelEdge } from '../../types/ChannelEdge.ts';
-import { ChannelType } from '../../types/ChannelType.ts';
-import { WindSpeed } from '../../types/WindSpeed.ts';
+import { BoatSpeed } from '../../types/values/BoatSpeed/BoatSpeed.ts';
+import { ChannelEdge } from '../../types/values/ChannelEdge/ChannelEdge.ts';
+import { ChannelType } from '../../types/values/ChannelType/ChannelType.ts';
+import { WindSpeed } from '../../types/values/WindSpeed/WindSpeed.ts';
+import { isBrowserStorageContents } from './types/useBrowserStorageContextData.ts';
 
 export const DEFAULT_BROWSER_SETTINGS: BrowserStorageContextData = {
   name: 'Oletusparametrit',

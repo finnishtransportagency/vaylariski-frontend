@@ -14,6 +14,7 @@ type Props<T> = {
   readonly options: T[];
   readonly selected: T | undefined;
   readonly getLabel: (item?: T) => string;
+  readonly getValue: (item?: T) => string;
   readonly setSelected: (item?: T) => void;
   readonly disabled?: boolean;
   readonly toolTip?: string;
@@ -25,11 +26,12 @@ export default function CustomAutoComplete<T>({
   options,
   selected,
   getLabel,
+  getValue,
   setSelected,
   disabled = false,
   toolTip = undefined,
 }: Props<T>) {
-  const [inputValue, setInputValue] = useState<string>(getLabel(selected));
+  const [inputValue, setInputValue] = useState<string>(getValue(selected));
   return (
     <Form.Group>
       <CustomText label={title} style="medium" />

@@ -1,11 +1,11 @@
 import { FeatureGroup } from 'react-leaflet';
 import RiskMarker from './Markers/RiskMarker.tsx';
-import { TrafficLight } from '../../types/TrafficLight.ts';
-import { GeoPoints } from '../../types/GeoJson.ts';
-import { RiskProperties } from '../../types/RiskProperties.ts';
+import { TrafficLight } from '../../types/frontend/TrafficLight.ts';
+import { GeoPoints } from '../../types/results/GeoJson.ts';
+import { Risk } from '../../types/results/Risk/Risk.tsx';
 
 type Props = {
-  readonly riskGeometry?: GeoPoints<RiskProperties>;
+  readonly riskGeometry?: GeoPoints<Risk>;
   readonly trafficLights: TrafficLight;
   readonly selectedPointIndex?: number;
   readonly selectPointIndex: (pointIndex: number) => void;

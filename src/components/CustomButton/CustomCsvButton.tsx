@@ -9,7 +9,7 @@ export type Props<T, V> = {
   readonly columns: V[];
   readonly rows: RowData<T>[];
   readonly getValue: GetFunction<T, V>;
-  readonly getLabel: GetLabel<V>;
+  readonly getLabel: (columnKey: V) => string;
 };
 
 function getCsvValue<T, V>(

@@ -1,14 +1,14 @@
 import { Dialog, Grid, List, ListItem } from '@mui/material';
 import { CustomTextButton } from '../CustomButton/CustomTextButton.tsx';
 import { ShownRow } from './CustomFilteredTable.tsx';
-import { useEffect, useState } from 'react';
+import { ReactElement, useEffect, useState } from 'react';
 import { CustomText } from '../CustomText/CustomText.tsx';
 import CustomRowFilterOption from './CustomRowFilterOption.tsx';
 import { GetFunction } from '../CustomTable/CustomTable.tsx';
 import { useTranslation } from 'react-i18next';
 
 export type NumberFilter<V> = {
-  readonly name: string;
+  readonly name: ReactElement;
   readonly key: V;
 };
 

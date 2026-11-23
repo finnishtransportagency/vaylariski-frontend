@@ -1,39 +1,42 @@
 import { Divider, Grid } from '@mui/material';
-import { useWayarea } from '../../../../contexts/WayareaContext/WayareaContext.tsx';
-import { Wayarea } from '../../../../types/Wayarea.ts';
+import { useTranslation } from 'react-i18next';
+
 import CustomAutoComplete from '../../../../components/CustomAutoComplete/CustomAutoComplete.tsx';
 import CustomNumber from '../../../../components/CustomNumber/CustomNumber.tsx';
 import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
+import { CalculationInterval } from '../../../../types/values/CalculationInterval/CalculationInterval.ts';
+import { ChannelAids } from '../../../../types/values/ChannelAids/ChannelAids.ts';
+import { ChannelBottom } from '../../../../types/values/ChannelBottom/ChannelBottom.ts';
+import { ChannelEdge } from '../../../../types/values/ChannelEdge/ChannelEdge.ts';
+import { ChannelLanes } from '../../../../types/values/ChannelLanes/ChannelLanes.ts';
+import { ChannelLightPollution } from '../../../../types/values/ChannelLightPollution/ChannelLightPollution.ts';
+import { ChannelSettingsField } from '../../../../types/settings/ChannelSettings/ChannelSettings.ts';
+import { ChannelTrafficComplexity } from '../../../../types/values/ChannelTrafficComplexity/ChannelTrafficComplexity.ts';
+import { ChannelTrafficVolume } from '../../../../types/values/ChannelTrafficVolume/ChannelTrafficVolume.ts';
+import { ChannelType } from '../../../../types/values/ChannelType/ChannelType.ts';
 import { CustomSwitch } from '../../../../components/CustomSwitch/CustomSwitch.tsx';
-import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
-import { CalculationInterval } from '../../../../types/CalculationInterval.ts';
-import { useTranslation } from 'react-i18next';
-import { useTypes } from '../../../../types/useTypes.tsx';
-import { ChannelLanes } from '../../../../types/ChannelLanes.ts';
-import { ChannelType } from '../../../../types/ChannelType.ts';
-import { ChannelBottom } from '../../../../types/ChannelBottom.ts';
-import { ChannelEdge } from '../../../../types/ChannelEdge.ts';
-import { ChannelAids } from '../../../../types/ChannelAids.ts';
-import { ChannelLightPollution } from '../../../../types/ChannelLightPollution.ts';
-import { ChannelTrafficVolume } from '../../../../types/ChannelTrafficVolume.ts';
-import { ChannelTrafficComplexity } from '../../../../types/ChannelTrafficComplexity.ts';
+import { RiskSettingsField } from '../../../../types/settings/RiskSettings/RiskSettings.ts';
+import { WayareaOption } from '../../../../types/results/WayareaOption/WayareaOption.ts';
+import { useCalculationInterval } from '../../../../types/values/CalculationInterval/useCalculationInterval.ts';
+import { useChannelAids } from '../../../../types/values/ChannelAids/useChannelAids.ts';
+import { useChannelBottom } from '../../../../types/values/ChannelBottom/useChannelBottom.ts';
+import { useChannelEdge } from '../../../../types/values/ChannelEdge/useChannelEdge.ts';
+import { useChannelLanes } from '../../../../types/values/ChannelLanes/useChannelLanes.ts';
+import { useChannelLightPollution } from '../../../../types/values/ChannelLightPollution/useChannelLightPollution.ts';
+import { useChannelSettings } from '../../../../types/settings/ChannelSettings/useChannelSettings.tsx';
+import { useChannelTrafficComplexity } from '../../../../types/values/ChannelTrafficComplexity/useChannelTrafficComplexity.ts';
+import { useChannelTrafficVolume } from '../../../../types/values/ChannelTrafficVolume/useChannelTrafficVolume.ts';
+import { useChannelType } from '../../../../types/values/ChannelType/useChannelType.ts';
+import { useOptional } from '../../../../types/values/Optional/useOptional.ts';
+import { useRiskSettings as useRiskSettingsType } from '../../../../types/settings/RiskSettings/useRiskSettings.tsx';
+import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
+import { useWayarea } from '../../../../contexts/WayareaContext/WayareaContext.tsx';
+import { useWayareaOption } from '../../../../types/results/WayareaOption/useWayareaOption.tsx';
 
 export default function ChannelTab() {
   const { t } = useTranslation('channelTab');
-  const {
-    CalculationIntervalToString,
-    ChannelAidsToString,
-    ChannelBottomToString,
-    ChannelEdgeToString,
-    ChannelLanesToString,
-    ChannelLightPollutionToString,
-    ChannelTrafficComplexityToString,
-    ChannelTrafficVolumeToString,
-    ChannelTypeToString,
-    WayareaNameToString,
-    type,
-  } = useTypes();
+
   const { wayareaNames } = useWayarea();
   const {
     calculationInterval,
@@ -43,6 +46,19 @@ export default function ChannelTab() {
     setUseChannelMinimumWidth,
     setCalculationInterval,
   } = useRiskSettings();
+  const { GetOptionalValue } = useOptional();
+  const { GetWayareOptionNameString } = useWayareaOption();
+  const { GetCalculationIntervalValue } = useCalculationInterval();
+  const { GetRiskSettingsLabel } = useRiskSettingsType();
+  const { GetChannelSettingsLabel } = useChannelSettings();
+  const { GetChannelLanesValue } = useChannelLanes();
+  const { GetChannelTypeValue } = useChannelType();
+  const { GetChannelBottomValue } = useChannelBottom();
+  const { GetChannelEdgeValue } = useChannelEdge();
+  const { GetChannelAidsValue } = useChannelAids();
+  const { GetChannelLightPollutionValue } = useChannelLightPollution();
+  const { GetChannelTrafficVolumeValue } = useChannelTrafficVolume();
+  const { GetChannelTrafficComplexityValue } = useChannelTrafficComplexity();
 
   return (
     <Grid container spacing={1}>
@@ -50,12 +66,13 @@ export default function ChannelTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={6}>
-        <CustomAutoComplete<Wayarea>
+        <CustomAutoComplete<WayareaOption>
           id="vayla"
           title={t('SelectChannel')}
           options={wayareaNames}
           selected={channel.selected_channel}
-          getLabel={WayareaNameToString}
+          getLabel={(val) => GetOptionalValue(GetWayareOptionNameString, val)}
+          getValue={(val) => GetOptionalValue(GetWayareOptionNameString, val)}
           setSelected={(item) =>
             setChannelSettings({ ...channel, selected_channel: item })
           }
@@ -67,7 +84,7 @@ export default function ChannelTab() {
       <Grid size={6} sx={{ padding: 1 }}>
         <CustomSelect<CalculationInterval>
           id="calculation_interval"
-          label={type('CalculationIntervalTitle')}
+          label={GetRiskSettingsLabel(RiskSettingsField.calculationInterval)}
           value={calculationInterval}
           onChange={(interval) => {
             if (!interval) return;
@@ -76,7 +93,7 @@ export default function ChannelTab() {
           options={Object.values(CalculationInterval)
             .filter((value) => typeof value === 'number')
             .map((interval: number) => ({
-              label: CalculationIntervalToString(interval),
+              label: GetCalculationIntervalValue(interval),
               value: interval,
             }))}
         />
@@ -84,7 +101,7 @@ export default function ChannelTab() {
       <Grid size={12} sx={{ padding: 1 }}>
         <CustomSwitch
           id="use-min-width"
-          label={t('ChannelMinimumWidthSwitch')}
+          label={GetRiskSettingsLabel(RiskSettingsField.useChannelMinimumWidth)}
           checked={useChannelMinimumWidth}
           onChange={setUseChannelMinimumWidth}
         />
@@ -102,7 +119,7 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelLanes>
           id="channel-lanes"
-          label={type('ChannelLanesTitle')}
+          label={GetChannelSettingsLabel(ChannelSettingsField.number_of_lanes)}
           value={channel.number_of_lanes}
           onChange={(selected) => {
             if (!selected) return;
@@ -114,11 +131,11 @@ export default function ChannelTab() {
           options={[
             {
               value: ChannelLanes.TWO_WAY,
-              label: ChannelLanesToString(ChannelLanes.TWO_WAY),
+              label: GetChannelLanesValue(ChannelLanes.TWO_WAY),
             },
             {
               value: ChannelLanes.ONE_WAY,
-              label: ChannelLanesToString(ChannelLanes.ONE_WAY),
+              label: GetChannelLanesValue(ChannelLanes.ONE_WAY),
             },
           ]}
         />
@@ -126,17 +143,17 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelType>
           id="channel-type"
-          label={type('ChannelTypeTitle')}
+          label={GetChannelSettingsLabel(ChannelSettingsField.type)}
           value={channel.type}
           onChange={() => {}}
           options={[
             {
               value: ChannelType.INNER,
-              label: ChannelTypeToString(ChannelType.INNER),
+              label: GetChannelTypeValue(ChannelType.INNER),
             },
             {
               value: ChannelType.OUTER,
-              label: ChannelTypeToString(ChannelType.OUTER),
+              label: GetChannelTypeValue(ChannelType.OUTER),
             },
           ]}
         />
@@ -144,17 +161,17 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelBottom>
           id="channel-bottom"
-          label={type('ChannelBottomTitle')}
+          label={GetChannelSettingsLabel(ChannelSettingsField.bottom_surface)}
           value={channel.bottom_surface}
           onChange={() => {}}
           options={[
             {
               value: ChannelBottom.SMOOTH,
-              label: ChannelBottomToString(ChannelBottom.SMOOTH),
+              label: GetChannelBottomValue(ChannelBottom.SMOOTH),
             },
             {
               value: ChannelBottom.ROUGH,
-              label: ChannelBottomToString(ChannelBottom.ROUGH),
+              label: GetChannelBottomValue(ChannelBottom.ROUGH),
             },
           ]}
         />
@@ -162,21 +179,21 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelEdge>
           id="channel-edge"
-          label={type('ChannelEdgeTitle')}
+          label={GetChannelSettingsLabel(ChannelSettingsField.channel_edge)}
           value={channel.channel_edge}
           onChange={() => {}}
           options={[
             {
               value: ChannelEdge.GENTLE,
-              label: ChannelEdgeToString(ChannelEdge.GENTLE),
+              label: GetChannelEdgeValue(ChannelEdge.GENTLE),
             },
             {
               value: ChannelEdge.SLOPING,
-              label: ChannelEdgeToString(ChannelEdge.SLOPING),
+              label: GetChannelEdgeValue(ChannelEdge.SLOPING),
             },
             {
               value: ChannelEdge.STEEP,
-              label: ChannelEdgeToString(ChannelEdge.STEEP),
+              label: GetChannelEdgeValue(ChannelEdge.STEEP),
             },
           ]}
         />
@@ -184,21 +201,23 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelAids>
           id="navigation-aids"
-          label={type('ChannelAidsTitle')}
+          label={GetChannelSettingsLabel(
+            ChannelSettingsField.aids_to_navigation
+          )}
           value={channel.aids_to_navigation}
           onChange={() => {}}
           options={[
             {
               value: ChannelAids.EXCELLENT,
-              label: ChannelAidsToString(ChannelAids.EXCELLENT),
+              label: GetChannelAidsValue(ChannelAids.EXCELLENT),
             },
             {
               value: ChannelAids.GOOD,
-              label: ChannelAidsToString(ChannelAids.GOOD),
+              label: GetChannelAidsValue(ChannelAids.GOOD),
             },
             {
               value: ChannelAids.MODERATE,
-              label: ChannelAidsToString(ChannelAids.MODERATE),
+              label: GetChannelAidsValue(ChannelAids.MODERATE),
             },
           ]}
         />
@@ -216,7 +235,7 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomNumber
           id="navline-visibility"
-          label={type('ChannelVisibilityTitle')}
+          label={GetChannelSettingsLabel(ChannelSettingsField.visibility)}
           value={channel.visibility}
           setValue={(visibility) => {
             if (!visibility) return;
@@ -231,33 +250,33 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelLightPollution>
           id="light-pollution"
-          label={type('ChannelLightPollutionTitle')}
+          label={GetChannelSettingsLabel(ChannelSettingsField.light_pollution)}
           value={channel.light_pollution}
           onChange={() => {}}
           options={[
             {
               value: ChannelLightPollution.NEGLIGIBLE,
-              label: ChannelLightPollutionToString(
+              label: GetChannelLightPollutionValue(
                 ChannelLightPollution.NEGLIGIBLE
               ),
             },
             {
               value: ChannelLightPollution.LOW,
-              label: ChannelLightPollutionToString(ChannelLightPollution.LOW),
+              label: GetChannelLightPollutionValue(ChannelLightPollution.LOW),
             },
             {
               value: ChannelLightPollution.MODERATE,
-              label: ChannelLightPollutionToString(
+              label: GetChannelLightPollutionValue(
                 ChannelLightPollution.MODERATE
               ),
             },
             {
               value: ChannelLightPollution.HEAVY,
-              label: ChannelLightPollutionToString(ChannelLightPollution.HEAVY),
+              label: GetChannelLightPollutionValue(ChannelLightPollution.HEAVY),
             },
             {
               value: ChannelLightPollution.VERY_HEAVY,
-              label: ChannelLightPollutionToString(
+              label: GetChannelLightPollutionValue(
                 ChannelLightPollution.VERY_HEAVY
               ),
             },
@@ -277,33 +296,33 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelTrafficVolume>
           id="traffic-volume"
-          label={type('ChannelTrafficVolumeTitle')}
+          label={GetChannelSettingsLabel(ChannelSettingsField.traffic_volume)}
           value={channel.traffic_volume}
           onChange={() => {}}
           options={[
             {
               value: ChannelTrafficVolume.NEGLIGIBLE,
-              label: ChannelTrafficVolumeToString(
+              label: GetChannelTrafficVolumeValue(
                 ChannelTrafficVolume.NEGLIGIBLE
               ),
             },
             {
               value: ChannelTrafficVolume.LOW,
-              label: ChannelTrafficVolumeToString(ChannelTrafficVolume.LOW),
+              label: GetChannelTrafficVolumeValue(ChannelTrafficVolume.LOW),
             },
             {
               value: ChannelTrafficVolume.MODERATE,
-              label: ChannelTrafficVolumeToString(
+              label: GetChannelTrafficVolumeValue(
                 ChannelTrafficVolume.MODERATE
               ),
             },
             {
               value: ChannelTrafficVolume.HEAVY,
-              label: ChannelTrafficVolumeToString(ChannelTrafficVolume.HEAVY),
+              label: GetChannelTrafficVolumeValue(ChannelTrafficVolume.HEAVY),
             },
             {
               value: ChannelTrafficVolume.VERY_HEAVY,
-              label: ChannelTrafficVolumeToString(
+              label: GetChannelTrafficVolumeValue(
                 ChannelTrafficVolume.VERY_HEAVY
               ),
             },
@@ -313,37 +332,39 @@ export default function ChannelTab() {
       <Grid size={6}>
         <CustomSelect<ChannelTrafficComplexity>
           id="traffic-complexity"
-          label={type('ChannelTrafficComplexityTitle')}
+          label={GetChannelSettingsLabel(
+            ChannelSettingsField.traffic_complexity
+          )}
           value={channel.traffic_complexity}
           onChange={() => {}}
           options={[
             {
               value: ChannelTrafficComplexity.NEGLIGIBLE,
-              label: ChannelTrafficComplexityToString(
+              label: GetChannelTrafficComplexityValue(
                 ChannelTrafficComplexity.NEGLIGIBLE
               ),
             },
             {
               value: ChannelTrafficComplexity.LOW,
-              label: ChannelTrafficComplexityToString(
+              label: GetChannelTrafficComplexityValue(
                 ChannelTrafficComplexity.LOW
               ),
             },
             {
               value: ChannelTrafficComplexity.MODERATE,
-              label: ChannelTrafficComplexityToString(
+              label: GetChannelTrafficComplexityValue(
                 ChannelTrafficComplexity.MODERATE
               ),
             },
             {
               value: ChannelTrafficComplexity.HIGH,
-              label: ChannelTrafficComplexityToString(
+              label: GetChannelTrafficComplexityValue(
                 ChannelTrafficComplexity.HIGH
               ),
             },
             {
               value: ChannelTrafficComplexity.VERY_HIGH,
-              label: ChannelTrafficComplexityToString(
+              label: GetChannelTrafficComplexityValue(
                 ChannelTrafficComplexity.VERY_HIGH
               ),
             },

@@ -2,11 +2,11 @@ import { GeoJSON } from 'react-leaflet';
 import { useEffect, useRef } from 'react';
 import { GeoJSON as LGeoJson } from 'leaflet';
 import { channelMarker } from './Markers/ChannelMarker.tsx';
-import { GeoPolygons } from '../../types/GeoJson.ts';
-import { WayareaProperties } from '../../types/WayareaProperties.ts';
+import { GeoPolygons } from '../../types/results/GeoJson.ts';
+import { Channel } from '../../types/results/Channel/Channel.tsx';
 
 type Props = {
-  readonly channelGeometry?: GeoPolygons<WayareaProperties>;
+  readonly channelGeometry?: GeoPolygons<Channel>;
 };
 
 export default function ChannelLayer({ channelGeometry }: Props) {

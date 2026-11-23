@@ -12,12 +12,9 @@
     "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "module": "Node16",
     "moduleResolution": "node16",
-<<<<<<< HEAD
     "rootDir": ".",
-=======
     "noEmit": true,
     "allowImportingTsExtensions": true,
->>>>>>> 1c3145e (VRISK-17: Some initial refactoring.)
     "outDir": "./dist",
     "resolveJsonModule": true,
     "skipLibCheck": true,

@@ -1,8 +1,8 @@
-import { DefaultShip } from '../../types/DefaultShip.ts';
 import { createContext, ReactNode, useContext, useState } from 'react';
+import { BoatOption } from '../../types/results/BoatOption/BoatOption.tsx';
 
-const DefaultShipGetContext = createContext<DefaultShip[]>([]);
-const DefaultShipSetContext = createContext<(data: DefaultShip[]) => void>(
+const DefaultShipGetContext = createContext<BoatOption[]>([]);
+const DefaultShipSetContext = createContext<(data: BoatOption[]) => void>(
   () => {}
 );
 
@@ -11,7 +11,7 @@ type Props = {
 };
 
 function DefaultShipProvider({ children }: Props) {
-  const [state, setState] = useState<DefaultShip[]>([]);
+  const [state, setState] = useState<BoatOption[]>([]);
 
   return (
     <DefaultShipGetContext.Provider value={state}>
@@ -24,7 +24,7 @@ function useDefaultShip() {
   const state = useContext(DefaultShipGetContext);
   const setState = useContext(DefaultShipSetContext);
 
-  function updateDefaultShips(defaultShips: DefaultShip[]) {
+  function updateDefaultShips(defaultShips: BoatOption[]) {
     setState(defaultShips);
   }
 

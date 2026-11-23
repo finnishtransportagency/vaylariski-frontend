@@ -1,17 +1,18 @@
 import { Grid } from '@mui/material';
-import useBrowserStorage from '../../../../services/BrowserStorage/useBrowserStorage.ts';
-import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
 import { useState } from 'react';
-import { CustomTextButton } from '../../../../components/CustomButton/CustomTextButton.tsx';
-import StorageChanges from '../../../../services/BrowserStorage/StorageChanges.tsx';
 import { useTranslation } from 'react-i18next';
-import { useTypes } from '../../../../types/useTypes.tsx';
+
+import CustomSelect from '../../../../components/CustomSelect/CustomSelect.tsx';
+import StorageChanges from '../../../../services/BrowserStorage/StorageChanges.tsx';
+import useBrowserStorage from '../../../../services/BrowserStorage/useBrowserStorage.ts';
+import { CustomTextButton } from '../../../../components/CustomButton/CustomTextButton.tsx';
+import { useBrowserStorageContextData } from '../../../../services/BrowserStorage/types/useBrowserStorageContextData.ts';
 
 export default function LoadTab() {
   const { t } = useTranslation('loadTab');
   const { current, options, restoreSettings } = useBrowserStorage();
   const [selected, setSelected] = useState<string>(current.name);
-  const { BrowserSettingsContextDataToString } = useTypes();
+  const { GetBrowserSettingsContextDataLabel } = useBrowserStorageContextData();
 
   return (
     <Grid container size={12} spacing={1}>
@@ -21,7 +22,7 @@ export default function LoadTab() {
           label={t('Select')}
           options={options.map((option) => ({
             value: option.name,
-            label: BrowserSettingsContextDataToString(option),
+            label: GetBrowserSettingsContextDataLabel(option),
           }))}
           value={selected}
           onChange={(value) => {

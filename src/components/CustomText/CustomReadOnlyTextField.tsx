@@ -1,8 +1,9 @@
 import { TextField } from '@mui/material';
+import { ReactElement } from 'react';
 
 type Props = {
   readonly id: string;
-  readonly label: string;
+  readonly label: ReactElement;
   readonly value?: string;
 };
 

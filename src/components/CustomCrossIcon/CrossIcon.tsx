@@ -1,6 +1,6 @@
 import { divIcon } from 'leaflet';
 import { renderToString } from 'react-dom/server';
-import { CSSColorCode } from '../../types/CSSColorCode.ts';
+import { CSSColorCode } from '../../types/values/CSSColorCode.ts';
 import CloseSharpIcon from '@mui/icons-material/CloseSharp';
 
 export type Props = {

@@ -9,13 +9,13 @@ import { CustomTextButton } from '../../components/CustomButton/CustomTextButton
 import { useRiskSettings } from '../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { Grid } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import { useTypes } from '../../types/useTypes.tsx';
+import { useWayareaOption } from '../../types/results/WayareaOption/useWayareaOption.tsx';
 
 export default function MainMenu() {
   const { t } = useTranslation('mainMenu');
-  const { WayareaNameToString } = useTypes();
   const { channel } = useRiskSettings();
   const { refreshMainPage, calculateRisks } = useBackend();
+  const { GetWayareOptionNameString } = useWayareaOption();
 
   useEffect(() => {
     (async () => {
@@ -46,7 +46,7 @@ export default function MainMenu() {
           label={
             channel.selected_channel
               ? t('SubmitChannel', {
-                  name: WayareaNameToString(channel.selected_channel),
+                  name: GetWayareOptionNameString(channel.selected_channel),
                 })
               : t('SubmitNoChannel')
           }

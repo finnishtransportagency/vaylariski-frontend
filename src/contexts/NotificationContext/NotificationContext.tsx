@@ -1,4 +1,4 @@
-import { NotificationStatus } from '../../types/NotificationStatus.ts';
+import { NotificationStatus } from '../../types/frontend/NotificationStatus.ts';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
 const NotificationGetContext = createContext<NotificationStatus>({

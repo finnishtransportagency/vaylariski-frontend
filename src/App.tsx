@@ -1,6 +1,6 @@
 import { createTheme, Grid, ThemeProvider } from '@mui/material';
 
-import { CSSColorCode } from './types/CSSColorCode.ts';
+import { CSSColorCode } from './types/values/CSSColorCode.ts';
 import Main from './views/Main.tsx';
 import { NotificationProvider } from './contexts/NotificationContext/NotificationContext.tsx';
 import { SpinnerProvider } from './contexts/SpinnerContext/SpinnerContext.tsx';

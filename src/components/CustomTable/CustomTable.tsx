@@ -1,5 +1,5 @@
 import 'react-data-grid/lib/styles.css';
-import { useEffect, useRef, useState } from 'react';
+import { ReactElement, useEffect, useRef, useState } from 'react';
 import {
   CellMouseArgs,
   CellMouseEvent,
@@ -21,7 +21,7 @@ export type GetFunction<T, V> = (
   row: RowData<T>
 ) => string | boolean | number;
 
-export type GetLabel<V> = (columnKey: V) => string;
+export type GetLabel<V> = (columnKey: V) => ReactElement;
 
 type Props<T, V> = {
   readonly className: string;

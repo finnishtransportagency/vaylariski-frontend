@@ -1,15 +1,17 @@
-import { Wayarea } from '../../types/Wayarea.ts';
+import { WayareaOption } from '../../types/results/WayareaOption/WayareaOption.tsx';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
-const WayareaGetContext = createContext<Wayarea[]>([]);
-const WayareaSetContext = createContext<(data: Wayarea[]) => void>(() => {});
+const WayareaGetContext = createContext<WayareaOption[]>([]);
+const WayareaSetContext = createContext<(data: WayareaOption[]) => void>(
+  () => {}
+);
 
 type Props = {
   readonly children: ReactNode;
 };
 
 function WayareaProvider({ children }: Props) {
-  const [state, setState] = useState<Wayarea[]>([]);
+  const [state, setState] = useState<WayareaOption[]>([]);
 
   return (
     <WayareaGetContext.Provider value={state}>
@@ -24,7 +26,7 @@ function useWayarea() {
   const state = useContext(WayareaGetContext);
   const setState = useContext(WayareaSetContext);
 
-  function updateWayareaNames(wayareaNames: Wayarea[]) {
+  function updateWayareaNames(wayareaNames: WayareaOption[]) {
     setState(wayareaNames);
   }
 

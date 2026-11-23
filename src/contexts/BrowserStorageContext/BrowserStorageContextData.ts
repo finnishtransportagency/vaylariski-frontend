@@ -1,4 +1,4 @@
-import { RiskSettings } from '../../types/RiskSettings.ts';
+import { RiskSettings } from '../../types/settings/RiskSettings/RiskSettings.tsx';
 
 export type BrowserStorageContextData = {
   readonly name: string;

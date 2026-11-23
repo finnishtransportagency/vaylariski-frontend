@@ -1,21 +1,18 @@
-import {
-  ResultTableColumns,
-  RiskProperty,
-} from '../../../../types/RiskProperty.ts';
-import { RiskProperties } from '../../../../types/RiskProperties.ts';
+import { Risk, RiskField } from '../../../../types/results/Risk/Risk.tsx';
 import styles from './TableTab.module.css';
 import { useRisk } from '../../../../contexts/RiskContext/RiskContext.tsx';
 import { useUserSelection } from '../../../../contexts/UserSelectionContext/UserSelectionContext.tsx';
 import CustomFilteredTable from '../../../../components/CustomFilteredTable/CustomFilteredTable.tsx';
-import { useTypes } from '../../../../types/useTypes.tsx';
+import { ResultTableColumns } from '../../../../constants/ResultsTableColumns.ts';
+import { useRisk as useRiskType } from '../../../../types/results/Risk/useRisk.tsx';
 
 export default function TableTab() {
   const { selectedRiskPointIndex, selectRiskPointIndex } = useUserSelection();
   const { risks } = useRisk();
-  const { RivResultPropertyToString, RivResultPropertyToValue } = useTypes();
+  const { GetRiskLabel, GetRiskValue, GetRiskCSVLabel } = useRiskType();
 
   return (
-    <CustomFilteredTable<RiskProperties, RiskProperty>
+    <CustomFilteredTable<Risk, RiskField>
       className={styles.resultArea}
       rows={risks.map((el) => ({
         ...el,
@@ -24,8 +21,9 @@ export default function TableTab() {
       columns={ResultTableColumns}
       onClick={(row) => selectRiskPointIndex(row.point_index)}
       selectedRowId={selectedRiskPointIndex}
-      getValue={RivResultPropertyToValue}
-      getLabel={RivResultPropertyToString}
+      getValue={GetRiskValue}
+      getLabel={GetRiskLabel}
+      getCSVLabel={GetRiskCSVLabel}
     />
   );
 }

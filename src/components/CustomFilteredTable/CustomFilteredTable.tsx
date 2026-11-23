@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { ReactElement, useState } from 'react';
 import {
   CustomTable,
   GetFunction,
@@ -33,7 +33,8 @@ type Props<T, V> = {
   readonly onClick: (row: RowData<T>) => void;
   readonly selectedRowId?: number;
   readonly getValue: GetFunction<T, V>;
-  readonly getLabel: (columnKey: V) => string;
+  readonly getLabel: (columnKey: V) => ReactElement;
+  readonly getCSVLabel: (columnKey: V) => string;
 };
 
 export default function CustomFilteredTable<T, V extends string>({
@@ -44,6 +45,7 @@ export default function CustomFilteredTable<T, V extends string>({
   selectedRowId,
   getValue,
   getLabel,
+  getCSVLabel,
 }: Props<T, V>) {
   const { t } = useTranslation('customFilteredTable');
   const [showColumns, setShowColumns] = useState<ShownColumn<V>[]>(
@@ -69,7 +71,7 @@ export default function CustomFilteredTable<T, V extends string>({
               .map((col) => col.key)}
             rows={showRows.filter((row) => row.show)}
             getValue={getValue}
-            getLabel={getLabel}
+            getLabel={getCSVLabel}
           />
         </Grid>
         <Grid size={4}>

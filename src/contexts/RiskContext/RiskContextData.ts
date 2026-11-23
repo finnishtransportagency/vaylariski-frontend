@@ -1,8 +1,8 @@
-import { GeoPoints } from '../../types/GeoJson.ts';
-import { RiskProperties } from '../../types/RiskProperties.ts';
-import { TrafficLight as TrafficLight } from '../../types/TrafficLight.ts';
+import { GeoPoints } from '../../types/results/GeoJson.ts';
+import { Risk } from '../../types/results/Risk/Risk.tsx';
+import { TrafficLight as TrafficLight } from '../../types/frontend/TrafficLight.ts';
 
 export type RiskContextData = {
-  readonly riskGeometry?: GeoPoints<RiskProperties>;
+  readonly riskGeometry?: GeoPoints<Risk>;
   readonly trafficLight: TrafficLight;
 };

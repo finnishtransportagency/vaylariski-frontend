@@ -3,5 +3,5 @@
   "ProbabilityFactorsTitle": "Toistuvuustekijät (PF)",
   "WeightsTitle": "Vaikuttavuustekijät (W)",
   "ChannelTitle": "Väylän ominaisuudet",
-  "Value": "{{name}}: {{value}}\r\n"
+  "Value": ": {{value}}\r\n"
 }

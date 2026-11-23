@@ -1,12 +1,12 @@
-import { RISK_SETTING_DEFAULTS } from '../../constants/defaults.ts';
+import { RISK_SETTING_DEFAULTS } from '../../constants/RiskSettings.ts';
 import { createContext, ReactNode, useContext, useState } from 'react';
-import { RiskSettings } from '../../types/RiskSettings.ts';
-import { BendSettings } from '../../types/BendSettings.ts';
-import { BoatSettings } from '../../types/BoatSettings.ts';
-import { ChannelSettings } from '../../types/ChannelSettings.ts';
-import { EnvironmentSettings } from '../../types/EnvironmentSettings.ts';
-import { CalculationInterval } from '../../types/CalculationInterval.ts';
-import { MultiplierSettings } from '../../types/MultiplierSettings.ts';
+import { RiskSettings } from '../../types/settings/RiskSettings/RiskSettings.tsx';
+import { CalculationInterval } from '../../types/values/CalculationInterval/CalculationInterval.ts';
+import { BendSettings } from '../../types/settings/BendSettings/BendSettings.tsx';
+import { BoatSettings } from '../../types/settings/BoatSettings/BoatSettings.tsx';
+import { ChannelSettings } from '../../types/settings/ChannelSettings/ChannelSettings.tsx';
+import { EnvironmentSettings } from '../../types/settings/EnvironmentSettings/EnvironmentSettings.tsx';
+import { MultiplierSettings } from '../../types/settings/MultiplierSettings/MultiplierSettings.tsx';
 
 const SettingsGetContext = createContext<RiskSettings>(RISK_SETTING_DEFAULTS);
 const SettingsSetContext = createContext<(data: RiskSettings) => void>(

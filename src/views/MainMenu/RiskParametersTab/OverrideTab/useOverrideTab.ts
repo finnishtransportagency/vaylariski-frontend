@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { Angle } from './Angle.ts';
-import { RiskProperties } from '../../../../types/RiskProperties.ts';
+import { Risk } from '../../../../types/results/Risk/Risk.tsx';
 
 export default function useOverrideTab() {
   const newAngle: Angle = {
@@ -11,9 +11,7 @@ export default function useOverrideTab() {
     BEND_ANGLE: '',
   };
   const [selectedGDO_GIDs, setSelectedGDO_GIDs] = useState<number[]>([]);
-  const [textFieldHasContent, setTextFieldHasContent] = useState<
-    RiskProperties[]
-  >([]);
+  const [textFieldHasContent, setTextFieldHasContent] = useState<Risk[]>([]);
   const [allGDOGIDs, setAllGDOGIDs] = useState<number[]>([]);
 
   // function handleMenuItemClick(newValue?: number, index: number) {

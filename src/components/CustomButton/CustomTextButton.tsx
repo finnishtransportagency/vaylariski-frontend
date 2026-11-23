@@ -1,8 +1,9 @@
 import { Button } from '@mui/material';
+import { ReactElement } from 'react';
 
 export type Props = {
   readonly type?: 'submit';
-  readonly label: string;
+  readonly label: string | ReactElement;
   readonly onClick?: () => void;
   readonly disabled?: boolean;
   readonly className?: string;
