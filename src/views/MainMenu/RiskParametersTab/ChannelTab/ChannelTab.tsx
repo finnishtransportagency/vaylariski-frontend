@@ -76,9 +76,6 @@ export default function ChannelTab() {
           setSelected={(item) =>
             setChannelSettings({ ...channel, selected_channel: item })
           }
-          toolTip={
-            channel.selected_channel ? '' : t('SelectChannelNoSelection')
-          }
         />
       </Grid>
       <Grid size={6} sx={{ padding: 1 }}>

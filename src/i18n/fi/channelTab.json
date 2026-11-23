@@ -1,6 +1,5 @@
 {
   "SelectChannel": "Väylä",
-  "SelectChannelNoSelection": "Väylä tarvitaan laskentaan",
   "ChannelMinimumWidthSwitch": "Rajaa väylän leveys sen lähimpään reunaan",
   "ChannelStructureTitle": "Väylän rakenne",
   "ChannelVisiblityTitle": "Väylän näkyvyys",

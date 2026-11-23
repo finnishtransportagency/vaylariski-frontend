@@ -1,23 +1,14 @@
-import {
-  Autocomplete,
-  AutocompleteInputChangeReason,
-  TextField,
-  Tooltip,
-} from '@mui/material';
-import { useState } from 'react';
-import { Form } from 'react-bootstrap';
-import { CustomText } from '../CustomText/CustomText.tsx';
+import { Autocomplete, TextField } from '@mui/material';
+import { ReactElement, useEffect, useState } from 'react';
 
 type Props<T> = {
   readonly id: string;
-  readonly title: string;
+  readonly title: ReactElement | string;
   readonly options: T[];
   readonly selected: T | undefined;
   readonly getLabel: (item?: T) => string;
   readonly getValue: (item?: T) => string;
   readonly setSelected: (item?: T) => void;
-  readonly disabled?: boolean;
-  readonly toolTip?: string;
 };
 
 export default function CustomAutoComplete<T>({
@@ -28,41 +19,39 @@ export default function CustomAutoComplete<T>({
   getLabel,
   getValue,
   setSelected,
-  disabled = false,
-  toolTip = undefined,
 }: Props<T>) {
   const [inputValue, setInputValue] = useState<string>(getValue(selected));
+
+  useEffect(() => {
+    setInputValue(getValue(selected));
+  }, [selected]);
+
   return (
-    <Form.Group>
-      <CustomText label={title} style="medium" />
-      <Tooltip placement="right" arrow title={toolTip} id={`${id}-tooltip`}>
-        <Autocomplete
-          disabled={disabled}
-          id={id}
-          disablePortal
-          options={options}
-          getOptionLabel={(option: T) => getLabel(option)}
-          onChange={(event: any, newValue: T | null) =>
-            setSelected(newValue ?? undefined)
+    <>
+      <Autocomplete
+        disablePortal
+        size="small"
+        id={id}
+        data-cy-id={`${id}-input`}
+
+        renderInput={(params) => <TextField {...params} label={title} />}
+
+        options={options}
+        getOptionLabel={(option: T) => getLabel(option)}
+        // Value selected
+        value={selected ?? null}
+        onChange={(_, newValue: T | null) => {
+          setSelected(newValue ?? undefined);
+          setInputValue(getValue(newValue ?? undefined));
+        }}
+        // Value in the textbox
+        inputValue={inputValue}
+        onInputChange={(_, newValue, reason) => {
+          if (reason === 'input') {
+            setInputValue(newValue);
           }
-          value={selected ?? null}
-          inputValue={inputValue}
-          onInputChange={(
-            event: any,
-            newValue: string,
-            reason: AutocompleteInputChangeReason
-          ) => {
-            if (reason === 'input') {
-              setInputValue(newValue);
-            }
-          }}
-          size="small"
-          renderInput={(params) => (
-            <TextField style={{ backgroundColor: 'white' }} {...params} />
-          )}
-          data-cy-id={`${id}-input`}
-        />
-      </Tooltip>
-    </Form.Group>
+        }}
+      />
+    </>
   );
 }
