@@ -25,11 +25,7 @@ export default function LoadTab() {
             label: GetBrowserSettingsContextDataLabel(option),
           }))}
           value={selected}
-          onChange={(value) => {
-            if (!!value) {
-              setSelected(value);
-            }
-          }}
+          onChange={(value) => !!value && setSelected(value)}
         />
       </Grid>
       <Grid size={12}>

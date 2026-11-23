@@ -83,10 +83,9 @@ export default function ChannelTab() {
           id="calculation_interval"
           label={GetRiskSettingsLabel(RiskSettingsField.calculationInterval)}
           value={calculationInterval}
-          onChange={(interval) => {
-            if (!interval) return;
-            setCalculationInterval(interval);
-          }}
+          onChange={(interval) =>
+            !!interval && setCalculationInterval(interval)
+          }
           options={Object.values(CalculationInterval)
             .filter((value) => typeof value === 'number')
             .map((interval: number) => ({
@@ -118,13 +117,10 @@ export default function ChannelTab() {
           id="channel-lanes"
           label={GetChannelSettingsLabel(ChannelSettingsField.number_of_lanes)}
           value={channel.number_of_lanes}
-          onChange={(selected) => {
-            if (!selected) return;
-            setChannelSettings({
-              ...channel,
-              number_of_lanes: selected as number,
-            });
-          }}
+          onChange={(number_of_lanes) =>
+            !!number_of_lanes &&
+            setChannelSettings({ ...channel, number_of_lanes })
+          }
           options={[
             {
               value: ChannelLanes.TWO_WAY,
@@ -142,7 +138,9 @@ export default function ChannelTab() {
           id="channel-type"
           label={GetChannelSettingsLabel(ChannelSettingsField.type)}
           value={channel.type}
-          onChange={() => {}}
+          onChange={(type) =>
+            !!type && setChannelSettings({ ...channel, type })
+          }
           options={[
             {
               value: ChannelType.INNER,
@@ -160,7 +158,10 @@ export default function ChannelTab() {
           id="channel-bottom"
           label={GetChannelSettingsLabel(ChannelSettingsField.bottom_surface)}
           value={channel.bottom_surface}
-          onChange={() => {}}
+          onChange={(bottom_surface) =>
+            !!bottom_surface &&
+            setChannelSettings({ ...channel, bottom_surface })
+          }
           options={[
             {
               value: ChannelBottom.SMOOTH,
@@ -178,7 +179,9 @@ export default function ChannelTab() {
           id="channel-edge"
           label={GetChannelSettingsLabel(ChannelSettingsField.channel_edge)}
           value={channel.channel_edge}
-          onChange={() => {}}
+          onChange={(channel_edge) =>
+            !!channel_edge && setChannelSettings({ ...channel, channel_edge })
+          }
           options={[
             {
               value: ChannelEdge.GENTLE,
@@ -202,7 +205,10 @@ export default function ChannelTab() {
             ChannelSettingsField.aids_to_navigation
           )}
           value={channel.aids_to_navigation}
-          onChange={() => {}}
+          onChange={(aids_to_navigation) =>
+            !!aids_to_navigation &&
+            setChannelSettings({ ...channel, aids_to_navigation })
+          }
           options={[
             {
               value: ChannelAids.EXCELLENT,
@@ -249,7 +255,10 @@ export default function ChannelTab() {
           id="light-pollution"
           label={GetChannelSettingsLabel(ChannelSettingsField.light_pollution)}
           value={channel.light_pollution}
-          onChange={() => {}}
+          onChange={(light_pollution) =>
+            !!light_pollution &&
+            setChannelSettings({ ...channel, light_pollution })
+          }
           options={[
             {
               value: ChannelLightPollution.NEGLIGIBLE,
@@ -295,7 +304,10 @@ export default function ChannelTab() {
           id="traffic-volume"
           label={GetChannelSettingsLabel(ChannelSettingsField.traffic_volume)}
           value={channel.traffic_volume}
-          onChange={() => {}}
+          onChange={(traffic_volume) =>
+            !!traffic_volume &&
+            setChannelSettings({ ...channel, traffic_volume })
+          }
           options={[
             {
               value: ChannelTrafficVolume.NEGLIGIBLE,
@@ -333,7 +345,10 @@ export default function ChannelTab() {
             ChannelSettingsField.traffic_complexity
           )}
           value={channel.traffic_complexity}
-          onChange={() => {}}
+          onChange={(traffic_complexity) =>
+            !!traffic_complexity &&
+            setChannelSettings({ ...channel, traffic_complexity })
+          }
           options={[
             {
               value: ChannelTrafficComplexity.NEGLIGIBLE,

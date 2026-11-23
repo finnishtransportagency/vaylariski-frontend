@@ -27,31 +27,34 @@ export default function CustomAutoComplete<T>({
   }, [selected]);
 
   return (
-    <>
-      <Autocomplete
-        disablePortal
-        size="small"
-        id={id}
-        data-cy-id={`${id}-input`}
+    <Autocomplete
+      disablePortal
+      size="small"
+      id={id}
+      data-cy-id={`${id}-input`}
 
-        renderInput={(params) => <TextField {...params} label={title} />}
+      // Lower the component so its location matches that of selects
+      sx={{ paddingTop: '0.5rem' }}
 
-        options={options}
-        getOptionLabel={(option: T) => getLabel(option)}
-        // Value selected
-        value={selected ?? null}
-        onChange={(_, newValue: T | null) => {
-          setSelected(newValue ?? undefined);
-          setInputValue(getValue(newValue ?? undefined));
-        }}
-        // Value in the textbox
-        inputValue={inputValue}
-        onInputChange={(_, newValue, reason) => {
-          if (reason === 'input') {
-            setInputValue(newValue);
-          }
-        }}
-      />
-    </>
+      renderInput={(params) => <TextField {...params} label={title} />}
+
+      options={options}
+      getOptionLabel={(option: T) => getLabel(option)}
+
+      // Value selected
+      value={selected ?? null}
+      onChange={(_, newValue: T | null) => {
+        setSelected(newValue ?? undefined);
+        setInputValue(getValue(newValue ?? undefined));
+      }}
+
+      // Value in the textbox
+      inputValue={inputValue}
+      onInputChange={(_, newValue, reason) => {
+        if (reason === 'input') {
+          setInputValue(newValue);
+        }
+      }}
+    />
   );
 }

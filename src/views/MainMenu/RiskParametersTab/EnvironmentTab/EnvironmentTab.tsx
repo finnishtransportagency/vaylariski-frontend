@@ -15,7 +15,7 @@ import { useWaveHeight } from '../../../../types/values/WaveHeight/useWaveHeight
 import { useWindSpeed } from '../../../../types/values/WindSpeed/useWindSpeed.ts';
 
 export default function EnvironmentTab() {
-  const { channel, environment } = useRiskSettings();
+  const { channel, environment, setEnvironmentSettings } = useRiskSettings();
   const { GetEnvironmentSettingsLabel } = useEnvironmentSettings();
   const { GetWindSpeedValue } = useWindSpeed();
   const { GetCrossCurrentValue } = useCrossCurrent();
@@ -31,7 +31,10 @@ export default function EnvironmentTab() {
             EnvironmentSettingsField.wind_speed
           )}
           value={environment.wind_speed}
-          onChange={() => {}}
+          onChange={(wind_speed) => {
+            !!wind_speed &&
+              setEnvironmentSettings({ ...environment, wind_speed });
+          }}
           options={[
             {
               value: WindSpeed.MILD,
@@ -55,7 +58,10 @@ export default function EnvironmentTab() {
             EnvironmentSettingsField.cross_current
           )}
           value={environment.cross_current}
-          onChange={() => {}}
+          onChange={(cross_current) => {
+            !!cross_current &&
+              setEnvironmentSettings({ ...environment, cross_current });
+          }}
           options={
             // Sisäkanavalla ei voi olla voimakasta poikkivirtausta
             channel.type === ChannelType.INNER
@@ -101,7 +107,10 @@ export default function EnvironmentTab() {
             EnvironmentSettingsField.longitudinal_current
           )}
           value={environment.longitudinal_current}
-          onChange={() => {}}
+          onChange={(longitudinal_current) => {
+            !!longitudinal_current &&
+              setEnvironmentSettings({ ...environment, longitudinal_current });
+          }}
           options={[
             {
               value: LongitudinalCurrent.NEGLIGIBLE,
@@ -127,7 +136,10 @@ export default function EnvironmentTab() {
             EnvironmentSettingsField.wave_height
           )}
           value={environment.wave_height}
-          onChange={() => {}}
+          onChange={(wave_height) => {
+            !!wave_height &&
+              setEnvironmentSettings({ ...environment, wave_height });
+          }}
           options={[
             {
               value: WaveHeight.LOW,

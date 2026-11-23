@@ -1,4 +1,4 @@
-import { Select, InputLabel, MenuItem } from '@mui/material';
+import { MenuItem, TextField } from '@mui/material';
 import { ReactNode } from 'react';
 
 type Props<T> = {
@@ -6,7 +6,7 @@ type Props<T> = {
   readonly label: string | ReactNode;
   readonly options: {
     readonly value: T;
-    readonly label: string;
+    readonly label: string | ReactNode;
   }[];
   readonly value?: T;
   readonly onChange: (value?: T) => void;
@@ -20,27 +20,24 @@ export default function CustomSelect<T>({
   onChange,
 }: Props<T>) {
   return (
-    <>
-      <InputLabel id={`${id}-label`} style={{ fontSize: 14 }}>
-        {label}
-      </InputLabel>
-      <Select<T>
-        labelId={`${id}-label`}
-        id={id}
-        value={value}
-        size="small"
-        style={{ fontSize: 14 }}
-        fullWidth
-        onChange={(e) => {
-          onChange(e.target.value as T);
-        }}
-      >
-        {options.map((p) => (
-          <MenuItem key={`${id}.${p.value}`} value={p.value as any}>
-            {p.label}
-          </MenuItem>
-        ))}
-      </Select>
-    </>
+    <TextField
+      onChange={(e) => {
+        onChange(e.target.value as T);
+      }}
+      value={value}
+      select
+      label={label}
+      fullWidth
+      size="small"
+      sx={{
+        fontSize: 14,
+      }}
+    >
+      {options.map((p) => (
+        <MenuItem key={`${id}.${p.value}`} value={p.value as any}>
+          {p.label}
+        </MenuItem>
+      ))}
+    </TextField>
   );
 }

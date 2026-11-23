@@ -26,7 +26,7 @@ import { useUserSelection } from '../../../../contexts/UserSelectionContext/User
 
 export default function BoatTab() {
   const { t } = useTranslation('boatTab');
-  const { boat } = useRiskSettings();
+  const { boat, setBoatSettings } = useRiskSettings();
   const { defaultShips } = useDefaultShip();
   const { selectedDefaultShip: selected, selectDefaultShip } =
     useUserSelection();
@@ -145,7 +145,7 @@ export default function BoatTab() {
           id="boat-speed"
           label={GetBoatSettingsLabel(BoatSettingsField.speed)}
           value={boat.speed}
-          onChange={() => {}}
+          onChange={(speed) => !!speed && setBoatSettings({ ...boat, speed })}
           options={[
             {
               value: BoatSpeed.SLOW,
@@ -169,7 +169,13 @@ export default function BoatTab() {
             BoatSettingsField.maneuverability_coefficient
           )}
           value={boat.maneuverability_coefficient}
-          onChange={() => {}}
+          onChange={(maneuverability_coefficient) =>
+            !!maneuverability_coefficient &&
+            setBoatSettings({
+              ...boat,
+              maneuverability_coefficient,
+            })
+          }
           options={[
             {
               value: BoatManeuverabilityCoefficient.GOOD,
@@ -199,7 +205,10 @@ export default function BoatTab() {
             BoatSettingsField.turning_radius_coefficient
           )}
           value={boat.turning_radius_coefficient}
-          onChange={() => {}}
+          onChange={(turning_radius_coefficient) => {
+            !!turning_radius_coefficient &&
+              setBoatSettings({ ...boat, turning_radius_coefficient });
+          }}
           options={[
             {
               value: BoatTurningRadiusCoefficient.PASSENGER_SHIP,
