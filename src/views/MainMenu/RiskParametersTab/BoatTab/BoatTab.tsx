@@ -74,11 +74,9 @@ export default function BoatTab() {
             <Divider orientation="horizontal" />
           </Grid>
           <Grid size={12}>
-            <CustomText
-              label={t('SelectionTitle')}
-              style="big"
-              textAlign="center"
-            />
+            <CustomText style="big" textAlign="center">
+              {t('SelectionTitle')}
+            </CustomText>
           </Grid>
           <Grid size={3}>
             <CustomReadOnlyTextField
@@ -124,7 +122,9 @@ export default function BoatTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={12}>
-        <CustomText label={t('BoatTitle')} style="big" textAlign="center" />
+        <CustomText style="big" textAlign="center">
+          {t('BoatTitle')}
+        </CustomText>
       </Grid>
       <Grid size={4}>
         <CustomNumber

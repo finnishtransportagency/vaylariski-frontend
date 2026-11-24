@@ -39,12 +39,11 @@ export function CustomMultiplier({
         />
       </Grid>
       <Grid size={0.5}>
-        <CustomText label=": " style="medium" textAlign="center" />
+        <CustomText style="medium" textAlign="center">
+          {': '}
+        </CustomText>
       </Grid>
-      <Grid size={8.5}>
-        {children}
-        {/* <CustomText label={children} style="medium" textAlign="center" /> */}
-      </Grid>
+      <Grid size={8.5}>{children}</Grid>
     </Grid>
   );
 }

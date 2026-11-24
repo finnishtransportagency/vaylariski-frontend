@@ -31,13 +31,19 @@ export default function CustomRowFilterOption<V>({
           />
         </Grid>
         <Grid size={1}>
-          <CustomText label={t('LessOrEqual')} style="big" textAlign="center" />
+          <CustomText style="big" textAlign="center">
+            {t('LessOrEqual')}
+          </CustomText>
         </Grid>
         <Grid size={4}>
-          <CustomText label={filter.name} style="big" textAlign="center" />
+          <CustomText style="big" textAlign="center">
+            {filter.name}
+          </CustomText>
         </Grid>
         <Grid size={1}>
-          <CustomText label={t('LessOrEqual')} style="big" textAlign="center" />
+          <CustomText style="big" textAlign="center">
+            {t('LessOrEqual')}
+          </CustomText>
         </Grid>
         <Grid size={2}>
           <CustomNumber

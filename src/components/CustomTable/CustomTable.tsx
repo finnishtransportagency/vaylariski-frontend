@@ -45,12 +45,9 @@ export function CustomTable<T, V extends string>({
   const { t } = useTranslation('customTable');
   if (rows.length < 1) {
     return (
-      <CustomText
-        label={t('NoResults')}
-        textAlign="center"
-        verticalAlign="middle"
-        style="big"
-      />
+      <CustomText textAlign="center" verticalAlign="middle" style="big">
+        {t('NoResults')}
+      </CustomText>
     );
   }
 

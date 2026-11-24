@@ -2,13 +2,18 @@ import { Typography } from '@mui/material';
 import { ReactNode } from 'react';
 
 type Props = {
-  readonly label: string | ReactNode;
   readonly style: 'big' | 'medium';
   readonly verticalAlign?: 'middle';
   readonly textAlign?: 'center';
+  readonly children: ReactNode;
 };
 
-export function CustomText({ label, style, verticalAlign, textAlign }: Props) {
+export function CustomText({
+  style,
+  verticalAlign,
+  textAlign,
+  children,
+}: Props) {
   var fontSize, fontWeight;
   switch (style) {
     case 'big':
@@ -29,7 +34,7 @@ export function CustomText({ label, style, verticalAlign, textAlign }: Props) {
       color="textSecondary"
       gutterBottom
     >
-      {label}
+      {children}
     </Typography>
   );
 }

@@ -42,7 +42,9 @@ export function CustomRange({
     <Grid container size={12}>
       <Grid size={4.25} />
       <Grid size={3.5}>
-        <CustomText label={range} style="medium" textAlign="center" />
+        <CustomText style="medium" textAlign="center">
+          {range}
+        </CustomText>
       </Grid>
       <Grid size={4.25}>
         <CustomNumber

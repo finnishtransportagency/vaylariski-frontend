@@ -59,7 +59,9 @@ export default function RiskTrafficLights() {
     <CardContent>
       <Grid container size={12}>
         <Grid size={10}>
-          <CustomText label={t('Title')} style="big" verticalAlign="middle" />
+          <CustomText style="big" verticalAlign="middle">
+            {t('Title')}
+          </CustomText>
         </Grid>
         <Grid size={2}>
           <CustomTooltip>{t('TitleTooltip')}</CustomTooltip>

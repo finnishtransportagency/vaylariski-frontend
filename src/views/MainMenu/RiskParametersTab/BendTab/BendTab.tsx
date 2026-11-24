@@ -67,13 +67,9 @@ export default function BendTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={10}>
-        <CustomText
-          label={
-            <Trans ns="bendTab" i18nKey="PFBend" components={components} />
-          }
-          style="big"
-          textAlign="center"
-        />
+        <CustomText style="big" textAlign="center">
+          <Trans ns="bendTab" i18nKey="PFBend" components={components} />
+        </CustomText>
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
@@ -84,13 +80,9 @@ export default function BendTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={10}>
-        <CustomText
-          label={
-            <Trans ns="bendTab" i18nKey="PFBend1" components={components} />
-          }
-          style="medium"
-          textAlign="center"
-        />
+        <CustomText style="medium" textAlign="center">
+          <Trans ns="bendTab" i18nKey="PFBend1" components={components} />
+        </CustomText>
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
@@ -253,13 +245,9 @@ export default function BendTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={10}>
-        <CustomText
-          label={
-            <Trans ns="bendTab" i18nKey="PFBend2" components={components} />
-          }
-          style="medium"
-          textAlign="center"
-        />
+        <CustomText style="medium" textAlign="center">
+          <Trans ns="bendTab" i18nKey="PFBend2" components={components} />
+        </CustomText>
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
@@ -424,11 +412,9 @@ export default function BendTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={10}>
-        <CustomText
-          label={<Trans ns="bendTab" i18nKey="SBend" />}
-          style="big"
-          textAlign="center"
-        />
+        <CustomText style="big" textAlign="center">
+          <Trans ns="bendTab" i18nKey="SBend" />
+        </CustomText>
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
@@ -449,17 +435,13 @@ export default function BendTab() {
             )
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="bendTab"
-                i18nKey="SBendLengthAtLeast"
-                values={{ length: 6 * boat.length }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="bendTab"
+              i18nKey="SBendLengthAtLeast"
+              values={{ length: 6 * boat.length }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
@@ -474,17 +456,13 @@ export default function BendTab() {
             )
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="bendTab"
-                i18nKey="SBendLengthBelow"
-                values={{ length: 6 * boat.length }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="bendTab"
+              i18nKey="SBendLengthBelow"
+              values={{ length: 6 * boat.length }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
@@ -499,17 +477,13 @@ export default function BendTab() {
             )
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="bendTab"
-                i18nKey="SBendLengthBelow"
-                values={{ length: 5 * boat.length }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="bendTab"
+              i18nKey="SBendLengthBelow"
+              values={{ length: 5 * boat.length }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
@@ -524,17 +498,13 @@ export default function BendTab() {
             )
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="bendTab"
-                i18nKey="SBendLengthBelow"
-                values={{ length: 4 * boat.length }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="bendTab"
+              i18nKey="SBendLengthBelow"
+              values={{ length: 4 * boat.length }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
@@ -549,28 +519,22 @@ export default function BendTab() {
             )
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="bendTab"
-                i18nKey="SBendLengthBelow"
-                values={{ length: 3 * boat.length }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="bendTab"
+              i18nKey="SBendLengthBelow"
+              values={{ length: 3 * boat.length }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={10}>
-        <CustomText
-          label={<Trans ns="bendTab" i18nKey="UBend" />}
-          style="big"
-          textAlign="center"
-        />
+        <CustomText style="big" textAlign="center">
+          <Trans ns="bendTab" i18nKey="UBend" />
+        </CustomText>
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
@@ -591,17 +555,13 @@ export default function BendTab() {
             )
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="bendTab"
-                i18nKey="UBendLengthAtLeast"
-                values={{ length: 5 * boat.length }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="bendTab"
+              i18nKey="UBendLengthAtLeast"
+              values={{ length: 5 * boat.length }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
@@ -616,17 +576,13 @@ export default function BendTab() {
             )
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="bendTab"
-                i18nKey="UBendLengthBelow"
-                values={{ length: 5 * boat.length }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="bendTab"
+              i18nKey="UBendLengthBelow"
+              values={{ length: 5 * boat.length }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
@@ -641,17 +597,13 @@ export default function BendTab() {
             )
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="bendTab"
-                i18nKey="UBendLengthBelow"
-                values={{ length: 4 * boat.length }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="bendTab"
+              i18nKey="UBendLengthBelow"
+              values={{ length: 4 * boat.length }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
@@ -666,17 +618,13 @@ export default function BendTab() {
             )
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="bendTab"
-                i18nKey="UBendLengthBelow"
-                values={{ length: 3 * boat.length }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="bendTab"
+              i18nKey="UBendLengthBelow"
+              values={{ length: 3 * boat.length }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
@@ -691,17 +639,13 @@ export default function BendTab() {
             )
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="bendTab"
-                i18nKey="UBendLengthBelow"
-                values={{ length: 2 * boat.length }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="bendTab"
+              i18nKey="UBendLengthBelow"
+              values={{ length: 2 * boat.length }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
     </Grid>

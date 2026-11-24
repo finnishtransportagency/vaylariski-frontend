@@ -34,7 +34,11 @@ export default function StorageChanges({ collection }: Props) {
     .filter((change) => change.collection !== change.current);
 
   if (changes.length < 1) {
-    return <CustomText textAlign="center" label={t('NoChanges')} style="big" />;
+    return (
+      <CustomText textAlign="center" style="big">
+        {t('NoChanges')}
+      </CustomText>
+    );
   }
   return (
     <TableContainer component={Paper}>
@@ -42,16 +46,15 @@ export default function StorageChanges({ collection }: Props) {
         <TableHead>
           <TableRow>
             <TableCell align="left">
-              <CustomText label={t('Parameter')} style="big" />
+              <CustomText style="big">{t('Parameter')}</CustomText>
             </TableCell>
             <TableCell align="center">
-              <CustomText label={t('CurrentValue')} style="big" />
+              <CustomText style="big">{t('CurrentValue')}</CustomText>
             </TableCell>
             <TableCell align="center">
-              <CustomText
-                label={t('CollectionValue', { name: collection.name })}
-                style="big"
-              />
+              <CustomText style="big">
+                {t('CollectionValue', { name: collection.name })}
+              </CustomText>
             </TableCell>
           </TableRow>
         </TableHead>
@@ -61,13 +64,13 @@ export default function StorageChanges({ collection }: Props) {
               sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
             >
               <TableCell align="left" component="th" scope="row">
-                <CustomText label={change.name} style="medium" />
+                <CustomText style="medium">{change.name}</CustomText>
               </TableCell>
               <TableCell align="center">
-                <CustomText label={change.current} style="medium" />
+                <CustomText style="medium">{change.current}</CustomText>
               </TableCell>
               <TableCell align="center">
-                <CustomText label={change.collection} style="medium" />
+                <CustomText style="medium">{change.collection}</CustomText>
               </TableCell>
             </TableRow>
           ))}

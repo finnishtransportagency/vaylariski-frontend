@@ -106,11 +106,9 @@ export default function ChannelTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={12}>
-        <CustomText
-          label={t('ChannelStructureTitle')}
-          style="big"
-          textAlign="center"
-        />
+        <CustomText style="big" textAlign="center">
+          {t('ChannelStructureTitle')}
+        </CustomText>
       </Grid>
       <Grid size={6}>
         <CustomSelect<ChannelLanes>
@@ -229,11 +227,9 @@ export default function ChannelTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={12}>
-        <CustomText
-          label={t('ChannelVisiblityTitle')}
-          style="big"
-          textAlign="center"
-        />
+        <CustomText style="big" textAlign="center">
+          {t('ChannelVisiblityTitle')}
+        </CustomText>
       </Grid>
       <Grid size={6}>
         <CustomNumber
@@ -293,11 +289,9 @@ export default function ChannelTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={12}>
-        <CustomText
-          label={t('ChannelTrafficTitle')}
-          style="big"
-          textAlign="center"
-        />
+        <CustomText style="big" textAlign="center">
+          {t('ChannelTrafficTitle')}
+        </CustomText>
       </Grid>
       <Grid size={6}>
         <CustomSelect<ChannelTrafficVolume>

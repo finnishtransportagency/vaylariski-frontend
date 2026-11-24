@@ -95,13 +95,9 @@ export default function MultipliersTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={12}>
-        <CustomText
-          label={GetMultiplierSettingsLabel(
-            MultiplierSettingField.weight_factors
-          )}
-          style="big"
-          textAlign="center"
-        />
+        <CustomText style="big" textAlign="center">
+          {GetMultiplierSettingsLabel(MultiplierSettingField.weight_factors)}
+        </CustomText>
       </Grid>
       <Grid size={4}>
         <CustomNumber
@@ -198,13 +194,9 @@ export default function MultipliersTab() {
       </Grid>
 
       <Grid size={10}>
-        <CustomText
-          label={GetMultiplierSettingsLabel(
-            MultiplierSettingField.channel_depth
-          )}
-          style="big"
-          textAlign="center"
-        />
+        <CustomText style="big" textAlign="center">
+          {GetMultiplierSettingsLabel(MultiplierSettingField.channel_depth)}
+        </CustomText>
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
@@ -221,17 +213,13 @@ export default function MultipliersTab() {
             setChannelDepth(channel.type, ChannelDepth.deep, deep)
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="multipliersTab"
-                i18nKey="ChannelDepthAtLeast"
-                values={{ draft: RoundNumber(1.5 * boat.draft) }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="multipliersTab"
+              i18nKey="ChannelDepthAtLeast"
+              values={{ draft: RoundNumber(1.5 * boat.draft) }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
@@ -242,17 +230,13 @@ export default function MultipliersTab() {
             setChannelDepth(channel.type, ChannelDepth.medium, medium)
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="multipliersTab"
-                i18nKey="ChannelDepthBelow"
-                values={{ draft: RoundNumber(1.5 * boat.draft) }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="multipliersTab"
+              i18nKey="ChannelDepthBelow"
+              values={{ draft: RoundNumber(1.5 * boat.draft) }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
       <Grid size={12}>
@@ -263,33 +247,25 @@ export default function MultipliersTab() {
             setChannelDepth(channel.type, ChannelDepth.shallow, shallow)
           }
         >
-          <CustomText
-            label={
-              <Trans
-                ns="multipliersTab"
-                i18nKey="ChannelDepthBelow"
-                values={{
-                  draft:
-                    channel.type === ChannelType.INNER
-                      ? RoundNumber(1.15 * boat.draft)
-                      : RoundNumber(1.25 * boat.draft),
-                }}
-              />
-            }
-            style="medium"
-            textAlign="center"
-          />
+          <CustomText style="medium" textAlign="center">
+            <Trans
+              ns="multipliersTab"
+              i18nKey="ChannelDepthBelow"
+              values={{
+                draft:
+                  channel.type === ChannelType.INNER
+                    ? RoundNumber(1.15 * boat.draft)
+                    : RoundNumber(1.25 * boat.draft),
+              }}
+            />
+          </CustomText>
         </CustomMultiplier>
       </Grid>
 
       <Grid size={10}>
-        <CustomText
-          style="big"
-          label={GetMultiplierSettingsLabel(
-            MultiplierSettingField.channel_edge
-          )}
-          textAlign="center"
-        />
+        <CustomText style="big" textAlign="center">
+          {GetMultiplierSettingsLabel(MultiplierSettingField.channel_edge)}
+        </CustomText>
       </Grid>
       <Grid size={2}>
         <CustomTooltip>
@@ -317,11 +293,9 @@ export default function MultipliersTab() {
         <Divider orientation="horizontal" />
       </Grid>
       <Grid size={10}>
-        <CustomText
-          label={GetMultiplierSettingsLabel(MultiplierSettingField.wind_speed)}
-          style="big"
-          textAlign="center"
-        />
+        <CustomText style="big" textAlign="center">
+          {GetMultiplierSettingsLabel(MultiplierSettingField.wind_speed)}
+        </CustomText>
       </Grid>
       <Grid size={2}>
         <CustomTooltip>

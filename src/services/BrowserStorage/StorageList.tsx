@@ -31,10 +31,10 @@ export default function StorageList() {
         <TableHead>
           <TableRow>
             <TableCell align="left">
-              <CustomText label={t('Parameter')} style="big" />
+              <CustomText style="big">{t('Parameter')}</CustomText>
             </TableCell>
             <TableCell align="center">
-              <CustomText label={t('CurrentValue')} style="big" />
+              <CustomText style="big">{t('CurrentValue')} </CustomText>
             </TableCell>
           </TableRow>
         </TableHead>
@@ -44,10 +44,10 @@ export default function StorageList() {
               sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
             >
               <TableCell align="left" component="th" scope="row">
-                <CustomText label={value.name} style="medium" />
+                <CustomText style="medium">{value.name}</CustomText>
               </TableCell>
               <TableCell align="center">
-                <CustomText label={value.current} style="medium" />
+                <CustomText style="medium">{value.current}</CustomText>
               </TableCell>
             </TableRow>
           ))}

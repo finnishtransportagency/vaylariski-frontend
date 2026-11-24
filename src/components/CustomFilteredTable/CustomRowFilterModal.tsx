@@ -116,13 +116,12 @@ export default function CustomRowFilterModal<T, V extends string>({
           </Grid>
           <Grid size={1} />
           <Grid size={4}>
-            <CustomText
-              label={t('FilterRowsDescription', {
+            <CustomText style="big">
+              {t('FilterRowsDescription', {
                 shown: rows.filter((r) => !!r.show).length,
                 total: rows.length,
               })}
-              style="big"
-            />
+            </CustomText>
           </Grid>
           <Grid size={1} />
           <Grid size={2}>
