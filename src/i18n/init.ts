@@ -7,7 +7,6 @@ import saveTab from './fi/saveTab.json';
 import loadTab from './fi/loadTab.json';
 import types from './fi/types.json';
 import resultsTab from './fi/resultsTab.json';
-import tooltipRender from './fi/tooltipRender.json';
 import riskParametersTab from './fi/riskParametersTab.json';
 import bendTab from './fi/bendTab.json';
 import boatTab from './fi/boatTab.json';
@@ -32,7 +31,6 @@ const resources: Resource = {
     loadTab,
     types,
     resultsTab,
-    tooltipRender,
     riskParametersTab,
     bendTab,
     boatTab,
@@ -62,7 +60,6 @@ i18next.use(initReactI18next).init(
       'loadTab',
       'types',
       'resultsTab',
-      'tooltipRender',
       'riskParametersTab',
       'bendTab',
       'boatTab',

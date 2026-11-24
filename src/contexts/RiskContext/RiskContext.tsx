@@ -5,7 +5,7 @@ import { TrafficLight } from '../../types/frontend/TrafficLight.ts';
 import { GeoPoints } from '../../types/results/GeoJson.ts';
 
 const RiskGetContext = createContext<RiskContextData>({
-  trafficLight: { green: 10, yellow: 30, red: 80 },
+  trafficLight: { green: 10, yellow: 30, red: 50 },
 });
 const RiskSetContext = createContext<(data: RiskContextData) => void>(() => {});
 
@@ -15,7 +15,7 @@ type Props = {
 
 function RiskProvider({ children }: Props) {
   const [state, setState] = useState<RiskContextData>({
-    trafficLight: { green: 10, yellow: 30, red: 80 },
+    trafficLight: { green: 10, yellow: 30, red: 50 },
   });
 
   return (

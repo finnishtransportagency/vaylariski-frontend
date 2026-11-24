@@ -1,5 +1,0 @@
-{
-  "Risk": "RISK_INDEX_SUM: {{value}}",
-  "NavigationLine": "GDO_GID: {{value}}",
-  "Point": "Point_index: {{value}}"
-}

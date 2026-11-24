@@ -11,15 +11,13 @@ import { CustomTextButton } from '../../components/CustomButton/CustomTextButton
 
 export default function RiskTrafficLights() {
   const { t } = useTranslation('riskTrafficLights');
-  const { trafficLight: RIVTrafficLight, setTrafficLight: setRIVTrafficLight } =
-    useRisk();
+  const { trafficLight, setTrafficLight } = useRisk();
   const { setNotificationStatus } = useNotification();
 
-  const [tempRIVTrafficLight, setTempRIVTrafficLight] =
-    useState(RIVTrafficLight);
+  const [tempRIVTrafficLight, setTempRIVTrafficLight] = useState(trafficLight);
 
   const minDistance = 0;
-  const maxSliderValue = 50;
+  const maxSliderValue = trafficLight.red;
 
   const handleChange = (
     event: any,
@@ -120,7 +118,7 @@ export default function RiskTrafficLights() {
             }
             variant="contained"
             onClick={() => {
-              setRIVTrafficLight(tempRIVTrafficLight);
+              setTrafficLight(tempRIVTrafficLight);
               setNotificationStatus({
                 severity: 'success',
                 message: t('SubmitNotification'),
