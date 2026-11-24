@@ -1,5 +1,6 @@
 import { TextField } from '@mui/material';
 import { ReactNode } from 'react';
+import { useNumber } from '../../types/values/Number/useNumber.ts';
 
 type Props = {
   readonly id: string;
@@ -20,10 +21,11 @@ export default function CustomNumber({
   setValue,
   step = 0.01,
   minValue = 0,
-  maxValue = Number.MAX_SAFE_INTEGER,
+  maxValue = 1_000_000,
   disabled = false,
   textAlign = undefined,
 }: Props) {
+  const { RoundToStep } = useNumber();
   const isDisabled = !!disabled || typeof setValue === 'undefined';
   const isUndefined = typeof value === 'undefined';
 
@@ -36,7 +38,7 @@ export default function CustomNumber({
     } else if (value > maxValue) {
       setValue(maxValue);
     } else {
-      setValue(value);
+      setValue(RoundToStep(value, step));
     }
   }
 
@@ -60,7 +62,7 @@ export default function CustomNumber({
         },
       }}
       type={isDisabled || isUndefined ? 'text' : 'number'}
-      value={isUndefined ? '' : value}
+      value={isUndefined ? '' : RoundToStep(value, step)}
       onChange={(e) => {
         if (e.target.value === '') {
           updateNumber(undefined);

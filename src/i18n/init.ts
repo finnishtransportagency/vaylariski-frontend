@@ -21,6 +21,7 @@ import customMap from './fi/customMap.json';
 import customButton from './fi/customButton.json';
 import backend from './fi/backend.json';
 import values from './fi/values.json';
+import customRange from './fi/customRange.json';
 
 const resources: Resource = {
   fi: {
@@ -45,6 +46,7 @@ const resources: Resource = {
     customButton,
     backend,
     values,
+    customRange,
   },
 };
 
@@ -74,6 +76,7 @@ i18next.use(initReactI18next).init(
       'customButton',
       'backend',
       'values',
+      'customRange',
     ],
     defaultNS: undefined,
     resources,

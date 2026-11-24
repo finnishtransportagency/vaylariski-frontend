@@ -1,15 +1,18 @@
 import { Divider, Grid } from '@mui/material';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
-import { CustomRangeMultiplier } from '../../../../components/CustomRangeMultiplier/CustomRangeMultiplier.tsx';
+import { CustomMultiplier } from '../../../../components/CustomMultiplier/CustomMultiplier.tsx';
 import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
-import { CustomRangeSelect } from '../../../../components/CustomRangeSelect/CustomRangeSelect.tsx';
+import { CustomRange } from '../../../../components/CustomRange/CustomRange.tsx';
 import { CustomTooltip } from '../../../../components/CustomTooltip/CustomTooltip.tsx';
 import { ReactNode } from 'react';
 import { Trans } from 'react-i18next';
 import { TRANSLATION_SHORTHANDS } from '../../../../i18n/TranslationShorthands.tsx';
+import { BendSettingsField } from '../../../../types/settings/BendSettings/BendSettings.ts';
+import { BendMultipliersField } from '../../../../types/settings/BendMultipliers/BendMultipliers.ts';
+import { BendLimitsField } from '../../../../types/settings/BendLimits/BendLimits.ts';
 
 export default function BendTab() {
-  const { boat, bend } = useRiskSettings();
+  const { boat, bend, setBendSettings } = useRiskSettings();
 
   // TODO: The input should be R_b limits directly, not some indirect BMI
   const boatLength = boat.length;
@@ -21,8 +24,42 @@ export default function BendTab() {
     </>
   );
   const angle: ReactNode = TRANSLATION_SHORTHANDS.angle;
-
   const components = { ...TRANSLATION_SHORTHANDS, BSIUnit: BSIUnit };
+  const step = 0.01;
+
+  function setBendMultiplier(
+    setting:
+      | BendSettingsField.bend_radius
+      | BendSettingsField.bend_angle
+      | BendSettingsField.S_bend
+      | BendSettingsField.U_bend,
+    field: BendMultipliersField,
+    value: number
+  ) {
+    setBendSettings({
+      ...bend,
+      [setting]: {
+        ...bend[setting],
+        [field]: value,
+      },
+    });
+  }
+
+  function setBendLimit(
+    setting:
+      | BendSettingsField.bend_radius_limits
+      | BendSettingsField.bend_angle_limits,
+    field: BendLimitsField,
+    value: number
+  ) {
+    setBendSettings({
+      ...bend,
+      [setting]: {
+        ...bend[setting],
+        [field]: value,
+      },
+    });
+  }
 
   return (
     <Grid container size={12}>
@@ -63,42 +100,154 @@ export default function BendTab() {
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
-        <CustomRangeSelect
-          unit={BSIUnit}
+        <CustomMultiplier
+          id="bend_radius[1]"
           value={bend.bend_radius[1]}
-          upperLimit={bend.bend_radius_limits[1]}
-        />
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.bend_radius,
+              BendMultipliersField.item1,
+              val
+            )
+          }
+        >
+          <CustomRange
+            id="bend_radius_limits[1]"
+            unit={BSIUnit}
+            comparison="below"
+            minLimit={step}
+            limit={bend.bend_radius_limits[1]}
+            maxLimit={bend.bend_radius_limits[2] - step}
+            setLimit={(lim) =>
+              setBendLimit(
+                BendSettingsField.bend_radius_limits,
+                BendLimitsField.item1,
+                lim
+              )
+            }
+          />
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeSelect
-          unit={BSIUnit}
-          lowerLimit={bend.bend_radius_limits[1]}
+        <CustomMultiplier
+          id="bend_radius[2]"
           value={bend.bend_radius[2]}
-          upperLimit={bend.bend_radius_limits[2]}
-        />
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.bend_radius,
+              BendMultipliersField.item2,
+              val
+            )
+          }
+        >
+          <CustomRange
+            id="bend_radius_limits[2]"
+            comparison="below"
+            unit={BSIUnit}
+            minLimit={bend.bend_radius_limits[1] + step}
+            limit={bend.bend_radius_limits[2]}
+            maxLimit={bend.bend_radius_limits[3] - step}
+            setLimit={(lim) =>
+              setBendLimit(
+                BendSettingsField.bend_radius_limits,
+                BendLimitsField.item2,
+                lim
+              )
+            }
+          />
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeSelect
-          unit={BSIUnit}
-          lowerLimit={bend.bend_radius_limits[2]}
+        <CustomMultiplier
+          id="bend_radius[3]"
           value={bend.bend_radius[3]}
-          upperLimit={bend.bend_radius_limits[3]}
-        />
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.bend_radius,
+              BendMultipliersField.item3,
+              val
+            )
+          }
+        >
+          <CustomRange
+            id="bend_radius_limits[3]"
+            comparison="below"
+            unit={BSIUnit}
+            minLimit={bend.bend_radius_limits[2] + step}
+            limit={bend.bend_radius_limits[3]}
+            maxLimit={bend.bend_radius_limits[4] - step}
+            setLimit={(lim) =>
+              setBendLimit(
+                BendSettingsField.bend_radius_limits,
+                BendLimitsField.item3,
+                lim
+              )
+            }
+          />
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeSelect
-          unit={BSIUnit}
-          lowerLimit={bend.bend_radius_limits[3]}
+        <CustomMultiplier
+          id="bend_radius[4]"
           value={bend.bend_radius[4]}
-          upperLimit={bend.bend_radius_limits[4]}
-        />
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.bend_radius,
+              BendMultipliersField.item4,
+              val
+            )
+          }
+        >
+          <CustomRange
+            id="bend_radius_limits[4]"
+            comparison="below"
+            unit={BSIUnit}
+            minLimit={bend.bend_radius_limits[3] + step}
+            limit={bend.bend_radius_limits[4]}
+            setLimit={(lim) =>
+              setBendLimit(
+                BendSettingsField.bend_radius_limits,
+                BendLimitsField.item4,
+                lim
+              )
+            }
+          />
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeSelect
-          unit={BSIUnit}
-          lowerLimit={bend.bend_radius_limits[4]}
+        <CustomMultiplier
+          id="bend_radius[5]"
           value={bend.bend_radius[5]}
-        />
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.bend_radius,
+              BendMultipliersField.item5,
+              val
+            )
+          }
+        >
+          <CustomRange
+            id="bend_radius_limits[4]_readonly"
+            comparison="at_least"
+            unit={BSIUnit}
+            limit={bend.bend_radius_limits[4]}
+          />
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
         <Divider orientation="horizontal" />
@@ -122,42 +271,154 @@ export default function BendTab() {
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
-        <CustomRangeSelect
-          unit={angle}
+        <CustomMultiplier
+          id="bend_angle[1]"
           value={bend.bend_angle[1]}
-          upperLimit={bend.bend_angle_limits[1]}
-        />
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.bend_angle,
+              BendMultipliersField.item1,
+              val
+            )
+          }
+        >
+          <CustomRange
+            id="bend_angle_limits[1]"
+            comparison="below"
+            unit={angle}
+            minLimit={step}
+            limit={bend.bend_angle_limits[1]}
+            maxLimit={bend.bend_angle_limits[2] - step}
+            setLimit={(lim) =>
+              setBendLimit(
+                BendSettingsField.bend_angle_limits,
+                BendLimitsField.item1,
+                lim
+              )
+            }
+          />
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeSelect
-          unit={angle}
-          lowerLimit={bend.bend_angle_limits[1]}
+        <CustomMultiplier
+          id="bend_angle[2]"
           value={bend.bend_angle[2]}
-          upperLimit={bend.bend_angle_limits[2]}
-        />
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.bend_angle,
+              BendMultipliersField.item2,
+              val
+            )
+          }
+        >
+          <CustomRange
+            id="bend_angle_limits[2]"
+            comparison="below"
+            unit={angle}
+            minLimit={bend.bend_angle_limits[1] + step}
+            limit={bend.bend_angle_limits[2]}
+            maxLimit={bend.bend_angle_limits[3] - step}
+            setLimit={(lim) =>
+              setBendLimit(
+                BendSettingsField.bend_angle_limits,
+                BendLimitsField.item2,
+                lim
+              )
+            }
+          />
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeSelect
-          unit={angle}
-          lowerLimit={bend.bend_angle_limits[2]}
+        <CustomMultiplier
+          id="bend_angle[3]"
           value={bend.bend_angle[3]}
-          upperLimit={bend.bend_angle_limits[3]}
-        />
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.bend_angle,
+              BendMultipliersField.item3,
+              val
+            )
+          }
+        >
+          <CustomRange
+            id="bend_angle_limits[3]"
+            comparison="below"
+            unit={angle}
+            minLimit={bend.bend_angle_limits[2] + step}
+            limit={bend.bend_angle_limits[3]}
+            maxLimit={bend.bend_angle_limits[4] - step}
+            setLimit={(lim) =>
+              setBendLimit(
+                BendSettingsField.bend_angle_limits,
+                BendLimitsField.item3,
+                lim
+              )
+            }
+          />
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeSelect
-          unit={angle}
-          lowerLimit={bend.bend_angle_limits[3]}
+        <CustomMultiplier
+          id="bend_angle[4]"
           value={bend.bend_angle[4]}
-          upperLimit={bend.bend_angle_limits[4]}
-        />
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.bend_angle,
+              BendMultipliersField.item4,
+              val
+            )
+          }
+        >
+          <CustomRange
+            id="bend_angle_limits[4]"
+            comparison="below"
+            unit={angle}
+            minLimit={bend.bend_angle_limits[3] + step}
+            limit={bend.bend_angle_limits[4]}
+            setLimit={(lim) =>
+              setBendLimit(
+                BendSettingsField.bend_angle_limits,
+                BendLimitsField.item4,
+                lim
+              )
+            }
+          />
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeSelect
-          unit={angle}
-          lowerLimit={bend.bend_angle_limits[4]}
+        <CustomMultiplier
+          id="bend_angle[5]"
           value={bend.bend_angle[5]}
-        />
+          step={0.01}
+          minValue={0}
+          maxValue={1000}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.bend_angle,
+              BendMultipliersField.item5,
+              val
+            )
+          }
+        >
+          <CustomRange
+            id="bend_angle_limits[4]_readonly"
+            comparison="at_least"
+            unit={angle}
+            limit={bend.bend_angle_limits[4]}
+          />
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
         <Divider orientation="horizontal" />
@@ -177,49 +438,129 @@ export default function BendTab() {
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier id="multipliers-sbend-1" value={bend.S_bend[1]}>
-          <Trans
-            ns="bendTab"
-            i18nKey="SBendLengthAtLeast"
-            values={{ length: 6 * boat.length }}
+        <CustomMultiplier
+          id="multipliers-sbend-1"
+          value={bend.S_bend[1]}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.S_bend,
+              BendMultipliersField.item1,
+              val
+            )
+          }
+        >
+          <CustomText
+            label={
+              <Trans
+                ns="bendTab"
+                i18nKey="SBendLengthAtLeast"
+                values={{ length: 6 * boat.length }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier id="multipliers-sbend-2" value={bend.S_bend[2]}>
-          <Trans
-            ns="bendTab"
-            i18nKey="SBendLengthBelow"
-            values={{ length: 6 * boat.length }}
+        <CustomMultiplier
+          id="multipliers-sbend-2"
+          value={bend.S_bend[2]}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.S_bend,
+              BendMultipliersField.item2,
+              val
+            )
+          }
+        >
+          <CustomText
+            label={
+              <Trans
+                ns="bendTab"
+                i18nKey="SBendLengthBelow"
+                values={{ length: 6 * boat.length }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier id="multipliers-sbend-3" value={bend.S_bend[3]}>
-          <Trans
-            ns="bendTab"
-            i18nKey="SBendLengthBelow"
-            values={{ length: 5 * boat.length }}
+        <CustomMultiplier
+          id="multipliers-sbend-3"
+          value={bend.S_bend[3]}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.S_bend,
+              BendMultipliersField.item3,
+              val
+            )
+          }
+        >
+          <CustomText
+            label={
+              <Trans
+                ns="bendTab"
+                i18nKey="SBendLengthBelow"
+                values={{ length: 5 * boat.length }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier id="multipliers-sbend-4" value={bend.S_bend[4]}>
-          <Trans
-            ns="bendTab"
-            i18nKey="SBendLengthBelow"
-            values={{ length: 4 * boat.length }}
+        <CustomMultiplier
+          id="multipliers-sbend-4"
+          value={bend.S_bend[4]}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.S_bend,
+              BendMultipliersField.item4,
+              val
+            )
+          }
+        >
+          <CustomText
+            label={
+              <Trans
+                ns="bendTab"
+                i18nKey="SBendLengthBelow"
+                values={{ length: 4 * boat.length }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier id="multipliers-sbend-5" value={bend.S_bend[5]}>
-          <Trans
-            ns="bendTab"
-            i18nKey="SBendLengthBelow"
-            values={{ length: 3 * boat.length }}
+        <CustomMultiplier
+          id="multipliers-sbend-5"
+          value={bend.S_bend[5]}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.S_bend,
+              BendMultipliersField.item5,
+              val
+            )
+          }
+        >
+          <CustomText
+            label={
+              <Trans
+                ns="bendTab"
+                i18nKey="SBendLengthBelow"
+                values={{ length: 3 * boat.length }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
         <Divider orientation="horizontal" />
@@ -239,49 +580,129 @@ export default function BendTab() {
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier id="multipliers-ubend-1" value={bend.U_bend[1]}>
-          <Trans
-            ns="bendTab"
-            i18nKey="UBendLengthAtLeast"
-            values={{ length: 5 * boat.length }}
+        <CustomMultiplier
+          id="multipliers-ubend-1"
+          value={bend.U_bend[1]}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.U_bend,
+              BendMultipliersField.item1,
+              val
+            )
+          }
+        >
+          <CustomText
+            label={
+              <Trans
+                ns="bendTab"
+                i18nKey="UBendLengthAtLeast"
+                values={{ length: 5 * boat.length }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier id="multipliers-ubend-2" value={bend.U_bend[2]}>
-          <Trans
-            ns="bendTab"
-            i18nKey="UBendLengthBelow"
-            values={{ length: 5 * boat.length }}
+        <CustomMultiplier
+          id="multipliers-ubend-2"
+          value={bend.U_bend[2]}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.U_bend,
+              BendMultipliersField.item2,
+              val
+            )
+          }
+        >
+          <CustomText
+            label={
+              <Trans
+                ns="bendTab"
+                i18nKey="UBendLengthBelow"
+                values={{ length: 5 * boat.length }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier id="multipliers-ubend-3" value={bend.U_bend[3]}>
-          <Trans
-            ns="bendTab"
-            i18nKey="UBendLengthBelow"
-            values={{ length: 4 * boat.length }}
+        <CustomMultiplier
+          id="multipliers-ubend-3"
+          value={bend.U_bend[3]}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.U_bend,
+              BendMultipliersField.item3,
+              val
+            )
+          }
+        >
+          <CustomText
+            label={
+              <Trans
+                ns="bendTab"
+                i18nKey="UBendLengthBelow"
+                values={{ length: 4 * boat.length }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier id="multipliers-ubend-4" value={bend.U_bend[4]}>
-          <Trans
-            ns="bendTab"
-            i18nKey="UBendLengthBelow"
-            values={{ length: 3 * boat.length }}
+        <CustomMultiplier
+          id="multipliers-ubend-4"
+          value={bend.U_bend[4]}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.U_bend,
+              BendMultipliersField.item4,
+              val
+            )
+          }
+        >
+          <CustomText
+            label={
+              <Trans
+                ns="bendTab"
+                i18nKey="UBendLengthBelow"
+                values={{ length: 3 * boat.length }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier id="multipliers-ubend-5" value={bend.U_bend[5]}>
-          <Trans
-            ns="bendTab"
-            i18nKey="UBendLengthBelow"
-            values={{ length: 2 * boat.length }}
+        <CustomMultiplier
+          id="multipliers-ubend-5"
+          value={bend.U_bend[5]}
+          setValue={(val) =>
+            setBendMultiplier(
+              BendSettingsField.U_bend,
+              BendMultipliersField.item5,
+              val
+            )
+          }
+        >
+          <CustomText
+            label={
+              <Trans
+                ns="bendTab"
+                i18nKey="UBendLengthBelow"
+                values={{ length: 2 * boat.length }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
     </Grid>
   );

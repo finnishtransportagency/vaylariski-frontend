@@ -6,15 +6,21 @@ import { ReactNode } from 'react';
 type Props = {
   readonly id: string;
   readonly value: number;
-  readonly children: ReactNode;
+  readonly minValue?: number;
+  readonly maxValue?: number;
+  readonly step?: number;
   readonly setValue?: (value: number) => void;
+  readonly children: ReactNode;
 };
 
-export function CustomRangeMultiplier({
+export function CustomMultiplier({
   id,
   value,
-  children,
+  step,
+  minValue,
+  maxValue,
   setValue,
+  children,
 }: Props) {
   return (
     <Grid container size={12}>
@@ -22,6 +28,9 @@ export function CustomRangeMultiplier({
         <CustomNumber
           id={id}
           value={value}
+          step={step}
+          minValue={minValue}
+          maxValue={maxValue}
           setValue={(value) =>
             typeof value !== 'undefined' && setValue?.(value)
           }
@@ -33,7 +42,8 @@ export function CustomRangeMultiplier({
         <CustomText label=": " style="medium" textAlign="center" />
       </Grid>
       <Grid size={8.5}>
-        <CustomText label={children} style="medium" textAlign="center" />
+        {children}
+        {/* <CustomText label={children} style="medium" textAlign="center" /> */}
       </Grid>
     </Grid>
   );

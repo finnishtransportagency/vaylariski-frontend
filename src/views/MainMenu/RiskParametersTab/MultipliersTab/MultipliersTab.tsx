@@ -1,10 +1,10 @@
 import { Divider } from '@mui/material';
 import { Grid } from '@mui/material';
-import { Trans, useTranslation } from 'react-i18next';
+import { Trans } from 'react-i18next';
 
 import CustomNumber from '../../../../components/CustomNumber/CustomNumber.tsx';
 import { ChannelType } from '../../../../types/values/ChannelType/ChannelType.ts';
-import { CustomRangeMultiplier } from '../../../../components/CustomRangeMultiplier/CustomRangeMultiplier.tsx';
+import { CustomMultiplier } from '../../../../components/CustomMultiplier/CustomMultiplier.tsx';
 import { CustomText } from '../../../../components/CustomText/CustomText.tsx';
 import { CustomTooltip } from '../../../../components/CustomTooltip/CustomTooltip.tsx';
 import { MultiplierSettingField } from '../../../../types/settings/MultiplierSettings/MultiplierSettings.ts';
@@ -15,6 +15,10 @@ import { useMultiplierSettings } from '../../../../types/settings/MultiplierSett
 import { useRiskSettings } from '../../../../contexts/RiskSettingsContext/RiskSettingsContext.tsx';
 import { useWeightFactors } from '../../../../types/settings/WeightFactors/useWeightFactors.tsx';
 import { useNumber } from '../../../../types/values/Number/useNumber.ts';
+import { ChannelDepth } from '../../../../types/values/ChannelDepth/ChannelDepth.ts';
+import { BoatSpeed } from '../../../../types/values/BoatSpeed/BoatSpeed.ts';
+import { ChannelEdge } from '../../../../types/values/ChannelEdge/ChannelEdge.ts';
+import { WindSpeed } from '../../../../types/values/WindSpeed/WindSpeed.ts';
 
 export default function MultipliersTab() {
   const { channel, environment, boat, multipliers, setMultiplierSettings } =
@@ -24,6 +28,66 @@ export default function MultipliersTab() {
   const { GetBoatSpeedAndChannelEdgeLabel } = useBoatSpeedAndChannelEdge();
   const { GetWeightFactorsLabel } = useWeightFactors();
   const { RoundNumber } = useNumber();
+
+  function setWeight(field: WeightFactorsField, value?: number) {
+    if (typeof value === 'undefined') return;
+    setMultiplierSettings({
+      ...multipliers,
+      [MultiplierSettingField.weight_factors]: {
+        ...multipliers[MultiplierSettingField.weight_factors],
+        [field]: value,
+      },
+    });
+  }
+
+  function setChannelDepth(
+    type: ChannelType,
+    depth: ChannelDepth,
+    value: number
+  ) {
+    setMultiplierSettings({
+      ...multipliers,
+      [MultiplierSettingField.channel_depth]: {
+        ...multipliers[MultiplierSettingField.channel_depth],
+        [type]: {
+          ...multipliers[MultiplierSettingField.channel_depth][type],
+          [depth]: value,
+        },
+      },
+    });
+  }
+
+  function setChannelEdge(speed: BoatSpeed, edge: ChannelEdge, value?: number) {
+    {
+      if (typeof value === 'undefined') return;
+      setMultiplierSettings({
+        ...multipliers,
+        [MultiplierSettingField.channel_edge]: {
+          ...multipliers[MultiplierSettingField.channel_edge],
+          [speed]: {
+            ...multipliers[MultiplierSettingField.channel_edge][speed],
+            [edge]: value,
+          },
+        },
+      });
+    }
+  }
+
+  function setWindSpeed(speed: BoatSpeed, wind: WindSpeed, value?: number) {
+    {
+      if (typeof value === 'undefined') return;
+      setMultiplierSettings({
+        ...multipliers,
+        [MultiplierSettingField.wind_speed]: {
+          ...multipliers[MultiplierSettingField.wind_speed],
+          [speed]: {
+            ...multipliers[MultiplierSettingField.wind_speed][speed],
+            [wind]: value,
+          },
+        },
+      });
+    }
+  }
 
   return (
     <Grid container size={10}>
@@ -47,16 +111,7 @@ export default function MultipliersTab() {
           step={0.01}
           minValue={0}
           maxValue={1000}
-          setValue={(channel) =>
-            typeof channel !== 'undefined' &&
-            setMultiplierSettings({
-              ...multipliers,
-              weight_factors: {
-                ...multipliers.weight_factors,
-                channel,
-              },
-            })
-          }
+          setValue={(channel) => setWeight(WeightFactorsField.channel, channel)}
           textAlign="center"
         />
       </Grid>
@@ -69,14 +124,7 @@ export default function MultipliersTab() {
           minValue={0}
           maxValue={1000}
           setValue={(reduced_visibility) =>
-            typeof reduced_visibility !== 'undefined' &&
-            setMultiplierSettings({
-              ...multipliers,
-              weight_factors: {
-                ...multipliers.weight_factors,
-                reduced_visibility,
-              },
-            })
+            setWeight(WeightFactorsField.reduced_visibility, reduced_visibility)
           }
           textAlign="center"
         />
@@ -90,14 +138,7 @@ export default function MultipliersTab() {
           minValue={0}
           maxValue={1000}
           setValue={(light_pollution) =>
-            typeof light_pollution !== 'undefined' &&
-            setMultiplierSettings({
-              ...multipliers,
-              weight_factors: {
-                ...multipliers.weight_factors,
-                light_pollution,
-              },
-            })
+            setWeight(WeightFactorsField.light_pollution, light_pollution)
           }
           textAlign="center"
         />
@@ -110,16 +151,7 @@ export default function MultipliersTab() {
           step={0.01}
           minValue={0}
           maxValue={1000}
-          setValue={(bend) =>
-            typeof bend !== 'undefined' &&
-            setMultiplierSettings({
-              ...multipliers,
-              weight_factors: {
-                ...multipliers.weight_factors,
-                bend,
-              },
-            })
-          }
+          setValue={(bend) => setWeight(WeightFactorsField.bend, bend)}
           textAlign="center"
         />
       </Grid>
@@ -131,16 +163,7 @@ export default function MultipliersTab() {
           step={0.01}
           minValue={0}
           maxValue={1000}
-          setValue={(s_bend) =>
-            typeof s_bend !== 'undefined' &&
-            setMultiplierSettings({
-              ...multipliers,
-              weight_factors: {
-                ...multipliers.weight_factors,
-                s_bend,
-              },
-            })
-          }
+          setValue={(s_bend) => setWeight(WeightFactorsField.s_bend, s_bend)}
           textAlign="center"
         />
       </Grid>
@@ -152,16 +175,7 @@ export default function MultipliersTab() {
           minValue={0}
           maxValue={1000}
           value={multipliers.weight_factors.u_bend}
-          setValue={(u_bend) =>
-            typeof u_bend !== 'undefined' &&
-            setMultiplierSettings({
-              ...multipliers,
-              weight_factors: {
-                ...multipliers.weight_factors,
-                u_bend,
-              },
-            })
-          }
+          setValue={(u_bend) => setWeight(WeightFactorsField.u_bend, u_bend)}
           textAlign="center"
         />
       </Grid>
@@ -174,14 +188,7 @@ export default function MultipliersTab() {
           maxValue={1000}
           value={multipliers.weight_factors.traffic_complexity}
           setValue={(traffic_complexity) =>
-            typeof traffic_complexity !== 'undefined' &&
-            setMultiplierSettings({
-              ...multipliers,
-              weight_factors: {
-                ...multipliers.weight_factors,
-                traffic_complexity,
-              },
-            })
+            setWeight(WeightFactorsField.traffic_complexity, traffic_complexity)
           }
           textAlign="center"
         />
@@ -207,84 +214,72 @@ export default function MultipliersTab() {
         </CustomTooltip>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier
+        <CustomMultiplier
           id={`channel-depth-deep-${channel.type}`}
           value={multipliers.channel_depth[channel.type].deep}
-          setValue={(deep) => {
-            typeof deep !== 'undefined' &&
-              setMultiplierSettings({
-                ...multipliers,
-                channel_depth: {
-                  ...multipliers.channel_depth,
-                  [channel.type]: {
-                    ...multipliers.channel_depth[channel.type],
-                    deep,
-                  },
-                },
-              });
-          }}
+          setValue={(deep) =>
+            setChannelDepth(channel.type, ChannelDepth.deep, deep)
+          }
         >
-          <Trans
-            ns="multipliersTab"
-            i18nKey="ChannelDepthAtLeast"
-            values={{ draft: RoundNumber(1.5 * boat.draft) }}
+          <CustomText
+            label={
+              <Trans
+                ns="multipliersTab"
+                i18nKey="ChannelDepthAtLeast"
+                values={{ draft: RoundNumber(1.5 * boat.draft) }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier
+        <CustomMultiplier
           id={`channel-depth-medium-${channel.type}`}
           value={multipliers.channel_depth[channel.type].medium}
-          setValue={(medium) => {
-            typeof medium !== 'undefined' &&
-              setMultiplierSettings({
-                ...multipliers,
-                channel_depth: {
-                  ...multipliers.channel_depth,
-                  [channel.type]: {
-                    ...multipliers.channel_depth[channel.type],
-                    medium,
-                  },
-                },
-              });
-          }}
+          setValue={(medium) =>
+            setChannelDepth(channel.type, ChannelDepth.medium, medium)
+          }
         >
-          <Trans
-            ns="multipliersTab"
-            i18nKey="ChannelDepthBelow"
-            values={{ draft: RoundNumber(1.5 * boat.draft) }}
+          <CustomText
+            label={
+              <Trans
+                ns="multipliersTab"
+                i18nKey="ChannelDepthBelow"
+                values={{ draft: RoundNumber(1.5 * boat.draft) }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
       <Grid size={12}>
-        <CustomRangeMultiplier
+        <CustomMultiplier
           id={`channel-depth-shallow-${channel.type}`}
           value={multipliers.channel_depth[channel.type].shallow}
-          setValue={(shallow) => {
-            typeof shallow !== 'undefined' &&
-              setMultiplierSettings({
-                ...multipliers,
-                channel_depth: {
-                  ...multipliers.channel_depth,
-                  [channel.type]: {
-                    ...multipliers.channel_depth[channel.type],
-                    shallow,
-                  },
-                },
-              });
-          }}
+          setValue={(shallow) =>
+            setChannelDepth(channel.type, ChannelDepth.shallow, shallow)
+          }
         >
-          <Trans
-            ns="multipliersTab"
-            i18nKey="ChannelDepthBelow"
-            values={{
-              draft:
-                channel.type === ChannelType.INNER
-                  ? RoundNumber(1.15 * boat.draft)
-                  : RoundNumber(1.25 * boat.draft),
-            }}
+          <CustomText
+            label={
+              <Trans
+                ns="multipliersTab"
+                i18nKey="ChannelDepthBelow"
+                values={{
+                  draft:
+                    channel.type === ChannelType.INNER
+                      ? RoundNumber(1.15 * boat.draft)
+                      : RoundNumber(1.25 * boat.draft),
+                }}
+              />
+            }
+            style="medium"
+            textAlign="center"
           />
-        </CustomRangeMultiplier>
+        </CustomMultiplier>
       </Grid>
 
       <Grid size={10}>
@@ -313,17 +308,7 @@ export default function MultipliersTab() {
           minValue={0}
           maxValue={1000}
           setValue={(value) =>
-            typeof value !== 'undefined' &&
-            setMultiplierSettings({
-              ...multipliers,
-              channel_edge: {
-                ...multipliers.channel_edge,
-                [boat.speed]: {
-                  ...multipliers.channel_edge[boat.speed],
-                  [channel.channel_edge]: value,
-                },
-              },
-            })
+            setChannelEdge(boat.speed, channel.channel_edge, value)
           }
           textAlign="center"
         />
@@ -355,17 +340,7 @@ export default function MultipliersTab() {
           minValue={0}
           maxValue={1000}
           setValue={(value) =>
-            typeof value !== 'undefined' &&
-            setMultiplierSettings({
-              ...multipliers,
-              wind_speed: {
-                ...multipliers.wind_speed,
-                [boat.speed]: {
-                  ...multipliers.wind_speed[boat.speed],
-                  [environment.wind_speed]: value,
-                },
-              },
-            })
+            setWindSpeed(boat.speed, environment.wind_speed, value)
           }
           textAlign="center"
         />
