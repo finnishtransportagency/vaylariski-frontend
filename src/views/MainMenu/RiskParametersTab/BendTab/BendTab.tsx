@@ -62,7 +62,7 @@ export default function BendTab() {
   }
 
   return (
-    <Grid container size={12}>
+    <Grid container size={12} spacing={'0.5rem'}>
       <Grid size={12}>
         <Divider orientation="horizontal" />
       </Grid>

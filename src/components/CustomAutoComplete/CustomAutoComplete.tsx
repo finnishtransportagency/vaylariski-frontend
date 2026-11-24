@@ -9,6 +9,8 @@ type Props<T> = {
   readonly getLabel: (item?: T) => string;
   readonly getValue: (item?: T) => string;
   readonly setSelected: (item?: T) => void;
+  readonly error?: boolean;
+  readonly helperText?: string;
 };
 
 export default function CustomAutoComplete<T>({
@@ -19,6 +21,8 @@ export default function CustomAutoComplete<T>({
   getLabel,
   getValue,
   setSelected,
+  error = false,
+  helperText,
 }: Props<T>) {
   const [inputValue, setInputValue] = useState<string>(getValue(selected));
 
@@ -36,7 +40,14 @@ export default function CustomAutoComplete<T>({
       // Lower the component so its location matches that of selects
       sx={{ paddingTop: '0.5rem' }}
 
-      renderInput={(params) => <TextField {...params} label={title} />}
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          error={error}
+          helperText={error ? helperText : undefined}
+          label={title}
+        />
+      )}
 
       options={options}
       getOptionLabel={(option: T) => getLabel(option)}

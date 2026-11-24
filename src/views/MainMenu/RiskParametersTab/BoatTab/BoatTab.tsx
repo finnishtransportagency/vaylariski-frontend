@@ -41,7 +41,7 @@ export default function BoatTab() {
     useBoatTurningRadiusCoefficient();
 
   return (
-    <Grid container spacing={1}>
+    <Grid container spacing={'0.5rem'}>
       <Grid size={12}>
         <Divider orientation="horizontal" />
       </Grid>

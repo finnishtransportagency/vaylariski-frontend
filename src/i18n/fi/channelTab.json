@@ -1,5 +1,6 @@
 {
   "SelectChannel": "Väylä",
+  "SelectChannelNone": "Riskinlaskenta vaatii väylän",
   "ChannelMinimumWidthSwitch": "Rajaa väylän leveys sen lähimpään reunaan",
   "ChannelStructureTitle": "Väylän rakenne",
   "ChannelVisiblityTitle": "Väylän näkyvyys",

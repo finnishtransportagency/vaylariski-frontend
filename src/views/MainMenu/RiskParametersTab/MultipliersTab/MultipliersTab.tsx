@@ -90,7 +90,7 @@ export default function MultipliersTab() {
   }
 
   return (
-    <Grid container size={10}>
+    <Grid container size={10} spacing={'0.5rem'}>
       <Grid size={12}>
         <Divider orientation="horizontal" />
       </Grid>

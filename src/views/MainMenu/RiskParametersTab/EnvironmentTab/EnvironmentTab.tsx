@@ -23,7 +23,7 @@ export default function EnvironmentTab() {
   const { GetWaveHeightValue } = useWaveHeight();
 
   return (
-    <Grid container spacing={1}>
+    <Grid container spacing={'0.5rem'}>
       <Grid size={12}>
         <CustomSelect<WindSpeed>
           id="wind-speed"

@@ -61,7 +61,7 @@ export default function ChannelTab() {
   const { GetChannelTrafficComplexityValue } = useChannelTrafficComplexity();
 
   return (
-    <Grid container spacing={1}>
+    <Grid container spacing={'0.5rem'}>
       <Grid size={12}>
         <Divider orientation="horizontal" />
       </Grid>
@@ -76,6 +76,8 @@ export default function ChannelTab() {
           setSelected={(item) =>
             setChannelSettings({ ...channel, selected_channel: item })
           }
+          error={typeof channel.selected_channel === 'undefined'}
+          helperText={t('SelectChannelNone')}
         />
       </Grid>
       <Grid size={6} sx={{ padding: 1 }}>

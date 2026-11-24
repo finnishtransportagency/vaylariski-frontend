@@ -40,13 +40,13 @@ export function CustomRange({
   }
   return (
     <Grid container size={12}>
-      <Grid size={4.25} />
+      <Grid size={2} />
       <Grid size={3.5}>
         <CustomText style="medium" textAlign="center">
           {range}
         </CustomText>
       </Grid>
-      <Grid size={4.25}>
+      <Grid size={3.5}>
         <CustomNumber
           id={id}
           value={limit}
@@ -55,8 +55,10 @@ export function CustomRange({
           step={step}
           setValue={(lim) => typeof lim !== 'undefined' && setLimit?.(lim)}
           disabled={!setLimit}
+          textAlign="center"
         />
       </Grid>
+      <Grid size={2} />
     </Grid>
   );
 }
