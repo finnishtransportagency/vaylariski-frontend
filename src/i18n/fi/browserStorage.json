@@ -1,0 +1,8 @@
+{
+  "NoChanges": "Ei muutoksia",
+  "Parameter": "Parametri",
+  "CurrentValue": "Arvo",
+  "CollectionValue": "Kokoelma {{name}}",
+  "BrowserSettingsContextData": "{{name}} ({{date, fi-date}})",
+  "BrowserSettingsContextDataNoDate": "{{name}}"
+}

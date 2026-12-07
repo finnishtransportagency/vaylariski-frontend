@@ -1,0 +1,11 @@
+.contentWrapper {
+  height: 94vh;
+  width: 100%;
+}
+
+.mapWrapper {
+  height: 94vh;
+  width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}

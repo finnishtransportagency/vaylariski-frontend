@@ -1,0 +1,16 @@
+{
+  "PFBend": "Mutkan kertoimet raja-arvoittain<br />(<PFbend />)",
+  "PFBendTooltip": "Mutkan toistuvuus (PF) lasketaan summasta:<br /><PFbend /> = <PFbend1 /> + <PFbend2 />",
+  "PFBend1": "Mutkan laajuus<br />(<PFbend1 />)",
+  "PFBend1Tooltip": "<PFbend1 /> on kerroin aluksen tekemän käännöksen laajuudelle.<br />Käännöksen laajuutta arvioidaan <BSI />:llä, joka vertaa mutkan sädettä aluksen kääntösäteeseen:<br /><BSI /> = <Rb /> / (<Ctr /> * <L />) = <BSIUnit />, kun<br /><Rb /> on kanavan käännöksen säde metreissä,<br /><Ctr /> on aluksen kääntösäteen kerroin {{boat.turning_radius_coefficient}} ja<br /><L /> on aluksen pituus {{boat.length}} metriä.",
+  "PFBend2": "Mutkan jyrkkyys<br />(<PFbend2 />)",
+  "PFBend2Tooltip": "<PFbend2 /> on kerroin mutkan jyrkkyydelle suhteessa käännöksen suuntakulmaan (<angle />)",
+  "SBend": "S-mutkan kertoimet raja-arvoittain",
+  "SBendTooltip": "S-mutkan riski määräytyy siitä kuinka pian sen aloittamisesta aluksen pitää siitä poistua.<br />Mitä pidempi alus on, sitä pidempi S-mutkan pitää olla jotta käännökseen ehditään reagoida.<br />Alla olevissa raja-arvoissa on jo otettu huomioon aluksen pituus {{boat.length}} metriä.",
+  "SBendLengthAtLeast": "S-mutkan pituus ≥ {{length}} metriä",
+  "SBendLengthBelow": "S-mutkan pituus < {{length}} metriä",
+  "UBend": "U-mutkan kertoimet raja-arvoittain",
+  "UBendTooltip": "U-mutkan riski määräytyy siitä kuinka pian sen aloittamisesta aluksen pitää siitä poistua.<br />Mitä pidempi alus on, sitä pidempi U-mutkan pitää olla jotta käännökseen ehditään reagoida.<br />Alla olevissa raja-arvoissa on jo otettu huomioon aluksen pituus {{boat.length}} metriä.",
+  "UBendLengthAtLeast": "U-mutkan pituus ≥ {{length}} metriä",
+  "UBendLengthBelow": "U-mutkan pituus < {{length}} metriä"
+}

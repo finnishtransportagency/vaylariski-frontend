@@ -1,0 +1,140 @@
+{
+  "BendLimits": {
+    "1": "raja-arvo 1",
+    "2": "raja-arvo 2",
+    "3": "raja-arvo 3",
+    "4": "raja-arvo 4"
+  },
+  "BendMultipliers": {
+    "1": "kerroin 1",
+    "2": "kerroin 2",
+    "3": "kerroin 3",
+    "4": "kerroin 4",
+    "5": "kerroin 5"
+  },
+  "BendSettings": {
+    "bend_angle": "Mutkan jyrkkyyden kertoimet",
+    "bend_angle_limits": "Mutkan jyrkkyyden raja-arvot",
+    "bend_radius": "Mutkan laajuuden kertoimet",
+    "bend_radius_limits": "Mutkan laajuuden raja-arvot",
+    "S_bend": "S-mutkan kertoimet",
+    "U_bend": "U-mutkan kertoimet"
+  },
+  "BendSettingsChange": {
+    "bend_angle": "Mutkan jyrkkyyden {{suffix}}",
+    "bend_angle_limits": "Mutkan jyrkkyyden {{suffix}}",
+    "bend_radius": "Mutkan laajuuden {{suffix}}",
+    "bend_radius_limits": "Mutkan laajuuden {{suffix}}",
+    "S_bend": "S-mutkan {{suffix}}",
+    "U_bend": "U-mutkan {{suffix}}"
+  },
+  "BoatSettings": {
+    "length": "Pituus [m]",
+    "beam": "Leveys [m]",
+    "draft": "Syväys [m]",
+    "speed": "Nopeus",
+    "maneuverability_coefficient": "Ohjailtavuusparametri <CM />",
+    "turning_radius_coefficient": "Kääntösäde parametri <Ctr />"
+  },
+  "ChannelSettings": {
+    "selected_channel": "Valittu väylä",
+    "number_of_lanes": "Kaistat",
+    "type": "Tyyppi",
+    "bottom_surface": "Pohja",
+    "channel_edge": "Reunan tyyppi",
+    "aids_to_navigation": "Turvalaitteet (ATN)",
+    "visibility": "Näkyvyys [m]",
+    "light_pollution": "Taustavalon voimakkuus",
+    "traffic_volume": "Liikenteen määrä",
+    "traffic_complexity": "Liikenteen monimutkaisuus"
+  },
+  "EnvironmentSettings": {
+    "wind_speed": "Tuulen nopeusluokka",
+    "cross_current": "Poikkivirtaus [solmu]",
+    "longitudinal_current": "Pitkittäisvirtaus [solmu]",
+    "wave_height": "Aallon korkeus [m]"
+  },
+  "MultiplierSettings": {
+    "weight_factors": "Riskiarvojen painokertoimet",
+    "channel_edge": "Väylän reunan kertoimet",
+    "channel_depth": "Väylän syvyyden kertoimet",
+    "wind_speed": "Tuulen nopeuden kertoimet"
+  },
+  "RiskSettings": {
+    "boat": "Alus",
+    "channel": "Väylä",
+    "environment": "Ympäristö",
+    "multipliers": "Kertoimet",
+    "bend": "Mutka",
+    "useChannelMinimumWidth": "Rajaus lähimpään reunaan",
+    "calculationInterval": "Laskentapisteiden väli"
+  },
+  "WeightFactors": {
+    "channel": "Väylän painokerroin",
+    "reduced_visibility": "Heikentyneen näkyvyyden painokerroin",
+    "light_pollution": "Taustavalon voimakkuuden painokerroin",
+    "bend": "Mutkan painokerroin",
+    "s_bend": "S-mutka painokerroin",
+    "u_bend": "U-mutka painokerroin",
+    "traffic_complexity": "Liikenteen monimutkaisuuden painokerroin"
+  },
+  "BoatOptionName": "{{boatOption.JNRO}} - {{boatOption.VAY_NIMISU}}, pituus: {{boatOption.PITUUS}}, leveys: {{boatOption.LEVEYS}},  syväys: {{boatOption.SYVAYS}}",
+  "BoatOption": {
+    "VAY_NIMISU": "Väylän nimi",
+    "JNRO": "Väylän tunnus",
+    "PITUUS": "Pituus [m]",
+    "LEVEYS": "Leveys [m]",
+    "SYVAYS": "Syväys [m]",
+    "KOKO": "Koko",
+    "SELITE": "Selite",
+    "RUNKO_TKERROIN": "Runko kerroin"
+  },
+  "Channel": {
+    "GDO_GID": "GDO_GID",
+    "VAYLAT": "Väylän tunnus"
+  },
+  "Risk": {
+    "point_index": "Indeksi",
+    "GDO_GID": "GDO_GID",
+    "VAYLAT": "Väylän tunnus",
+    "RISK_INDEX_SUM": "RIV summa",
+    "RIV_1_channel": "RIV väylä",
+    "RIV_2_bend": "RIV mutka",
+    "RIV_3_s_bend": "RIV S-mutka",
+    "RIV_3_u_bend": "RIV U-mutka",
+    "RIV_4_traffic_complexity": "RIV liikenne",
+    "RIV_5_reduced_visibility": "RIV heikentynyt näkyvyys",
+    "RIV_6_light_pollution": "RIV taustavalon voimakkuus",
+    "PF_1_channel": "Väylän toistuvuus",
+    "PF_2_bend": "Mutkan toistuvuus",
+    "PF_3_s_bend": "S-mutkan toistuvuus",
+    "PF_3_u_bend": "U-mutkan toistuvuus",
+    "PF_4_traffic_complexity": "Liikenteen toistuvuus",
+    "PF_5_reduced_visibility": "Heikentyneen näkyvyyden toistuvuus",
+    "PF_6_light_pollution_value": "Taustavalon toistuvuus",
+    "W_atn": "ATN vaikuttavuus",
+    "W_bank_clearance": "Reunan vaikuttavuus",
+    "W_bottom_surface": "Pohjan vaikuttavuus",
+    "W_channel_depth": "Syvyyden vaikuttavuus",
+    "W_cross_current": "Poikkivirtauksen vaikuttavuus",
+    "W_longitudinal_current": "Pitkittäisvirtauksen vaikuttavuus",
+    "W_manoeuvrability": "Ohjailtavuuden vaikuttavuus",
+    "W_speed": "Nopeuden vaikuttavuus",
+    "W_wave_height": "Aallon korkeuden vaikuttavuus",
+    "W_wind": "Tuulen vaikuttavuus",
+    "bend_angle": "Mutkan suuntakulma [°]",
+    "bend_radius": "Mutkan säde [m]",
+    "bend_S_length": "S-mutka [m]",
+    "bend_U_length": "U-mutka [m]",
+    "BSI": "BSI",
+    "channel_depth_value": "Väylän syvyys [m]",
+    "PF_bend1": "PF_bend1",
+    "PF_bend2": "PF_bend2",
+    "W_channel": "Väylän leveys [m]"
+  },
+  "WayareaOptionName": "{{wayareaOption.VAYLAT}} - {{wayareaOption.NIMIFI}}",
+  "WayareaOption": {
+    "VAYLAT": "Väylän tunnus",
+    "NIMIFI": "Väylän nimi"
+  }
+}

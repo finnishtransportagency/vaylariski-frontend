@@ -1,0 +1,17 @@
+.map {
+  background-color: var(--color-background-white);
+  height: 72vh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.trafficLight {
+  height: 20vh;
+  width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  background-color: var(--color-background-white);
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
