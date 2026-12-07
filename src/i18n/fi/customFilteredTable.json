@@ -1,0 +1,9 @@
+{
+  "FileName": "vaylakohtainen_riski",
+  "SelectColumns": "Valitse sarakkeet",
+  "FilterRows": "Suodata rivejä",
+  "LessOrEqual": " ≤ ",
+  "FilterRowAddButton": "Suodata",
+  "FilterRowsDescription": "Näytetään: {{shown}}/{{total}}",
+  "FilterRowClearButton": "Tyhjennä"
+}

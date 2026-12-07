@@ -1,0 +1,7 @@
+{
+  "Title": "Riskiarvojen esitysvärien raja-arvot:",
+  "TitleTooltip": "Piste esitetään harmaana, jos siltä puuttuu leveys tai syvyys, mikä vaikuttaa lopulliseen riskiarvoon.",
+  "ShowNumbersToggle": "Näytä numeeriset inputit",
+  "SubmitButton": "Aseta",
+  "SubmitNotification": "Raja arvot asetettu"
+}

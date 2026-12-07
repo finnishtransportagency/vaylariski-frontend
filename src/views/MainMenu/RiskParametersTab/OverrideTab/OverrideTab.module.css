@@ -1,0 +1,16 @@
+.newParams {
+  padding: 1rem;
+}
+
+.params {
+  flex-grow: 1;
+  min-width: 400px;
+}
+
+.grid {
+  flex-grow: 1;
+  padding-top: 1.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  min-width: 400px;
+}

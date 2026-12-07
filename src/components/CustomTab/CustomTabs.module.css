@@ -1,0 +1,41 @@
+.mainTabs {
+  background-color: var(--color-background-white);
+  margin-right: 1rem;
+  height: 5%;
+}
+
+.tabs {
+  background-color: var(--color-background-white);
+  height: 5%;
+}
+
+.tab {
+  font-size: 1rem !important;
+  text-transform: none !important;
+}
+
+.mainTabActive {
+  background-color: var(--color-light-blue-30) !important;
+}
+
+.mainTabContent {
+  background-color: var(--color-light-blue-30);
+  padding-top: 1vh;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  height: 95%;
+}
+
+.tabActive {
+  background-color: var(--color-background-white) !important;
+}
+
+.tabContent {
+  background-color: var(--color-background-white);
+  padding-top: 0.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  height: 95%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}

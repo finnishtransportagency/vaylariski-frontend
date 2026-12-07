@@ -1,0 +1,139 @@
+{
+  "BoatManeuverabilityCoefficient": {
+    "1.3": "1.3 - (Hyvä) - (Twin-propeller ships, RoPax ships, and cruise ships)",
+    "1.5": "1.5 - (Keskiverto) - (Container ships, car carriers, RoRo ships, LNG ships, and LPG ships)",
+    "1.8": "1.8 - (Heikko) - (Tankers, bulk carriers)"
+  },
+  "BoatSpeed": {
+    "slow": "Hidas (5 ≤ v < 8 solmua)",
+    "moderate": "Keskiverto (8 ≤ v < 12 solmua)",
+    "fast": "Nopea (v ≥ 12 solmua)"
+  },
+  "BoatSpeedAndChannelEdge": {
+    "slow": {
+      "gentle_slope": "Hidas alus, loivat väylän reunat",
+      "sloping_edges": "Hidas alus, viistot väylän reunat",
+      "steep_and_hard": "Hidas alus, jyrkät väylän reunat"
+    },
+    "moderate": {
+      "gentle_slope": "Keskinopea alus, loivat väylän reunat",
+      "sloping_edges": "Keskinopea alus, viistot väylän reunat",
+      "steep_and_hard": "Keskinopea alus, jyrkät väylän reunat"
+    },
+    "fast": {
+      "gentle_slope": "Nopea alus, loivat väylän reunat",
+      "sloping_edges": "Nopea alus, viistot väylän reunat",
+      "steep_and_hard": "Nopea alus, jyrkät väylän reunat"
+    }
+  },
+  "BoatSpeedAndWindSpeed": {
+    "slow": {
+      "mild": "Hidas alus, heikko tuuli",
+      "moderate": "Hidas alus, keskiverto tuuli",
+      "strong": "Hidas alus, voimakas tuuli"
+    },
+    "moderate": {
+      "mild": "Keskinopea alus, heikko tuuli",
+      "moderate": "Keskinopea alus, keskiverto tuuli",
+      "strong": "Keskinopea alus, voimakas tuuli"
+    },
+    "fast": {
+      "mild": "Nopea alus, heikko tuuli",
+      "moderate": "Nopea alus, keskiverto tuuli",
+      "strong": "Nopea alus, voimakas tuuli"
+    }
+  },
+  "BoatTurningRadiusCoefficient": {
+    "4": "4 - (LNG ships, passenger ships)",
+    "5": "5 - (Cargo ships, small bulk carriers, VLCCs, small tankers, refrigerated cargo carriers, ferry boats)",
+    "6": "6 - (Small cargo ships, Panamax container ships, very large bulk carriers, Panamax bulk carriers)",
+    "7": "7 - (Post-Panamax container ships)"
+  },
+  "Boolean": {
+    "true": "Kyllä",
+    "false": "Ei"
+  },
+  "CalculationInterval": "{{interval}} m",
+  "ChannelAids": {
+    "excellent": "Erinomainen",
+    "good": "Hyvä",
+    "moderate": "Keskiverto"
+  },
+  "ChannelBottom": {
+    "smooth_and_soft": "Sileä ja pehmeä",
+    "rough_and_hard": "Epätasainen ja kova"
+  },
+  "ChannelDepth": {
+    "deep": "Syvä",
+    "medium": "Melko syvä",
+    "shallow": "Matala"
+  },
+  "ChannelEdge": {
+    "gentle_slope": "Loiva kaltevuus",
+    "sloping_edges": "Viistot reunat",
+    "steep_and_hard": "Jyrkkä ja kova"
+  },
+  "ChannelLanes": {
+    "1": "Yksisuuntainen väylä",
+    "2": "Kaksisuuntainen väylä"
+  },
+  "ChannelLightPollution": {
+    "negligible": "Olematon",
+    "low": "Heikko",
+    "moderate": "Keskiverto",
+    "heavy": "Voimakas",
+    "very_heavy": "Todella voimakas"
+  },
+  "ChannelTrafficComplexity": {
+    "negligible": "Olematon",
+    "low": "Matala",
+    "moderate": "Keskiverto",
+    "high": "Monimutkainen",
+    "very_high": "Erittäin monimutkainen"
+  },
+  "ChannelTrafficVolume": {
+    "negligible": "Olematon",
+    "low": "Matala",
+    "moderate": "Keskiverto",
+    "heavy": "Runsas",
+    "very_heavy": "Todella runsas"
+  },
+  "ChannelType": {
+    "inner": "Väylän sisäosa",
+    "outer": "Väylän ulko-osa"
+  },
+  "ChannelTypeAndChannelDepth": {
+    "inner": {
+      "deep": "Syvä väylän sisäosa",
+      "medium": "Melko syvä väylän sisäosa",
+      "shallow": "Matala väylän sisäosa"
+    },
+    "outer": {
+      "deep": "Syvä väylän ulko-osa",
+      "medium": "Melko syvä väylän ulko-osa",
+      "shallow": "Matala väylän ulko-osa"
+    }
+  },
+  "CrossCurrent": {
+    "negligible": "Olematon (0 ≤ v < 0.2 solmua)",
+    "low": "Heikko (0.2 ≤ v < 0.5 solmua)",
+    "moderate": "Keskiverto (0.5 ≤ v < 1.5 solmua)",
+    "strong": "Voimakas (1.5 ≤ v < 2 solmua)"
+  },
+  "LongitudinalCurrent": {
+    "negligible": "Olematon (0 ≤ v < 0.2 solmua)",
+    "moderate": "Keskiverto (0.2 ≤ v < 0.5 solmua)",
+    "strong": "Voimakas (v ≥ 3 solmua)"
+  },
+  "OptionalNone": "",
+  "WaveHeight": {
+    "low": "Matala (0 ≤ h < 1 metriä)",
+    "moderate": "Keskiverto (1 ≤ h < 3 metriä)",
+    "high": "Korkea (h > 3 metriä)"
+  },
+  "WindSpeed": {
+    "mild": "Heikko (< 7 m/s)",
+    "moderate": "Keskiverto (7 -17 m/s)",
+    "strong": "Voimakas (> 17 m/s)"
+  }
+}

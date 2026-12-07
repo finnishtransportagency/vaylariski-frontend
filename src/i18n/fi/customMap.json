@@ -1,0 +1,7 @@
+{
+  "RisksTitle": "Riskiarvot",
+  "ProbabilityFactorsTitle": "Toistuvuustekijät (PF)",
+  "WeightsTitle": "Vaikuttavuustekijät (W)",
+  "ChannelTitle": "Väylän ominaisuudet",
+  "Value": ": {{value}}\r\n"
+}
